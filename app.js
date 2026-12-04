@@ -139,6 +139,10 @@
     if (cart.length === 0) {
       cartItemsEl.innerHTML = userLine + '<p class="cart-empty">Seu carrinho está vazio.<br>Escolha um perfume e toque em “Adicionar ao carrinho”.</p>';
     } else {
+      /* Antes do catálogo carregar, os preços ainda não são conhecidos:
+         mostra "…" em vez de R$ 0,00, que era o valor errado exibido
+         no primeiro instante quando o carrinho já vinha salvo. */
+      var pricesReady = cart.every(function (it) { return !!byCode[it.code]; });
       cartItemsEl.innerHTML = userLine + cart.map(function (it) {
         var p = byCode[it.code];
         var unit = p ? p.prices[String(it.size)] : 0;
@@ -146,16 +150,16 @@
         return '<div class="cart-item">' +
           '<div class="cart-item-top"><strong>' + esc(it.code) + ' — ' + it.size + 'ml</strong>' +
           '<button class="cart-remove" data-action="remove" data-code="' + esc(it.code) + '" data-size="' + it.size + '">Remover</button></div>' +
-          '<div class="cart-item-meta">' + esc(label) + ' · ' + brl(unit) + ' cada</div>' +
+          '<div class="cart-item-meta">' + esc(label) + ' · ' + (p ? brl(unit) + ' cada' : 'carregando preço…') + '</div>' +
           '<div class="cart-item-controls">' +
           '<button class="qty-btn" data-action="dec" data-code="' + esc(it.code) + '" data-size="' + it.size + '" aria-label="Diminuir quantidade">−</button>' +
           '<span class="qty">' + it.qty + '</span>' +
           '<button class="qty-btn" data-action="inc" data-code="' + esc(it.code) + '" data-size="' + it.size + '" aria-label="Aumentar quantidade">+</button>' +
-          '<span class="cart-item-subtotal">' + brl(unit * it.qty) + '</span>' +
+          '<span class="cart-item-subtotal">' + (p ? brl(unit * it.qty) : '…') + '</span>' +
           '</div></div>';
       }).join("");
     }
-    if (cartTotalEl) cartTotalEl.textContent = brl(cartTotal());
+    if (cartTotalEl) cartTotalEl.textContent = (cart.length > 0 && !pricesReady) ? "…" : brl(cartTotal());
     if (checkoutBtn) checkoutBtn.disabled = cart.length === 0;
   }
 
