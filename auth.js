@@ -185,12 +185,12 @@ function translateError(err) {
     case "auth/too-many-requests": return "Muitas tentativas. Aguarde alguns minutos e tente novamente.";
     case "auth/popup-closed-by-user": return "A janela de login foi fechada. Tente novamente.";
     case "auth/cancelled-popup-request": return "A janela de login foi interrompida. Tente novamente.";
-    case "auth/popup-blocked": return "O navegador bloqueou a janela de login. Permita pop-ups para este site e tente novamente.";
+    case "auth/popup-blocked": return "O navegador bloqueou a janela de login. Se você abriu o site dentro de outro aplicativo (WhatsApp, Instagram), abra no Safari ou no Chrome e tente novamente.";
     case "auth/account-exists-with-different-credential": return "Já existe uma conta com este e-mail usando outro método (Google ou e-mail). Entre com esse método.";
     case "auth/network-request-failed": return "Sem conexão. Verifique a internet e tente novamente.";
     case "auth/operation-not-allowed": return "Este método de login não está ativado. Fale com a SP Parfum.";
     case "auth/unauthorized-domain": return "Este site não está autorizado para login. Fale com a SP Parfum.";
-    case "auth/operation-not-supported-in-this-environment": return "Este navegador não permite a janela de login. Tente em outro navegador.";
+    case "auth/operation-not-supported-in-this-environment": return "Este navegador não permite a janela de login. Abra o site no Safari ou no Chrome e tente novamente.";
     case "auth/web-storage-unsupported": return "O navegador está bloqueando o armazenamento do login. Ative os cookies e tente novamente.";
     case "auth/invalid-api-key": return "Configuração de login inválida. Fale com a SP Parfum.";
     case "auth/requires-recent-login": return "Por segurança, entre novamente e tente outra vez.";

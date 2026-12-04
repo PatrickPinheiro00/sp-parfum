@@ -90,7 +90,9 @@ button { font-family: inherit; cursor: pointer; }
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   border-radius: 999px; padding: 13px 26px; font-size: 14px; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border: 2px solid transparent;
+  touch-action: manipulation;
 }
+button, a { touch-action: manipulation; }
 .btn-light { background: #fff; color: var(--green); }
 .btn-light:hover { background: var(--beige); }
 .btn-green { background: var(--green); color: #fff; }
@@ -209,7 +211,7 @@ button { font-family: inherit; cursor: pointer; }
 .modal-overlay.open { display: flex; }
 .modal {
   background: #fff; border-radius: 20px; max-width: 860px; width: 100%;
-  max-height: 90vh; overflow: auto; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  max-height: 90vh; max-height: 90dvh; overflow: auto; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
 }
 .modal-head {
   background: var(--green); color: #fff; padding: 20px 24px;
@@ -254,7 +256,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .drawer-overlay.open { opacity: 1; pointer-events: auto; }
 .drawer {
-  position: fixed; top: 0; right: 0; height: 100dvh; width: min(420px, 100vw);
+  position: fixed; top: 0; right: 0; height: 100vh; height: 100dvh; width: min(420px, 100vw);
   background: var(--cream); z-index: 95; display: flex; flex-direction: column;
   transform: translateX(100%); transition: transform 0.25s ease;
   box-shadow: -12px 0 40px rgba(0, 0, 0, 0.25);
@@ -542,6 +544,13 @@ button { font-family: inherit; cursor: pointer; }
   .metric-grid { grid-template-columns: repeat(2, 1fr); }
   .admin-tabs { grid-template-columns: 1fr; }
   .track-steps { font-size: 11px; }
+  /* Fonte 16px nos campos: no iPhone, campo com menos de 16px faz o
+     Safari dar zoom na página ao tocar para digitar. */
+  .field input, .field select, #admin-product-form textarea,
+  #admin-product-form select, .admin-status-field select,
+  .admin-prices input, .admin-products-bar input[type="search"],
+  .sort-field select, .auth-body input { font-size: 16px; }
+  .qty-btn { width: 36px; height: 36px; }
 }
 .cart-user {
   background: var(--beige); border: 1px solid var(--line); border-radius: 10px;
