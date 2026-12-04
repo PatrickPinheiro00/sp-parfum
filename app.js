@@ -309,8 +309,7 @@
       '<div class="size-selector" role="group" aria-label="Tamanho do perfume ' + esc(p.code) + '">' + sizeBtns + '</div>' +
       '<p class="card-price" data-price-for="' + esc(p.code) + '">' + brl(priceOf(p.code, size)) + '</p>' +
       '<div class="card-actions">' +
-      '<button type="button" class="btn btn-outline" data-action="details" data-code="' + esc(p.code) + '">Ver detalhes</button>' +
-      '<a class="btn btn-green" target="_blank" rel="noopener noreferrer" href="' + waLink("Olá! Gostaria de saber mais sobre o perfume " + p.code + " no tamanho " + size + "ml.") + '" data-wa-for="' + esc(p.code) + '">WhatsApp</a>' +
+      '<button type="button" class="btn btn-outline card-details" data-action="details" data-code="' + esc(p.code) + '">Ver detalhes</button>' +
       '<button type="button" class="btn-add" data-action="add" data-code="' + esc(p.code) + '">Adicionar ao carrinho</button>' +
       '</div></div></article>';
   }
@@ -331,10 +330,6 @@
   function updateCardPrice(code) {
     var priceEl = grid && grid.querySelector('[data-price-for="' + code + '"]');
     if (priceEl) priceEl.textContent = brl(priceOf(code, sizeOf(code)));
-    var wa = grid && grid.querySelector('[data-wa-for="' + code + '"]');
-    if (wa) {
-      wa.href = waLink("Olá! Gostaria de saber mais sobre o perfume " + code + " no tamanho " + sizeOf(code) + "ml.");
-    }
     grid.querySelectorAll('[data-action="size"][data-code="' + code + '"]').forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-size")) === sizeOf(code)));
     });

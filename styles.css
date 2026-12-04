@@ -193,6 +193,7 @@ button, a { touch-action: manipulation; }
 .card-price { font-size: 24px; font-weight: 700; color: var(--green); }
 .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
 .card-actions .btn { padding: 11px 8px; font-size: 12px; letter-spacing: 0.08em; }
+.card-details { grid-column: 1 / -1; }
 .btn-add {
   grid-column: 1 / -1; background: var(--gold); color: var(--green-dark);
   border: none; border-radius: 999px; padding: 11px; font-size: 13px; font-weight: 700;
@@ -339,10 +340,15 @@ button, a { touch-action: manipulation; }
 }
 .auth-tab.active { background: var(--green); border-color: var(--green); color: #fff; }
 .auth-body .btn { width: 100%; margin-bottom: 10px; }
-.btn-google { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-.btn-google:hover { background: var(--beige); }
-.btn-google span { font-family: "Playfair Display", Georgia, serif; font-weight: 700; color: var(--gold-dark); }
-.auth-provider:disabled { opacity: 0.55; cursor: not-allowed; }
+.auth-providers { display: flex; justify-content: center; gap: 14px; margin-bottom: 10px; }
+.auth-provider-btn {
+  width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line);
+  background: #fff; display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; padding: 0; transition: box-shadow 0.2s, transform 0.2s;
+}
+.auth-provider-btn:hover { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); transform: translateY(-1px); }
+.auth-provider-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.auth-provider-btn svg { width: 26px; height: 26px; display: block; }
 .auth-soon {
   font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   background: var(--beige); color: var(--gold-dark); border-radius: 999px; padding: 3px 8px;
@@ -582,3 +588,22 @@ button, a { touch-action: manipulation; }
   .footer-inner { justify-content: center; text-align: center; }
   .cart-button .cart-label { display: none; }
 }
+
+/* ---------- Botão flutuante WhatsApp (Dúvidas) ---------- */
+.wa-float {
+  position: fixed; right: 18px; bottom: 18px; z-index: 70;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  text-decoration: none;
+}
+.wa-float-label {
+  background: var(--green); color: #fff; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 12px;
+  border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.wa-float-btn {
+  width: 58px; height: 58px; border-radius: 50%; background: #25d366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28); transition: transform 0.2s;
+}
+.wa-float:hover .wa-float-btn { transform: scale(1.06); }
+.wa-float-btn svg { width: 32px; height: 32px; display: block; }
