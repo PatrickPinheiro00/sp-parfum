@@ -3,8 +3,8 @@
    Provedores ativos: Google, Facebook e E-mail/Senha (Facebook ativado
    no console do Firebase em 2026-12-04, app Meta "SP Parfum").
    Senhas nunca são guardadas pelo site: só o Firebase Auth as trata.
-   Nenhum dado do usuário é escrito no localStorage por este arquivo
-   (a persistência da sessão é a do próprio Firebase Auth). */
+   A única coisa escrita no localStorage por este arquivo é a data e
+   hora do login (para a sessão valer 24 horas, ver abaixo). */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth,
@@ -18,7 +18,9 @@ import {
   sendPasswordResetEmail,
   signOut,
   onAuthStateChanged,
-  updateProfile
+  updateProfile,
+  setPersistence,
+  browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   getFirestore,
@@ -232,6 +234,12 @@ function openAuthModal(view) {
   showMsg("");
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
+  try {
+    if (sessionStorage.getItem("sp-session-expired")) {
+      sessionStorage.removeItem("sp-session-expired");
+      showMsg("Sua sessão de 24 horas terminou. Entre novamente para continuar.", "error");
+    }
+  } catch (e) { /* ignora */ }
   var first = overlay.querySelector(".modal-close");
   if (first) first.focus();
 }
@@ -489,6 +497,8 @@ function updateAdminLink() {
 
 /* ---------- fluxos de login ---------- */
 async function afterSignedIn(user, greeting) {
+  markSessionStart();
+  hideInAppBanner();
   await loadProfile(user);
   updateAuthButton();
   notifyChange();
@@ -650,6 +660,7 @@ async function submitAccountForm(event) {
 
 async function signOutUser() {
   if (!auth) return;
+  clearSessionMark();
   try { await signOut(auth); } catch (e) { /* segue: o estado local já é limpo abaixo */ }
   currentUser = null;
   profile = null;
@@ -659,6 +670,57 @@ async function signOutUser() {
   setMode("signin");
   openAuthModal("login");
   showMsg("Você saiu da conta.", "success");
+}
+
+/* ---------- sessão de 24 horas ---------- */
+/* O login fica salvo no navegador (persistência local do Firebase) e
+   vale por 24 horas: entrou hoje, não precisa entrar de novo hoje.
+   Depois de 24 horas o site sai da conta sozinho e pede o login outra
+   vez. Só a data e hora do login ficam guardadas (localStorage), nada
+   de senha ou dado pessoal. */
+var SESSION_MS = 24 * 60 * 60 * 1000;
+var SESSION_KEY = "sp-session-since";
+function markSessionStart() {
+  try { localStorage.setItem(SESSION_KEY, String(Date.now())); } catch (e) { /* sem armazenamento: a sessão vale até fechar a página */ }
+}
+function clearSessionMark() {
+  try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* ignora */ }
+}
+function sessionExpired() {
+  try {
+    var since = Number(localStorage.getItem(SESSION_KEY) || 0);
+    if (!since) { markSessionStart(); return false; }
+    return (Date.now() - since) > SESSION_MS;
+  } catch (e) { return false; }
+}
+
+/* ---------- aviso de navegador dentro de outro aplicativo ---------- */
+/* Dentro do WhatsApp, Instagram ou Facebook o site abre num navegador
+   interno que não guarda o login: cada abertura pede para entrar de
+   novo, e o retorno do login do Facebook nem chega ao site. O aviso
+   orienta a abrir no Safari (iPhone) ou no Chrome (Android), onde o
+   login fica salvo por 24 horas. */
+function isInAppBrowser() {
+  var ua = (navigator.userAgent || "");
+  if (/FBAN|FBAV|Instagram|WhatsApp|Line|Twitter|TikTok|GSA\//i.test(ua)) return true;
+  if (/; wv\)/.test(ua)) return true;
+  if (/iPhone|iPad|iPod/.test(ua) && /AppleWebKit/.test(ua) && !/Safari/.test(ua)) return true;
+  return false;
+}
+function showInAppBanner() {
+  if (!isInAppBrowser() || document.getElementById("inapp-banner")) return;
+  var bar = document.createElement("div");
+  bar.id = "inapp-banner";
+  bar.setAttribute("role", "status");
+  bar.style.cssText = "background:#C5A059;color:#04281c;font-size:14px;line-height:1.45;padding:12px 16px;text-align:center;position:relative;z-index:200;";
+  bar.innerHTML = "Você está vendo o site dentro de outro aplicativo — aqui o login não fica salvo e você vai precisar entrar toda vez. Abra no Safari (iPhone) ou no Chrome (Android) para entrar uma vez e ficar logado por 24 horas. <button type=\"button\" id=\"inapp-banner-close\" aria-label=\"Fechar aviso\" style=\"background:none;border:none;font-size:18px;line-height:1;cursor:pointer;color:#04281c;margin-left:8px;\">×</button>";
+  document.body.insertBefore(bar, document.body.firstChild);
+  var close = document.getElementById("inapp-banner-close");
+  if (close) close.addEventListener("click", function () { bar.remove(); });
+}
+function hideInAppBanner() {
+  var bar = document.getElementById("inapp-banner");
+  if (bar) bar.remove();
 }
 
 /* ---------- inicialização ---------- */
@@ -729,9 +791,27 @@ try {
     var app = initializeApp(config);
     auth = getAuth(app);
     db = getFirestore(app);
+    /* A sessão fica salva no navegador (persistência local): fechar e
+       reabrir o site não pede o login de novo dentro das 24 horas. */
+    setPersistence(auth, browserLocalPersistence).catch(function (e) {
+      console.warn("SP Parfum: não foi possível salvar a sessão no navegador.", e && e.code);
+    });
     onAuthStateChanged(auth, function (user) {
       currentUser = user;
       if (!user) {
+        profile = null;
+        profileComplete = false;
+        updateAuthButton();
+        notifyChange();
+        return;
+      }
+      /* Sessão com mais de 24 horas: sai da conta sozinho e avisa na
+         próxima vez que a janela de login abrir. */
+      if (sessionExpired()) {
+        try { sessionStorage.setItem("sp-session-expired", "1"); } catch (e) { /* ignora */ }
+        clearSessionMark();
+        signOut(auth).catch(function () { /* segue: o estado local já é limpo abaixo */ });
+        currentUser = null;
         profile = null;
         profileComplete = false;
         updateAuthButton();
@@ -761,3 +841,4 @@ try {
 
 wireUI();
 updateAuthButton();
+showInAppBanner();
