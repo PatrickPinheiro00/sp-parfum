@@ -108,7 +108,14 @@ async function loadDashboard() {
     var v = await getDoc(doc(db, "stats", "visits-" + todayKey()));
     $("metric-visits").textContent = String((v.exists() && v.data().count) || 0);
   } catch (e) { $("metric-visits").textContent = "—"; }
-  var orders = await loadOrdersData();
+  var orders = [];
+  try {
+    orders = await loadOrdersData();
+  } catch (e) {
+    /* Sem os pedidos, as vendas e o top 10 ficam zerados; o resto do
+       painel (clientes, visitas) já foi carregado acima. */
+    orders = [];
+  }
   var todayStart = startOfToday().getTime();
   var salesToday = orders.filter(function (o) {
     var ms = (o.data.createdAtMs != null) ? Number(o.data.createdAtMs)
@@ -159,16 +166,26 @@ async function loadOrdersData() {
     snap.forEach(function (d) {
       list.push({ refPath: d.ref.path, data: d.data() || {} });
     });
+    /* Só guarda em cache quando a leitura deu certo: se falhar, a
+       próxima abertura tenta de novo em vez de mostrar "nenhum pedido"
+       para sempre. */
+    ordersCache = list;
   } catch (e) {
-    console.warn("SP Parfum: não foi possível listar os pedidos.", e && e.code);
+    console.warn("SP Parfum: não foi possível listar os pedidos.", e && e.code, e && e.message);
+    throw e;
   }
-  ordersCache = list;
   return list;
 }
 async function loadOrders() {
   var el = $("admin-orders-list");
   if (!el) return;
-  var orders = await loadOrdersData();
+  var orders;
+  try {
+    orders = await loadOrdersData();
+  } catch (e) {
+    el.innerHTML = '<p class="orders-empty">Não foi possível carregar os pedidos agora. Recarregue a página e tente novamente.</p>';
+    return;
+  }
   if (orders.length === 0) {
     el.innerHTML = '<p class="orders-empty">Nenhum pedido recebido ainda.</p>';
     return;
