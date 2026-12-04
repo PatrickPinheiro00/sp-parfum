@@ -1,8 +1,7 @@
 /* SP Parfum — login e conta (Firebase Auth + Firestore).
    Módulo ES que carrega o SDK do Firebase via CDN (gstatic).
-   Provedores ativos: Google e E-mail/Senha. Facebook ainda NÃO está
-   ativado no projeto: o botão aparece desativado ("em breve") e este
-   arquivo nunca chama signInWithPopup para Facebook.
+   Provedores ativos: Google, Facebook e E-mail/Senha (Facebook ativado
+   no console do Firebase em 2026-12-04, app Meta "SP Parfum").
    Senhas nunca são guardadas pelo site: só o Firebase Auth as trata.
    Nenhum dado do usuário é escrito no localStorage por este arquivo
    (a persistência da sessão é a do próprio Firebase Auth). */
@@ -10,6 +9,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import {
   getAuth,
   GoogleAuthProvider,
+  FacebookAuthProvider,
   signInWithPopup,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
@@ -60,7 +60,7 @@ function $(id) { return document.getElementById(id); }
 var overlay, authTitle, authBtn, authBtnLabel;
 var viewLogin, viewComplete, viewAccount, authMsg;
 var tabSignin, tabSignup, signupFields, authForm, authEmail, authPassword,
-    authName, authWhatsapp, authSubmit, forgotBtn, googleBtn;
+    authName, authWhatsapp, authSubmit, forgotBtn, googleBtn, facebookBtn;
 var completeForm, completeName, completeWhatsapp, completeAddress, completeEmailLine;
 var accountForm, accountName, accountWhatsapp, accountAddress, accountEmailLine, signoutBtn;
 var mode = "signin"; /* "signin" | "signup" */
@@ -81,9 +81,10 @@ function translateError(err) {
     case "auth/email-already-in-use": return "Já existe uma conta com este e-mail. Tente entrar ou recuperar a senha.";
     case "auth/weak-password": return "A senha precisa ter pelo menos 6 caracteres.";
     case "auth/too-many-requests": return "Muitas tentativas. Aguarde alguns minutos e tente novamente.";
-    case "auth/popup-closed-by-user": return "A janela do Google foi fechada. Tente novamente.";
+    case "auth/popup-closed-by-user": return "A janela de login foi fechada. Tente novamente.";
     case "auth/cancelled-popup-request": return "A janela de login foi interrompida. Tente novamente.";
-    case "auth/popup-blocked": return "O navegador bloqueou a janela do Google. Permita pop-ups para este site e tente novamente.";
+    case "auth/popup-blocked": return "O navegador bloqueou a janela de login. Permita pop-ups para este site e tente novamente.";
+    case "auth/account-exists-with-different-credential": return "Já existe uma conta com este e-mail usando outro método (Google ou e-mail). Entre com esse método.";
     case "auth/network-request-failed": return "Sem conexão. Verifique a internet e tente novamente.";
     case "auth/operation-not-allowed": return "Este método de login não está ativado. Fale com a SP Parfum.";
     case "auth/requires-recent-login": return "Por segurança, entre novamente e tente outra vez.";
@@ -92,7 +93,7 @@ function translateError(err) {
 }
 
 function setBusy(busy) {
-  [authSubmit, googleBtn, forgotBtn].forEach(function (el) {
+  [authSubmit, googleBtn, facebookBtn, forgotBtn].forEach(function (el) {
     if (el) el.disabled = !!busy;
   });
 }
@@ -239,6 +240,22 @@ async function signInWithGoogle() {
   }
 }
 
+async function signInWithFacebook() {
+  if (!auth) return;
+  setBusy(true);
+  showMsg("");
+  try {
+    var provider = new FacebookAuthProvider();
+    provider.addScope("email");
+    var result = await signInWithPopup(auth, provider);
+    await afterSignedIn(result.user, "Login feito! Bem-vindo(a) à SP Parfum.");
+  } catch (err) {
+    showMsg(translateError(err), "error");
+  } finally {
+    setBusy(false);
+  }
+}
+
 async function submitEmailForm(event) {
   event.preventDefault();
   if (!auth) return;
@@ -365,6 +382,7 @@ function wireUI() {
   authSubmit = $("auth-submit");
   forgotBtn = $("auth-forgot");
   googleBtn = $("auth-google");
+  facebookBtn = $("auth-facebook");
   completeForm = $("auth-complete-form");
   completeName = $("auth-complete-name");
   completeWhatsapp = $("auth-complete-whatsapp");
@@ -396,9 +414,7 @@ function wireUI() {
   if (tabSignup) tabSignup.addEventListener("click", function () { setMode("signup"); });
   if (authForm) authForm.addEventListener("submit", submitEmailForm);
   if (googleBtn) googleBtn.addEventListener("click", signInWithGoogle);
-  /* O botão do Facebook é desativado no HTML ("em breve"): não há
-     nenhum signInWithPopup para Facebook enquanto o provedor não
-     estiver ativado no console do Firebase. */
+  if (facebookBtn) facebookBtn.addEventListener("click", signInWithFacebook);
   if (forgotBtn) forgotBtn.addEventListener("click", forgotPassword);
   if (completeForm) completeForm.addEventListener("submit", submitCompleteForm);
   if (accountForm) accountForm.addEventListener("submit", submitAccountForm);
