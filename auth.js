@@ -11,6 +11,8 @@ import {
   GoogleAuthProvider,
   FacebookAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   sendPasswordResetEmail,
@@ -87,6 +89,10 @@ function translateError(err) {
     case "auth/account-exists-with-different-credential": return "Já existe uma conta com este e-mail usando outro método (Google ou e-mail). Entre com esse método.";
     case "auth/network-request-failed": return "Sem conexão. Verifique a internet e tente novamente.";
     case "auth/operation-not-allowed": return "Este método de login não está ativado. Fale com a SP Parfum.";
+    case "auth/unauthorized-domain": return "Este site não está autorizado para login. Fale com a SP Parfum.";
+    case "auth/operation-not-supported-in-this-environment": return "Este navegador não permite a janela de login. Tente em outro navegador.";
+    case "auth/web-storage-unsupported": return "O navegador está bloqueando o armazenamento do login. Ative os cookies e tente novamente.";
+    case "auth/invalid-api-key": return "Configuração de login inválida. Fale com a SP Parfum.";
     case "auth/requires-recent-login": return "Por segurança, entre novamente e tente outra vez.";
     default: return "Não foi possível concluir. Tente novamente.";
   }
@@ -226,15 +232,35 @@ async function afterSignedIn(user, greeting) {
   }
 }
 
+/* Erros em que a janela de login (popup) não funciona neste navegador:
+   cai para o login por redirecionamento, que volta para o site depois. */
+var POPUP_FALLBACK_CODES = ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment"];
+
+async function signInWithProvider(provider) {
+  try {
+    var result = await signInWithPopup(auth, provider);
+    await afterSignedIn(result.user, "Login feito! Bem-vindo(a) à SP Parfum.");
+  } catch (err) {
+    console.warn("SP Parfum: falha no login.", err && err.code);
+    if (err && POPUP_FALLBACK_CODES.indexOf(err.code) !== -1) {
+      try {
+        await signInWithRedirect(auth, provider);
+        return;
+      } catch (redirectErr) {
+        showMsg(translateError(redirectErr), "error");
+        return;
+      }
+    }
+    showMsg(translateError(err), "error");
+  }
+}
+
 async function signInWithGoogle() {
   if (!auth) return;
   setBusy(true);
   showMsg("");
   try {
-    var result = await signInWithPopup(auth, new GoogleAuthProvider());
-    await afterSignedIn(result.user, "Login feito! Bem-vindo(a) à SP Parfum.");
-  } catch (err) {
-    showMsg(translateError(err), "error");
+    await signInWithProvider(new GoogleAuthProvider());
   } finally {
     setBusy(false);
   }
@@ -247,10 +273,7 @@ async function signInWithFacebook() {
   try {
     var provider = new FacebookAuthProvider();
     provider.addScope("email");
-    var result = await signInWithPopup(auth, provider);
-    await afterSignedIn(result.user, "Login feito! Bem-vindo(a) à SP Parfum.");
-  } catch (err) {
-    showMsg(translateError(err), "error");
+    await signInWithProvider(provider);
   } finally {
     setBusy(false);
   }
@@ -441,6 +464,17 @@ try {
         updateAuthButton();
         notifyChange();
       });
+    });
+    /* Volta do login por redirecionamento (usado quando a janela de
+       login não funciona no navegador, comum no iPhone): conclui o
+       login e abre a conta ou o cadastro para completar. */
+    getRedirectResult(auth).then(function (result) {
+      if (result && result.user) {
+        afterSignedIn(result.user, "Login feito! Bem-vindo(a) à SP Parfum.");
+      }
+    }).catch(function (err) {
+      console.warn("SP Parfum: falha no retorno do login.", err && err.code);
+      showMsg(translateError(err), "error");
     });
   }
 } catch (e) {
