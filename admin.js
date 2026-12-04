@@ -32,6 +32,11 @@ import {
 
 var ADMIN_EMAIL = "patrick.pinheiro00@gmail.com";
 var STATUS_OPTIONS = ["Recebido", "Em preparo", "A caminho", "Entregue", "Cancelado"];
+/* O Storage (upload de fotos) só funciona depois de ligar o Blaze no
+   console do Firebase — hoje ele está desligado, então as fotos vão
+   comprimidas para o banco de dados (grátis). Quando o Blaze for
+   ligado, mude para true e o upload volta a ir para o Storage. */
+var STORAGE_ENABLED = false;
 
 var app = null, auth = null, db = null, storage = null;
 try {
@@ -281,7 +286,7 @@ function renderProductsAdmin() {
     b.addEventListener("click", function () { toggleHideProduct(b.getAttribute("data-code")); });
   });
   el.querySelectorAll(".admin-p-del").forEach(function (b) {
-    b.addEventListener("click", function () { deleteProduct(b.getAttribute("data-code")); });
+    b.addEventListener("click", function () { deleteProduct(b.getAttribute("data-code"), b); });
   });
 }
 async function importCatalog() {
@@ -333,6 +338,8 @@ function openProductForm(code) {
   editingCode = code || null;
   editingImage = "";
   form.reset();
+  var saveBtn = $("admin-product-save");
+  if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "Salvar perfume"; }
   $("admin-p-photo-preview").innerHTML = "";
   $("admin-product-msg").textContent = "";
   var codeInput = $("admin-p-code");
@@ -396,11 +403,11 @@ function compressToDataURL(file, maxSide, quality) {
   });
 }
 async function uploadPhoto(code, file) {
-  if (storage) {
+  if (STORAGE_ENABLED && storage) {
     try {
       var up = await uploadBytes(storageRef(storage, "product-images/" + code + ".jpg"), file);
       return await getDownloadURL(up.ref);
-    } catch (e) { /* Storage desligado: guarda a foto no banco de dados */ }
+    } catch (e) { /* sem Storage: guarda a foto no banco de dados */ }
   }
   return await compressToDataURL(file, 700, 0.78);
 }
@@ -422,11 +429,11 @@ async function saveProductForm(event) {
     100: Number($("admin-p-price100").value) || 0
   };
   var saveBtn = $("admin-product-save");
-  if (saveBtn) saveBtn.disabled = true;
+  if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "Salvando…"; }
   try {
     if (!editingCode) {
       var exists = await getDoc(doc(db, "products", code));
-      if (exists.exists()) { fail("Já existe um perfume com o código " + code + "."); if (saveBtn) saveBtn.disabled = false; return; }
+      if (exists.exists()) { fail("Já existe um perfume com o código " + code + "."); if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "Salvar perfume"; } return; }
     }
     var image = editingImage;
     var file = $("admin-p-photo").files && $("admin-p-photo").files[0];
@@ -435,7 +442,7 @@ async function saveProductForm(event) {
         image = await uploadPhoto(code, file);
       } catch (e) {
         fail("Não foi possível usar essa foto. Tente outra imagem.");
-        if (saveBtn) saveBtn.disabled = false;
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "Salvar perfume"; }
         return;
       }
     }
@@ -464,7 +471,7 @@ async function saveProductForm(event) {
     closeProductForm();
   } catch (e) {
     fail("Não foi possível salvar o perfume. Tente novamente.");
-    if (saveBtn) saveBtn.disabled = false;
+    if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "Salvar perfume"; }
   }
 }
 async function toggleHideProduct(code) {
@@ -478,14 +485,29 @@ async function toggleHideProduct(code) {
     alert("Não foi possível alterar a visibilidade. Tente novamente.");
   }
 }
-async function deleteProduct(code) {
-  if (!window.confirm("Excluir o perfume " + code + " da vitrine? Ele some do catálogo. Essa ação não pode ser desfeita.")) return;
+/* Excluir em dois toques (sem o diálogo nativo do navegador, que
+   alguns navegadores bloqueiam): o primeiro toque pede confirmação,
+   o segundo exclui de verdade. */
+async function deleteProduct(code, btn) {
+  if (!btn || btn.getAttribute("data-confirm") !== "1") {
+    if (btn) {
+      btn.setAttribute("data-confirm", "1");
+      btn.textContent = "Confirmar exclusão?";
+      setTimeout(function () {
+        if (btn.isConnected) { btn.removeAttribute("data-confirm"); btn.textContent = "Excluir"; }
+      }, 5000);
+    }
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "Excluindo…";
   try {
     await deleteDoc(doc(db, "products", code));
     productsCache = null;
     await loadProductsAdmin();
   } catch (e) {
     alert("Não foi possível excluir. Tente novamente.");
+    await loadProductsAdmin();
   }
 }
 
