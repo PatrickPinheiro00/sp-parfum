@@ -102,13 +102,9 @@ button, a { touch-action: manipulation; }
 .btn-gold { background: var(--gold); color: var(--green-dark); }
 .btn-gold:hover { background: #d3af68; }
 .hero-visual {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(197, 160, 89, 0.5);
-  border-radius: 24px; padding: 36px 20px 28px;
+  border-radius: 24px; padding: 12px 20px;
   display: flex; flex-direction: column; align-items: center; gap: 18px;
-  box-shadow: 0 0 60px rgba(197, 160, 89, 0.18);
 }
-.hero-visual figcaption { color: var(--gold); letter-spacing: 0.24em; font-size: 12px; text-transform: uppercase; text-align: center; }
 .hero-photo {
   display: block; width: min(100%, 340px); height: auto;
   filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35));
