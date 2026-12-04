@@ -272,10 +272,11 @@ async function signInWithFacebook() {
   showMsg("");
   try {
     var provider = new FacebookAuthProvider();
-    /* Não pedir o escopo "email": o aplicativo do Facebook rejeita
-       ("Invalid Scopes: email") e o login falha antes de abrir a
-       autorização. Com o perfil público padrão o login funciona; o
-       e-mail fica vazio para quem entra com Facebook. */
+    /* Pedir SÓ public_profile: o Firebase acrescenta "email" por
+       conta própria quando nenhum escopo é informado (o diálogo do
+       Facebook rejeita "Invalid Scopes: email" neste aplicativo).
+       Testar se pedir só public_profile evita o email. */
+    provider.addScope("public_profile");
     await signInWithProvider(provider);
   } finally {
     setBusy(false);
