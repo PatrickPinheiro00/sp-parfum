@@ -30,6 +30,16 @@ service cloud.firestore {
       allow create: if isOwner(userId);
       allow update: if isAdmin();
     }
+    /* Cópia global dos pedidos (orders/{id}, mesmo id do pedido na
+       conta do cliente, com o campo uid): é ela que o painel do
+       administrador lê — uma consulta comum, sem grupo de coleção.
+       Só o administrador lê a lista; cada cliente só lê a própria
+       cópia; criar exige que o campo uid seja o próprio usuário. */
+    match /orders/{orderId} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == resource.data.uid);
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.uid;
+      allow update: if isAdmin();
+    }
     match /products/{productId} {
       allow read: if true;
       allow write: if isAdmin();

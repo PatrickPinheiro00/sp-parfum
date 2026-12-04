@@ -7,7 +7,6 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import {
   getFirestore,
   collection,
-  collectionGroup,
   doc,
   getDoc,
   getDocs,
@@ -17,7 +16,6 @@ import {
   query,
   orderBy,
   limit,
-  where,
   getCountFromServer,
   serverTimestamp,
   writeBatch,
@@ -124,7 +122,7 @@ async function loadDashboard() {
   }).length;
   $("metric-sales-today").textContent = String(salesToday);
   try {
-    var total = await getCountFromServer(collectionGroup(db, "orders"));
+    var total = await getCountFromServer(collection(db, "orders"));
     $("metric-sales-total").textContent = String(total.data().count);
   } catch (e) {
     $("metric-sales-total").textContent = String(orders.length);
@@ -158,13 +156,17 @@ function renderTop10(orders) {
 }
 
 /* ---------- pedidos ---------- */
+/* Os pedidos ficam na coleção global "orders" (uma cópia do pedido da
+   conta do cliente, com o mesmo id). O painel lê essa coleção — uma
+   consulta comum, sem grupo de coleção — e o cliente continua lendo
+   o pedido na própria conta (users/{uid}/orders). */
 async function loadOrdersData() {
   if (ordersCache) return ordersCache;
   var list = [];
   try {
-    var snap = await getDocs(query(collectionGroup(db, "orders"), orderBy("createdAt", "desc"), limit(500)));
+    var snap = await getDocs(query(collection(db, "orders"), orderBy("createdAt", "desc"), limit(500)));
     snap.forEach(function (d) {
-      list.push({ refPath: d.ref.path, data: d.data() || {} });
+      list.push({ id: d.id, data: d.data() || {} });
     });
     /* Só guarda em cache quando a leitura deu certo: se falhar, a
        próxima abertura tenta de novo em vez de mostrar "nenhum pedido"
@@ -183,7 +185,7 @@ async function loadOrders() {
   try {
     orders = await loadOrdersData();
   } catch (e) {
-    el.innerHTML = '<p class="orders-empty">Não foi possível carregar os pedidos agora. Recarregue a página e tente novamente.</p>';
+    el.innerHTML = '<p class="orders-empty">Não foi possível carregar os pedidos agora (código: ' + esc(e && e.code) + '). Recarregue a página e tente novamente.</p>';
     return;
   }
   if (orders.length === 0) {
@@ -198,7 +200,7 @@ async function loadOrders() {
     var options = STATUS_OPTIONS.map(function (s) {
       return '<option value="' + esc(s) + '"' + (d.status === s ? " selected" : "") + '>' + esc(s) + '</option>';
     }).join("");
-    return '<article class="order-card admin-order" data-ref="' + esc(o.refPath) + '">' +
+    return '<article class="order-card admin-order" data-id="' + esc(o.id) + '">' +
       '<header class="order-date">' + esc(fmtDate(d.createdAt) || fmtDate(d.createdAtMs) || "Pedido") + '</header>' +
       '<p class="admin-order-customer"><strong>' + esc(d.customerName || "Cliente") + '</strong>' +
       (d.customerEmail ? ' · ' + esc(d.customerEmail) : "") +
@@ -207,27 +209,36 @@ async function loadOrders() {
       '<div class="order-total"><span>Total</span><strong>' + brl(d.total) + '</strong></div>' +
       (d.address ? '<p class="order-address">Entrega em: ' + esc(d.address) + '</p>' : "") +
       '<div class="field admin-status-field"><label>Andamento do pedido</label>' +
-      '<select class="admin-status-select" data-ref="' + esc(o.refPath) + '">' + options + '</select></div>' +
+      '<select class="admin-status-select" data-id="' + esc(o.id) + '">' + options + '</select></div>' +
       '</article>';
   }).join("");
   el.querySelectorAll(".admin-status-select").forEach(function (sel) {
     sel.addEventListener("change", function () {
-      changeOrderStatus(sel.getAttribute("data-ref"), sel.value, sel);
+      changeOrderStatus(sel.getAttribute("data-id"), sel.value, sel);
     });
   });
 }
-async function changeOrderStatus(refPath, status, sel) {
+async function changeOrderStatus(id, status, sel) {
   if (!db) return;
   sel.disabled = true;
   try {
-    var parts = refPath.split("/");
-    await updateDoc(doc(db, parts[0], parts[1], parts[2], parts[3]), {
+    /* Atualiza a cópia do painel e a cópia da conta do cliente (é de
+       lá que o "Acompanhar pedido" lê o andamento). */
+    await updateDoc(doc(db, "orders", id), {
       status: status,
       statusUpdatedAt: serverTimestamp()
     });
+    var order = null;
     if (ordersCache) {
-      ordersCache.forEach(function (o) { if (o.refPath === refPath) o.data.status = status; });
+      ordersCache.forEach(function (o) { if (o.id === id) order = o; });
     }
+    if (order && order.data.uid) {
+      await updateDoc(doc(db, "users", order.data.uid, "orders", id), {
+        status: status,
+        statusUpdatedAt: serverTimestamp()
+      });
+    }
+    if (order) order.data.status = status;
     sel.disabled = false;
   } catch (e) {
     sel.disabled = false;

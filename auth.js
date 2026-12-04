@@ -343,7 +343,7 @@ async function saveOrder(order) {
       });
     if (items.length === 0) return false;
     var total = items.reduce(function (sum, it) { return sum + it.unitPrice * it.qty; }, 0);
-    await addDoc(collection(db, "users", currentUser.uid, "orders"), {
+    var data = {
       items: items,
       total: total,
       address: cleanStr(order && order.address, 300),
@@ -359,7 +359,20 @@ async function saveOrder(order) {
       customerWhatsapp: profile ? cleanStr(profile.whatsapp, 40) : "",
       createdAt: serverTimestamp(),
       createdAtMs: Date.now()
-    });
+    };
+    /* O pedido fica na conta do cliente (users/{uid}/orders) e numa
+       cópia global (orders/{id}) para o painel do administrador ler
+       sem depender de consulta de grupo de coleção. Se a cópia
+       falhar, o pedido do cliente já está salvo e o erro só é
+       registrado — o checkout nunca trava por isso. */
+    var orderRef = doc(collection(db, "users", currentUser.uid, "orders"));
+    await setDoc(orderRef, data);
+    try {
+      var mirror = Object.assign({}, data, { uid: currentUser.uid });
+      await setDoc(doc(db, "orders", orderRef.id), mirror);
+    } catch (e) {
+      console.warn("SP Parfum: pedido salvo na conta, mas a cópia do painel falhou.", e && e.code);
+    }
     return true;
   } catch (e) {
     console.warn("SP Parfum: não foi possível registrar o pedido no histórico.", e && e.code);
