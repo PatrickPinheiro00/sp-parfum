@@ -272,10 +272,11 @@
     return n;
   }
 
-  /* Fotos do card em carrossel: a foto da marca, o frasco recortado e,
-     quando o perfume tem foto própria (inspiração ou enviada pelo
-     administrador), ela também entra na rotação. O carrossel troca de
-     foto a cada 1 segundo (ver startCarousels). */
+  /* Fotos do card em carrossel: a foto da marca e, quando o perfume
+     tem foto própria (inspiração ou enviada pelo administrador), ela
+     também entra na rotação. Sem foto própria, o card mostra só a
+     foto da marca. O carrossel troca de foto a cada 1 segundo
+     (ver startCarousels). */
   function carouselImages(p) {
     var list = ["images/frasco-card.jpg"];
     if (p.image && (/^images\/SP-\d+\.jpg$/.test(p.image) ||
@@ -283,7 +284,6 @@
         /^data:image\/(jpeg|png|webp);base64,/.test(p.image))) {
       list.push(p.image);
     }
-    list.push("images/frasco-sp.png");
     return list;
   }
 
