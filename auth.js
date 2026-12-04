@@ -10,7 +10,6 @@ import {
   getAuth,
   GoogleAuthProvider,
   FacebookAuthProvider,
-  signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
   signInWithEmailAndPassword,
@@ -232,25 +231,18 @@ async function afterSignedIn(user, greeting) {
   }
 }
 
-/* Erros em que a janela de login (popup) não funciona neste navegador:
-   cai para o login por redirecionamento, que volta para o site depois. */
-var POPUP_FALLBACK_CODES = ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment"];
-
+/* Login SEMPRE por redirecionamento (não por janela popup): no iPhone e
+   nos navegadores dentro de aplicativos (WhatsApp, Instagram, Facebook)
+   a popup abre como aba e o retorno dela nunca chega ao site — o
+   Facebook autoriza, mas o site continua desconectado, sem erro algum.
+   No redirecionamento o navegador volta para o site e o login é
+   concluído ao carregar a página (getRedirectResult, no fim do arquivo).
+   O carrinho sobrevive, pois já é guardado no localStorage. */
 async function signInWithProvider(provider) {
   try {
-    var result = await signInWithPopup(auth, provider);
-    await afterSignedIn(result.user, "Login feito! Bem-vindo(a) à SP Parfum.");
+    await signInWithRedirect(auth, provider);
   } catch (err) {
     console.warn("SP Parfum: falha no login.", err && err.code);
-    if (err && POPUP_FALLBACK_CODES.indexOf(err.code) !== -1) {
-      try {
-        await signInWithRedirect(auth, provider);
-        return;
-      } catch (redirectErr) {
-        showMsg(translateError(redirectErr), "error");
-        return;
-      }
-    }
     showMsg(translateError(err), "error");
   }
 }
@@ -272,11 +264,9 @@ async function signInWithFacebook() {
   showMsg("");
   try {
     var provider = new FacebookAuthProvider();
-    /* Pedir SÓ public_profile: o Firebase acrescenta "email" por
-       conta própria quando nenhum escopo é informado (o diálogo do
-       Facebook rejeita "Invalid Scopes: email" neste aplicativo).
-       Testar se pedir só public_profile evita o email. */
-    provider.addScope("public_profile");
+    /* O Firebase pede sempre public_profile + email ao Facebook; a
+       permissão "email" já foi ativada no aplicativo (Meta for
+       Developers), por isso o diálogo é aceito. */
     await signInWithProvider(provider);
   } finally {
     setBusy(false);
