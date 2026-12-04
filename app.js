@@ -180,6 +180,35 @@
     return lines.join("\n");
   }
 
+  /* Pedido para o histórico da conta logada (auth.js grava no
+     Firestore): cada escolha com valor por unidade, total e o
+     endereço de entrega do momento. Só existe registro para quem está
+     logado; visitante pede pelo WhatsApp como antes. */
+  function buildOrder() {
+    var p = authProfile();
+    return {
+      items: cart.map(function (it) {
+        var prod = byCode[it.code];
+        return {
+          code: it.code,
+          size: it.size,
+          qty: it.qty,
+          unitPrice: prod ? prod.prices[String(it.size)] : 0
+        };
+      }),
+      total: cartTotal(),
+      address: p ? p.address || "" : ""
+    };
+  }
+  function recordOrder() {
+    try {
+      if (window.SPAuth && typeof window.SPAuth.saveOrder === "function") {
+        var done = window.SPAuth.saveOrder(buildOrder());
+        if (done && typeof done.catch === "function") done.catch(function () { /* o pedido no WhatsApp já foi enviado */ });
+      }
+    } catch (e) { /* o registro nunca pode travar o pedido */ }
+  }
+
   function openDrawer() {
     renderCart();
     drawer.classList.add("open");
@@ -414,6 +443,7 @@
     if (checkoutBtn) {
       checkoutBtn.addEventListener("click", function () {
         if (cart.length === 0) return;
+        recordOrder();
         window.open(waLink(checkoutMessage()), "_blank", "noopener,noreferrer");
       });
     }

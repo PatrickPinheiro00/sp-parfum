@@ -1,13 +1,18 @@
 /* SP Parfum — regras do Firestore (cole no console do Firebase).
    Como aplicar: Firebase console > Firestore Database > Regras >
    cole este conteúdo e clique em Publicar.
-   Cada pessoa só lê e escreve o próprio documento em "users/{uid}".
+   Cada pessoa só lê e escreve o próprio documento em "users/{uid}" e
+   só cria e lê os próprios pedidos em "users/{uid}/orders/{orderId}"
+   (o pedido é o registro de compras que aparece em "Minha conta").
    Nenhum outro acesso é permitido. */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /users/{userId}/orders/{orderId} {
+      allow read, create: if request.auth != null && request.auth.uid == userId;
     }
     match /{document=**} {
       allow read, write: if false;

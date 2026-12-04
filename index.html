@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261204-pedidos">
 </head>
 <body>
   <header class="site-header">
@@ -205,6 +205,7 @@
         <!-- Minha conta -->
         <div id="auth-view-account" hidden>
           <p class="auth-email-line">E-mail: <strong id="auth-account-email"></strong></p>
+          <h3 class="auth-section-title">Meus dados</h3>
           <form id="auth-account-form" novalidate>
             <div class="field">
               <label for="auth-account-name">Nome</label>
@@ -214,13 +215,16 @@
               <label for="auth-account-whatsapp">WhatsApp</label>
               <input type="tel" id="auth-account-whatsapp" autocomplete="tel" placeholder="(85) 98639-2217">
             </div>
+            <h3 class="auth-section-title">Local de entrega</h3>
             <div class="field">
               <label for="auth-account-address">Endereço de entrega</label>
               <input type="text" id="auth-account-address" autocomplete="street-address" placeholder="Rua, número, bairro, cidade">
             </div>
             <button type="submit" class="btn btn-green auth-submit">Salvar alterações</button>
           </form>
-          <p class="auth-note">Seus dados ficam salvos só na sua conta e vão preenchidos nos seus pedidos.</p>
+          <p class="auth-note">Seus dados ficam salvos só na sua conta e vão preenchidos nos seus pedidos. Mudou de endereço? Atualize o local de entrega acima e salve — o próximo pedido já vai com o endereço novo.</p>
+          <h3 class="auth-section-title">Meus pedidos</h3>
+          <div id="auth-orders-list" class="orders-list"></div>
           <button type="button" class="btn btn-outline auth-submit" id="auth-signout">Sair da conta</button>
         </div>
       </div>
@@ -244,8 +248,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="firebase-config.js?v=20261204-popup"></script>
-  <script type="module" src="auth.js?v=20261204-popup"></script>
-  <script src="app.js?v=20261204-popup"></script>
+  <script src="firebase-config.js?v=20261204-pedidos"></script>
+  <script type="module" src="auth.js?v=20261204-pedidos"></script>
+  <script src="app.js?v=20261204-pedidos"></script>
 </body>
 </html>

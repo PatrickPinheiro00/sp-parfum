@@ -25,6 +25,12 @@ import {
   doc,
   getDoc,
   setDoc,
+  collection,
+  addDoc,
+  query,
+  orderBy,
+  limit,
+  getDocs,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -44,7 +50,17 @@ window.SPAuth = {
   getUser: function () {
     return currentUser ? { uid: currentUser.uid, email: currentUser.email || "" } : null;
   },
-  onChange: function (cb) { if (typeof cb === "function") changeListeners.push(cb); }
+  onChange: function (cb) { if (typeof cb === "function") changeListeners.push(cb); },
+  /* Grava o pedido no histórico da conta (users/{uid}/orders). Só
+     existe pedido registrado para quem está logado; visitante pede
+     pelo WhatsApp como antes, sem registro. O pedido real continua
+     sendo o que chega no WhatsApp — o histórico é só o registro para
+     o cliente rever datas, escolhas e valores. Devolve uma Promise
+     que resolve true/false (nunca rejeita: o checkout não pode travar
+     por causa do registro). */
+  saveOrder: function (order) {
+    return saveOrder(order);
+  }
 };
 
 function notifyChange() {
@@ -121,6 +137,7 @@ function openAuthModal(view) {
   if (view === "account" && currentUser) {
     fillAccountForm();
     showView("account");
+    loadOrders();
   } else if (view === "complete" && currentUser) {
     fillCompleteForm();
     showView("complete");
@@ -198,6 +215,106 @@ function fillCompleteForm() {
   if (completeName) completeName.value = profile ? profile.name : "";
   if (completeWhatsapp) completeWhatsapp.value = profile ? profile.whatsapp : "";
   if (completeAddress) completeAddress.value = profile ? profile.address : "";
+}
+
+/* ---------- histórico de pedidos (Meus pedidos) ---------- */
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function brlAuth(v) {
+  var n = Number(v) || 0;
+  return "R$ " + n.toFixed(2).replace(".", ",");
+}
+function orderDate(d) {
+  var date = null;
+  if (d && typeof d.toDate === "function") { try { date = d.toDate(); } catch (e) { date = null; } }
+  if (!date && d && typeof d === "number") date = new Date(d);
+  if (!date || isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" }) +
+    " · " + date.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+}
+
+/* Grava um pedido no histórico da conta logada. O pedido chega como
+   { items: [{code, size, qty, unitPrice}], total, address } — tudo
+   vindo do carrinho (app.js). Validação leve: só o dono escreve na
+   própria subcoleção (a regra do Firestore também garante isso). */
+async function saveOrder(order) {
+  if (!auth || !db || !currentUser) return false;
+  try {
+    var items = (order && Array.isArray(order.items) ? order.items : [])
+      .filter(function (it) {
+        return it && typeof it.code === "string" && [25, 50, 100].indexOf(Number(it.size)) !== -1 &&
+          Number(it.qty) >= 1 && Number(it.qty) <= 99 && Number(it.unitPrice) >= 0;
+      })
+      .slice(0, 50)
+      .map(function (it) {
+        return {
+          code: cleanStr(it.code, 10),
+          size: Number(it.size),
+          qty: Math.floor(Number(it.qty)),
+          unitPrice: Number(it.unitPrice)
+        };
+      });
+    if (items.length === 0) return false;
+    var total = items.reduce(function (sum, it) { return sum + it.unitPrice * it.qty; }, 0);
+    await addDoc(collection(db, "users", currentUser.uid, "orders"), {
+      items: items,
+      total: total,
+      address: cleanStr(order && order.address, 300),
+      channel: "whatsapp",
+      createdAt: serverTimestamp(),
+      createdAtMs: Date.now()
+    });
+    return true;
+  } catch (e) {
+    console.warn("SP Parfum: não foi possível registrar o pedido no histórico.", e && e.code);
+    return false;
+  }
+}
+
+/* Carrega os pedidos da conta (mais recentes primeiro) e mostra no
+   "Minha conta": data, cada escolha com valor por unidade e total. */
+var ordersEl = null;
+async function loadOrders() {
+  if (!ordersEl) ordersEl = $("auth-orders-list");
+  if (!ordersEl) return;
+  if (!auth || !db || !currentUser) {
+    ordersEl.innerHTML = '<p class="orders-empty">Entre na sua conta para ver seus pedidos.</p>';
+    return;
+  }
+  ordersEl.innerHTML = '<p class="orders-empty">Carregando seus pedidos…</p>';
+  try {
+    var snap = await getDocs(query(
+      collection(db, "users", currentUser.uid, "orders"),
+      orderBy("createdAt", "desc"), limit(20)
+    ));
+    var list = [];
+    snap.forEach(function (d) { list.push(d.data() || {}); });
+    if (list.length === 0) {
+      ordersEl.innerHTML = '<p class="orders-empty">Você ainda não fez nenhum pedido por aqui. Seus pedidos vão aparecer aqui com data, produtos e valores.</p>';
+      return;
+    }
+    ordersEl.innerHTML = list.map(function (o) {
+      var items = Array.isArray(o.items) ? o.items : [];
+      var dateLabel = orderDate(o.createdAt) || orderDate(o.createdAtMs) || "Pedido";
+      var itemsHtml = items.map(function (it) {
+        var sub = (Number(it.unitPrice) || 0) * (Number(it.qty) || 0);
+        return '<div class="order-item"><span>' + escHtml(it.code) + ' · ' + Number(it.size) +
+          'ml · ' + Number(it.qty) + 'x · ' + brlAuth(it.unitPrice) + ' cada</span>' +
+          '<strong>' + brlAuth(sub) + '</strong></div>';
+      }).join("");
+      var addr = o.address ? '<p class="order-address">Entrega em: ' + escHtml(o.address) + '</p>' : "";
+      return '<article class="order-card"><header class="order-date">' + escHtml(dateLabel) +
+        '</header>' + itemsHtml +
+        '<div class="order-total"><span>Total</span><strong>' + brlAuth(o.total) + '</strong></div>' +
+        addr + '</article>';
+    }).join("");
+  } catch (e) {
+    console.warn("SP Parfum: não foi possível carregar os pedidos.", e && e.code);
+    ordersEl.innerHTML = '<p class="orders-empty">Não foi possível carregar seus pedidos agora. Tente novamente em instantes.</p>';
+  }
 }
 
 function fillAccountForm() {
