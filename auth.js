@@ -272,7 +272,10 @@ async function signInWithFacebook() {
   showMsg("");
   try {
     var provider = new FacebookAuthProvider();
-    provider.addScope("email");
+    /* Não pedir o escopo "email": o aplicativo do Facebook rejeita
+       ("Invalid Scopes: email") e o login falha antes de abrir a
+       autorização. Com o perfil público padrão o login funciona; o
+       e-mail fica vazio para quem entra com Facebook. */
     await signInWithProvider(provider);
   } finally {
     setBusy(false);
