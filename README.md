@@ -67,6 +67,46 @@ O número aparece em `app.js` (na linha `WHATSAPP_NUMBER`) e nos links de
 `index.html`, `historia.html` e `404.html`. Troque em todos os lugares —
 o número é `5585986392217` (55 + DDD 85 + 98639-2217).
 
+## Contas e login (Firebase)
+
+O login usa o Firebase (projeto **sp-parfum-b7b71**, plano gratuito
+Spark), sem servidor próprio. Arquivos envolvidos:
+
+- `firebase-config.js` — configuração pública do app web (só identifica
+  o projeto; não dá acesso aos dados).
+- `auth.js` — login com Google e com e-mail/senha, recuperação de senha,
+  cadastro e edição do perfil.
+- `firestore.rules` — regras do banco (só para copiar no console, o
+  site não as aplica sozinho).
+
+### Passos feitos uma vez no console do Firebase
+
+1. **Regras do Firestore:** Firebase console → Firestore Database →
+   Regras → cole o conteúdo de `firestore.rules` e clique em Publicar.
+   Cada pessoa só lê e escreve o próprio documento (`users/{uid}`).
+2. **Domínio autorizado (obrigatório para o login com Google no site):**
+   Firebase console → Authentication → Settings → Authorized domains →
+   Add domain → `patrickpinheiro00.github.io`. Sem isso, o pop-up do
+   Google é bloqueado com erro de domínio não autorizado.
+3. O login com Facebook ainda não está ativado e aparece como
+   “em breve”. Para ativá-lo, crie um app no Facebook Developers,
+   ative o provedor Facebook em Authentication → Sign-in method e
+   remova o `disabled` do botão no HTML e a trava no `auth.js`.
+
+### Como a pessoa usa
+
+- Toca em **Entrar** no topo do site e escolhe Google, ou cria uma
+  conta com e-mail e senha (nome e WhatsApp são pedidos no cadastro).
+- Na primeira vez, se faltar nome ou WhatsApp, o site pede para
+  **completar o cadastro** (nome, WhatsApp e endereço de entrega).
+- Depois, os dados já vão preenchidos no pedido do WhatsApp e o
+  carrinho mostra “Logado como …”. Em **Minha conta** dá para editar
+  nome, WhatsApp e endereço, e sair da conta.
+- **Esqueci a senha:** na tela de login, digite o e-mail e toque em
+  “Esqueci a senha”. O Firebase envia um link de recuperação para
+  esse e-mail (confira também o spam). A senha nunca é pedida nem
+  guardada pelo site.
+
 ## Estrutura dos arquivos
 
 | Arquivo | O que é |
@@ -76,6 +116,9 @@ o número é `5585986392217` (55 + DDD 85 + 98639-2217).
 | `404.html` | Página de erro (rota inexistente) |
 | `styles.css` | Toda a aparência do site (cores, fontes, layout) |
 | `app.js` | Filtros, modal de detalhes e carrinho |
+| `firebase-config.js` | Configuração pública do projeto Firebase |
+| `auth.js` | Login com Google/e-mail, recuperação de senha e perfil |
+| `firestore.rules` | Regras do Firestore (copiar no console do Firebase) |
 | `data/products.json` | Os 118 perfumes: código, gênero, família, descrição, pirâmide olfativa e preços |
 | `.nojekyll` | Diz ao GitHub Pages para servir os arquivos como estão |
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://lh3.googleusercontent.com data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://firebase.googleapis.com; frame-src https://sp-parfum-b7b71.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <title>SP Parfum — Catálogo</title>
   <meta name="description" content="SP Parfum — Sua nova coleção. Perfumes simples, sofisticados e feitos para não passar despercebido. Pedidos pelo WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +25,9 @@
         <a href="historia.html">Nossa História</a>
         <a href="https://wa.me/5585986392217" target="_blank" rel="noopener noreferrer">Contato</a>
       </nav>
+      <button type="button" class="auth-button" id="auth-btn" aria-label="Entrar ou criar uma conta">
+        <span aria-hidden="true">👤</span> <span id="auth-btn-label">Entrar</span>
+      </button>
       <button type="button" class="cart-button" data-open-cart aria-label="Abrir carrinho">
         <span aria-hidden="true">🛍</span> <span class="cart-label">Carrinho</span>
         <span class="cart-count is-zero" data-cart-count>0</span>
@@ -130,6 +133,100 @@
     </div>
   </div>
 
+  <!-- Login / Minha conta -->
+  <div class="modal-overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal auth-modal">
+      <div class="modal-head">
+        <div>
+          <span class="card-eyebrow">MINHA CONTA</span>
+          <h2 id="auth-title">Entrar</h2>
+        </div>
+        <button type="button" class="modal-close" data-auth-close aria-label="Fechar login">✕</button>
+      </div>
+      <div class="modal-body auth-body">
+        <p class="auth-msg" id="auth-msg" role="alert" aria-live="polite"></p>
+        <!-- Entrar / Criar conta -->
+        <div id="auth-view-login">
+          <div class="auth-tabs" role="tablist" aria-label="Entrar ou criar conta">
+            <button type="button" class="auth-tab active" id="auth-tab-signin" role="tab" aria-selected="true">Entrar</button>
+            <button type="button" class="auth-tab" id="auth-tab-signup" role="tab" aria-selected="false">Criar conta</button>
+          </div>
+          <button type="button" class="btn btn-google" id="auth-google">
+            <span aria-hidden="true">G</span> Entrar com Google
+          </button>
+          <button type="button" class="btn btn-outline auth-provider" id="auth-facebook" disabled>
+            Entrar com Facebook <span class="auth-soon">em breve</span>
+          </button>
+          <p class="auth-note">O login com Facebook ainda não está ativado.</p>
+          <div class="auth-divider" aria-hidden="true"><span>ou com e-mail</span></div>
+          <form id="auth-form" novalidate>
+            <div id="auth-signup-fields" hidden>
+              <div class="field">
+                <label for="auth-name">Nome</label>
+                <input type="text" id="auth-name" autocomplete="name" placeholder="Seu nome">
+              </div>
+              <div class="field">
+                <label for="auth-whatsapp">WhatsApp</label>
+                <input type="tel" id="auth-whatsapp" autocomplete="tel" placeholder="(85) 98639-2217">
+              </div>
+            </div>
+            <div class="field">
+              <label for="auth-email">E-mail</label>
+              <input type="email" id="auth-email" autocomplete="email" placeholder="voce@email.com" required>
+            </div>
+            <div class="field">
+              <label for="auth-password">Senha</label>
+              <input type="password" id="auth-password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres" required minlength="6">
+            </div>
+            <button type="submit" class="btn btn-green auth-submit" id="auth-submit">Entrar</button>
+          </form>
+          <button type="button" class="link-button" id="auth-forgot">Esqueci a senha</button>
+        </div>
+        <!-- Complete seu cadastro -->
+        <div id="auth-view-complete" hidden>
+          <p class="auth-note">Complete seus dados uma vez só — depois eles já vão preenchidos nos seus pedidos.</p>
+          <p class="auth-email-line">E-mail: <strong id="auth-complete-email"></strong></p>
+          <form id="auth-complete-form" novalidate>
+            <div class="field">
+              <label for="auth-complete-name">Nome</label>
+              <input type="text" id="auth-complete-name" autocomplete="name" placeholder="Seu nome">
+            </div>
+            <div class="field">
+              <label for="auth-complete-whatsapp">WhatsApp</label>
+              <input type="tel" id="auth-complete-whatsapp" autocomplete="tel" placeholder="(85) 98639-2217">
+            </div>
+            <div class="field">
+              <label for="auth-complete-address">Endereço de entrega</label>
+              <input type="text" id="auth-complete-address" autocomplete="street-address" placeholder="Rua, número, bairro, cidade">
+            </div>
+            <button type="submit" class="btn btn-green auth-submit">Salvar meus dados</button>
+          </form>
+        </div>
+        <!-- Minha conta -->
+        <div id="auth-view-account" hidden>
+          <p class="auth-email-line">E-mail: <strong id="auth-account-email"></strong></p>
+          <form id="auth-account-form" novalidate>
+            <div class="field">
+              <label for="auth-account-name">Nome</label>
+              <input type="text" id="auth-account-name" autocomplete="name" placeholder="Seu nome">
+            </div>
+            <div class="field">
+              <label for="auth-account-whatsapp">WhatsApp</label>
+              <input type="tel" id="auth-account-whatsapp" autocomplete="tel" placeholder="(85) 98639-2217">
+            </div>
+            <div class="field">
+              <label for="auth-account-address">Endereço de entrega</label>
+              <input type="text" id="auth-account-address" autocomplete="street-address" placeholder="Rua, número, bairro, cidade">
+            </div>
+            <button type="submit" class="btn btn-green auth-submit">Salvar alterações</button>
+          </form>
+          <p class="auth-note">Seus dados ficam salvos só na sua conta e vão preenchidos nos seus pedidos.</p>
+          <button type="button" class="btn btn-outline auth-submit" id="auth-signout">Sair da conta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Carrinho -->
   <div class="drawer-overlay" id="drawer-overlay"></div>
   <aside class="drawer" id="cart-drawer" aria-label="Carrinho de compras">
@@ -147,6 +244,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="firebase-config.js"></script>
+  <script type="module" src="auth.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -111,6 +111,21 @@
     renderCart();
   }
 
+  /* Perfil da conta logada (auth.js), quando o login carregou.
+     Se o login não carregou (sem rede, por exemplo), devolve null e o
+     site segue funcionando como visitante — nunca quebra por isso. */
+  function authProfile() {
+    try {
+      if (window.SPAuth && typeof window.SPAuth.getProfile === "function") {
+        return window.SPAuth.getProfile();
+      }
+    } catch (e) { /* ignora */ }
+    return null;
+  }
+  function cleanProfileField(v) {
+    return typeof v === "string" ? v.trim().slice(0, 300) : "";
+  }
+
   function renderCart() {
     var qty = cartQty();
     cartCountEls.forEach(function (el) {
@@ -118,10 +133,13 @@
       el.classList.toggle("is-zero", qty === 0);
     });
     if (!cartItemsEl) return;
+    var p = authProfile();
+    var userLine = (p && p.name)
+      ? '<p class="cart-user">Logado como <strong>' + esc(p.name) + '</strong></p>' : "";
     if (cart.length === 0) {
-      cartItemsEl.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.<br>Escolha um perfume e toque em “Adicionar ao carrinho”.</p>';
+      cartItemsEl.innerHTML = userLine + '<p class="cart-empty">Seu carrinho está vazio.<br>Escolha um perfume e toque em “Adicionar ao carrinho”.</p>';
     } else {
-      cartItemsEl.innerHTML = cart.map(function (it) {
+      cartItemsEl.innerHTML = userLine + cart.map(function (it) {
         var p = byCode[it.code];
         var unit = p ? p.prices[String(it.size)] : 0;
         var label = p ? (p.code + " · " + p.family) : it.code;
@@ -143,6 +161,16 @@
 
   function checkoutMessage() {
     var lines = ["Olá! Gostaria de pedir:"];
+    /* Quem está logado envia os dados do cadastro junto — quem não está
+       logado pede exatamente como antes, sem nenhuma mudança. */
+    var p = authProfile();
+    if (p && (p.name || p.whatsapp || p.address)) {
+      lines.push("");
+      lines.push("Meus dados:");
+      if (cleanProfileField(p.name)) lines.push("Nome: " + cleanProfileField(p.name));
+      if (cleanProfileField(p.whatsapp)) lines.push("WhatsApp: " + cleanProfileField(p.whatsapp));
+      if (cleanProfileField(p.address)) lines.push("Endereço de entrega: " + cleanProfileField(p.address));
+    }
     cart.forEach(function (it) {
       var p = byCode[it.code];
       var unit = p ? p.prices[String(it.size)] : 0;
@@ -418,6 +446,10 @@
         else if (drawer && drawer.classList.contains("open")) closeDrawer();
       }
     });
+
+    /* Quando o login muda (entrou/saiu/atualizou o cadastro), o carrinho
+       mostra (ou esconde) o "Logado como ..." sem precisar recarregar. */
+    window.addEventListener("spauth:change", renderCart);
 
     renderCart();
 
