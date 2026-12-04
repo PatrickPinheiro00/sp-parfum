@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <title>Página não encontrada | SP Parfum</title>
+  <meta name="description" content="A página que você procura não existe ou foi movida.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html" aria-label="SP Parfum — início">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span class="logo-name"><b>SP</b> Parfum</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="index.html#catalogo">Catálogo</a>
+        <a href="historia.html">Nossa História</a>
+        <a href="https://wa.me/5585986392217" target="_blank" rel="noopener noreferrer">Contato</a>
+      </nav>
+      <button type="button" class="cart-button" data-open-cart aria-label="Abrir carrinho">
+        <span aria-hidden="true">🛍</span> <span class="cart-label">Carrinho</span>
+        <span class="cart-count is-zero" data-cart-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="notfound">
+    <h1>Página não encontrada</h1>
+    <p>A página que você procura não existe ou foi movida.</p>
+    <a class="btn btn-green" href="index.html">Voltar para o início</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>SP PARFUM</span>
+      <span class="gold-text">SEU CHEIRO CRIA LEMBRANÇAS</span>
+    </div>
+  </footer>
+
+  <!-- Carrinho -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Carrinho de compras">
+    <div class="drawer-head">
+      <h2>Seu carrinho (<span data-cart-count>0</span>)</h2>
+      <button type="button" class="modal-close" id="close-cart" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-foot">
+      <div class="cart-total-row"><span>Total</span><span id="cart-total">R$ 0,00</span></div>
+      <button type="button" class="btn btn-green" id="checkout-btn">Finalizar pedido no WhatsApp</button>
+      <p class="drawer-note">O pedido é enviado pelo WhatsApp. Pagamento e entrega são combinados por lá.</p>
+    </div>
+  </aside>
+
+  <!-- Modal (não usado nesta página, mas o app.js espera os elementos) -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="card-eyebrow">PERFUME</span>
+          <h2 id="modal-title" data-modal-title>SP-01</h2>
+        </div>
+        <button type="button" class="modal-close" aria-label="Fechar detalhes">✕</button>
+      </div>
+      <div class="modal-body" id="modal-content"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

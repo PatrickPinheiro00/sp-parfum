@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <title>SP Parfum — Catálogo</title>
+  <meta name="description" content="SP Parfum — Sua nova coleção. Perfumes simples, sofisticados e feitos para não passar despercebido. Pedidos pelo WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html" aria-label="SP Parfum — início">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span class="logo-name"><b>SP</b> Parfum</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html" class="active" aria-current="page">Início</a>
+        <a href="index.html#catalogo">Catálogo</a>
+        <a href="historia.html">Nossa História</a>
+        <a href="https://wa.me/5585986392217" target="_blank" rel="noopener noreferrer">Contato</a>
+      </nav>
+      <button type="button" class="cart-button" data-open-cart aria-label="Abrir carrinho">
+        <span aria-hidden="true">🛍</span> <span class="cart-label">Carrinho</span>
+        <span class="cart-count is-zero" data-cart-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="hero-eyebrow">SP Parfum · Desde 2025</p>
+          <h1>Sua nova coleção <span class="gold">SP Parfum</span></h1>
+          <p class="lead">Menos ruído. Mais presença. Perfumes simples, sofisticados e feitos para não passar despercebido.</p>
+          <a class="btn btn-light" href="#catalogo">Explorar ↗</a>
+        </div>
+        <figure class="hero-visual">
+          <div class="bottle bottle--large" aria-hidden="true">
+            <span class="bottle-cap"></span><span class="bottle-neck"></span>
+            <span class="bottle-body"><span class="bottle-label"><span class="monogram">S</span><span class="label-word">PARFUM</span></span></span>
+          </div>
+          <figcaption>SP Parfum · Seu cheiro cria lembranças</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="notice-strip">
+      <div class="wrap"><span class="info" aria-hidden="true">ⓘ</span> Catálogo online, verificar disponibilidade.</div>
+    </div>
+
+    <div class="wrap" id="catalogo">
+      <section class="filters" aria-labelledby="filters-title">
+        <h2 id="filters-title">Filtrar perfumes</h2>
+        <div class="filters-grid">
+          <div class="field">
+            <label for="search">Buscar</label>
+            <input type="search" id="search" placeholder="Código SP, nota olfativa..." autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="filter-family">Família</label>
+            <select id="filter-family"><option value="">Todas</option></select>
+          </div>
+          <div class="field">
+            <label for="filter-gender">Gênero</label>
+            <select id="filter-gender">
+              <option value="">Todos</option>
+              <option value="Feminino">Feminino</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Unissex">Unissex</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-note">Nota olfativa</label>
+            <select id="filter-note"><option value="">Todas</option></select>
+          </div>
+        </div>
+        <div class="filters-actions">
+          <span class="active-filters" id="active-filters" aria-live="polite"></span>
+          <button type="button" class="link-button is-hidden" id="clear-filters">✕ Limpar filtros</button>
+        </div>
+      </section>
+
+      <div class="catalog-head">
+        <span class="catalog-count" id="catalog-count" aria-live="polite">Carregando fragrâncias...</span>
+        <label class="sort-field">Ordenar
+          <select id="sort">
+            <option value="name">Nome A-Z</option>
+            <option value="code">Código SP</option>
+            <option value="price-asc">Menor preço</option>
+            <option value="price-desc">Maior preço</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid" id="grid" aria-live="polite"></div>
+
+      <div class="empty-state is-hidden" id="empty-state">
+        <h3>Nenhuma fragrância encontrada</h3>
+        <p>Ajuste a busca ou limpe os filtros.</p>
+        <button type="button" class="btn btn-green" id="empty-clear">Limpar filtros</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>SP PARFUM</span>
+      <span class="gold-text">SEU CHEIRO CRIA LEMBRANÇAS</span>
+    </div>
+  </footer>
+
+  <!-- Modal de detalhes -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="card-eyebrow">PERFUME</span>
+          <h2 id="modal-title" data-modal-title>SP-01</h2>
+        </div>
+        <button type="button" class="modal-close" aria-label="Fechar detalhes">✕</button>
+      </div>
+      <div class="modal-body" id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Carrinho -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Carrinho de compras">
+    <div class="drawer-head">
+      <h2>Seu carrinho (<span data-cart-count>0</span>)</h2>
+      <button type="button" class="modal-close" id="close-cart" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-foot">
+      <div class="cart-total-row"><span>Total</span><span id="cart-total">R$ 0,00</span></div>
+      <button type="button" class="btn btn-green" id="checkout-btn">Finalizar pedido no WhatsApp</button>
+      <p class="drawer-note">O pedido é enviado pelo WhatsApp. Pagamento e entrega são combinados por lá.</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

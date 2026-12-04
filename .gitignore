@@ -1,0 +1,9 @@
+# Segredos e arquivos locais — nunca vão para o repositório.
+.env
+.env.*
+*.env
+node_modules/
+*.log
+*.local
+.DS_Store
+Thumbs.db

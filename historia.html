@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <title>Nossa História | SP Parfum</title>
+  <meta name="description" content="A SP Parfum nasceu em 2025, a partir de uma insatisfação com o mercado da perfumaria.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html" aria-label="SP Parfum — início">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span class="logo-name"><b>SP</b> Parfum</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="index.html#catalogo">Catálogo</a>
+        <a href="historia.html" class="active" aria-current="page">Nossa História</a>
+        <a href="https://wa.me/5585986392217" target="_blank" rel="noopener noreferrer">Contato</a>
+      </nav>
+      <button type="button" class="cart-button" data-open-cart aria-label="Abrir carrinho">
+        <span aria-hidden="true">🛍</span> <span class="cart-label">Carrinho</span>
+        <span class="cart-count is-zero" data-cart-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">DESDE 2025</p>
+        <h1>Nossa história</h1>
+        <hr class="gold-rule">
+      </div>
+    </section>
+
+    <article class="story">
+      <p class="lead">A SP Parfum nasceu em 2025, a partir de uma insatisfação com o mercado da perfumaria.</p>
+      <p>Percebemos que as mudanças nas formulações de algumas fragrâncias estavam impactando características importantes da experiência olfativa, como fixação e projeção. Ao mesmo tempo, o alto custo dos perfumes de grandes marcas tornava o acesso a determinadas experiências cada vez mais restrito.</p>
+      <p>Inicialmente, a busca era pessoal: encontrar fragrâncias que entregassem uma experiência satisfatória, com qualidade, personalidade e presença.</p>
+
+      <h2>Mas uma necessidade particular acabou despertando uma oportunidade maior.</h2>
+      <p>Começamos a buscar fornecedores e selecionar essências e matérias-primas que atendessem aos nossos critérios de qualidade. Queríamos encontrar um caminho que permitisse oferecer fragrâncias com características que valoramos, sem tornar essa experiência financeiramente inacessível.</p>
+      <p>Assim nasceu a SP Parfum: uma marca que acredita que o prazer de usar uma boa fragrância deve estar ao alcance de mais pessoas.</p>
+      <p>Hoje, trabalhamos com uma seleção de fragrâncias inspiradas em referências olfativas reconhecidas, desenvolvidas com identidade própria e atenção aos detalhes. Valorizamos a escolha das matérias-primas, o cuidado na produção e a construção de experiências que conectam aromas, personalidade e memória.</p>
+      <p>Não acreditamos que sofisticação deva ser determinada exclusivamente pelo preço de um perfume. Acreditamos na liberdade de escolher como queremos ser lembrados, na possibilidade de expressar nossa identidade e no poder que uma fragrância tem de transformar momentos.</p>
+    </article>
+
+    <section class="values" aria-label="Nossos valores">
+      <div class="value-card">
+        <div class="value-icon" aria-hidden="true">✦</div>
+        <h3>Autenticidade</h3>
+        <p>Fragrâncias com identidade própria e atenção aos detalhes.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon" aria-hidden="true">◆</div>
+        <h3>Qualidade</h3>
+        <p>Seleção criteriosa de essências e matérias-primas.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon" aria-hidden="true">♥</div>
+        <h3>Acessibilidade</h3>
+        <p>Sofisticação e qualidade sem preço excessivo.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon" aria-hidden="true">❋</div>
+        <h3>Memória</h3>
+        <p>Aromas que criam lembranças e marcam momentos.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="story-closing">
+        <p>Porque, no final, um perfume é muito mais do que um aroma. É uma presença, uma identidade e uma lembrança que permanece.</p>
+        <p class="gold-text">SP Parfum. Seu cheiro cria lembranças.</p>
+        <a class="btn btn-light" href="index.html#catalogo">Ver o catálogo ↗</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>SP PARFUM</span>
+      <span class="gold-text">SEU CHEIRO CRIA LEMBRANÇAS</span>
+    </div>
+  </footer>
+
+  <!-- Carrinho -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Carrinho de compras">
+    <div class="drawer-head">
+      <h2>Seu carrinho (<span data-cart-count>0</span>)</h2>
+      <button type="button" class="modal-close" id="close-cart" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-foot">
+      <div class="cart-total-row"><span>Total</span><span id="cart-total">R$ 0,00</span></div>
+      <button type="button" class="btn btn-green" id="checkout-btn">Finalizar pedido no WhatsApp</button>
+      <p class="drawer-note">O pedido é enviado pelo WhatsApp. Pagamento e entrega são combinados por lá.</p>
+    </div>
+  </aside>
+
+  <!-- Modal (não usado nesta página, mas o app.js espera os elementos) -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="card-eyebrow">PERFUME</span>
+          <h2 id="modal-title" data-modal-title>SP-01</h2>
+        </div>
+        <button type="button" class="modal-close" aria-label="Fechar detalhes">✕</button>
+      </div>
+      <div class="modal-body" id="modal-content"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+/* SP Parfum — catálogo, filtros, modal de detalhes e carrinho.
+   Site estático, sem build step. Dados em data/products.json.
+   Pedidos vão para o WhatsApp (85) 98639-2217. */
+(function () {
+  "use strict";
+
+  var WHATSAPP_NUMBER = "5585986392217";
+  var CART_KEY = "spparfum-cart-v1";
+  var SIZES = [25, 50, 100];
+
+  var products = [];
+  var byCode = {};
+  var selectedSizes = {}; // code -> size (25 | 50 | 100)
+  var cart = loadCart();
+  var filters = { q: "", family: "", gender: "", note: "", sort: "name" };
+  var currentModalCode = null;
+
+  var grid, countEl, emptyEl, activeFiltersEl, clearFiltersBtn;
+  var searchInput, familySelect, genderSelect, noteSelect, sortSelect;
+  var modalOverlay, modalContent;
+  var drawer, drawerOverlay, cartItemsEl, cartTotalEl, cartCountEls, checkoutBtn;
+
+  /* ---------- utilidades ---------- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function brl(v) {
+    return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  }
+  function waLink(message) {
+    return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+  }
+  function sizeOf(code) { return selectedSizes[code] || 25; }
+  function priceOf(code, size) { return byCode[code].prices[String(size)]; }
+
+  /* ---------- carrinho ---------- */
+  /* Validação do carrinho (segurança):
+     - Só entram código (string), tamanho (25/50/100) e quantidade (inteiro 1..99).
+     - Quantidade é sempre tratada como número: texto, decimal ou valor
+       estranho vindo do localStorage é descartado ou truncado.
+     - Preço NUNCA vem do localStorage ou do DOM: só de products.json.
+     - O localStorage guarda só código, tamanho e quantidade — nenhum
+       dado pessoal. Se estiver corrompido, volta vazio. */
+  function cleanCartItems(rawItems) {
+    var seen = {};
+    var clean = [];
+    (rawItems || []).forEach(function (it) {
+      if (!it || typeof it.code !== "string" || SIZES.indexOf(it.size) === -1) return;
+      var qty = Math.trunc(Number(it.qty));
+      if (!Number.isFinite(qty) || qty < 1) return;
+      if (qty > 99) qty = 99;
+      var key = it.code + "|" + it.size;
+      if (seen[key]) seen[key].qty = Math.min(99, seen[key].qty + qty);
+      else { var entry = { code: it.code, size: it.size, qty: qty }; seen[key] = entry; clean.push(entry); }
+    });
+    return clean;
+  }
+  function loadCart() {
+    try {
+      var raw = localStorage.getItem(CART_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      // Corrompido ou com formato estranho -> começa vazio.
+      if (!Array.isArray(parsed)) return [];
+      return cleanCartItems(parsed);
+    } catch (e) { return []; }
+  }
+  // Depois que o catálogo carrega, descarta itens com código inexistente.
+  function sanitizeCart() {
+    cart = cleanCartItems(cart.filter(function (it) { return byCode[it.code]; }));
+    saveCart();
+  }
+  function saveCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { /* sem armazenamento */ }
+  }
+  function cartQty() {
+    return cart.reduce(function (n, it) { return n + it.qty; }, 0);
+  }
+  function cartTotal() {
+    return cart.reduce(function (sum, it) {
+      var p = byCode[it.code];
+      return sum + (p ? p.prices[String(it.size)] * it.qty : 0);
+    }, 0);
+  }
+  function addToCart(code, size) {
+    var found = null;
+    cart.forEach(function (it) {
+      if (it.code === code && it.size === size) found = it;
+    });
+    if (found) found.qty += 1;
+    else cart.push({ code: code, size: size, qty: 1 });
+    saveCart();
+    renderCart();
+    toast(code + " (" + size + "ml) adicionado ao carrinho");
+  }
+  function setQty(code, size, qty) {
+    qty = Math.trunc(Number(qty));
+    if (!Number.isFinite(qty)) qty = 0;
+    cart.forEach(function (it) {
+      if (it.code === code && it.size === size) it.qty = qty;
+    });
+    cart = cart.filter(function (it) { return it.qty > 0; });
+    saveCart();
+    renderCart();
+  }
+  function removeFromCart(code, size) {
+    cart = cart.filter(function (it) { return !(it.code === code && it.size === size); });
+    saveCart();
+    renderCart();
+  }
+
+  function renderCart() {
+    var qty = cartQty();
+    cartCountEls.forEach(function (el) {
+      el.textContent = String(qty);
+      el.classList.toggle("is-zero", qty === 0);
+    });
+    if (!cartItemsEl) return;
+    if (cart.length === 0) {
+      cartItemsEl.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.<br>Escolha um perfume e toque em “Adicionar ao carrinho”.</p>';
+    } else {
+      cartItemsEl.innerHTML = cart.map(function (it) {
+        var p = byCode[it.code];
+        var unit = p ? p.prices[String(it.size)] : 0;
+        var label = p ? (p.code + " · " + p.family) : it.code;
+        return '<div class="cart-item">' +
+          '<div class="cart-item-top"><strong>' + esc(it.code) + ' — ' + it.size + 'ml</strong>' +
+          '<button class="cart-remove" data-action="remove" data-code="' + esc(it.code) + '" data-size="' + it.size + '">Remover</button></div>' +
+          '<div class="cart-item-meta">' + esc(label) + ' · ' + brl(unit) + ' cada</div>' +
+          '<div class="cart-item-controls">' +
+          '<button class="qty-btn" data-action="dec" data-code="' + esc(it.code) + '" data-size="' + it.size + '" aria-label="Diminuir quantidade">−</button>' +
+          '<span class="qty">' + it.qty + '</span>' +
+          '<button class="qty-btn" data-action="inc" data-code="' + esc(it.code) + '" data-size="' + it.size + '" aria-label="Aumentar quantidade">+</button>' +
+          '<span class="cart-item-subtotal">' + brl(unit * it.qty) + '</span>' +
+          '</div></div>';
+      }).join("");
+    }
+    if (cartTotalEl) cartTotalEl.textContent = brl(cartTotal());
+    if (checkoutBtn) checkoutBtn.disabled = cart.length === 0;
+  }
+
+  function checkoutMessage() {
+    var lines = ["Olá! Gostaria de pedir:"];
+    cart.forEach(function (it) {
+      var p = byCode[it.code];
+      var unit = p ? p.prices[String(it.size)] : 0;
+      lines.push("• " + it.code + " - " + it.size + "ml - " + it.qty + "x - " + brl(unit * it.qty));
+    });
+    lines.push("Total: " + brl(cartTotal()));
+    return lines.join("\n");
+  }
+
+  function openDrawer() {
+    renderCart();
+    drawer.classList.add("open");
+    drawerOverlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeDrawer() {
+    drawer.classList.remove("open");
+    drawerOverlay.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  /* ---------- catálogo ---------- */
+  function allNotes(p) {
+    return p.pyramid.topo.concat(p.pyramid.coracao, p.pyramid.fundo);
+  }
+  function matches(p) {
+    var q = filters.q.trim().toLowerCase();
+    if (q) {
+      var hay = [p.code, p.family, p.gender, p.desc || ""].concat(allNotes(p)).join(" ").toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    if (filters.family && p.family !== filters.family) return false;
+    if (filters.gender && p.gender !== filters.gender) return false;
+    if (filters.note && allNotes(p).indexOf(filters.note) === -1) return false;
+    return true;
+  }
+  function sorted(list) {
+    var copy = list.slice();
+    if (filters.sort === "code") {
+      copy.sort(function (a, b) { return a.num - b.num; }); // numérica: SP-01, SP-02, …, SP-100
+    } else if (filters.sort === "price-asc") {
+      copy.sort(function (a, b) { return priceOf(a.code, sizeOf(a.code)) - priceOf(b.code, sizeOf(b.code)); });
+    } else if (filters.sort === "price-desc") {
+      copy.sort(function (a, b) { return priceOf(b.code, sizeOf(b.code)) - priceOf(a.code, sizeOf(a.code)); });
+    } else { // "name": Nome A-Z (o nome do perfume é o código)
+      copy.sort(function (a, b) { return a.code.localeCompare(b.code, "pt-BR"); });
+    }
+    return copy;
+  }
+  function activeFilterCount() {
+    var n = 0;
+    if (filters.q.trim()) n++;
+    if (filters.family) n++;
+    if (filters.gender) n++;
+    if (filters.note) n++;
+    return n;
+  }
+
+  function bottleHTML(size) {
+    return '<div class="bottle bottle--' + size + '" aria-hidden="true">' +
+      '<span class="bottle-cap"></span><span class="bottle-neck"></span>' +
+      '<span class="bottle-body"><span class="bottle-label"><span class="monogram">S</span>' +
+      '<span class="label-word">PARFUM</span></span></span></div>';
+  }
+
+  function cardHTML(p) {
+    var size = sizeOf(p.code);
+    var sizeBtns = SIZES.map(function (s) {
+      return '<button type="button" class="size-btn" data-action="size" data-code="' + esc(p.code) +
+        '" data-size="' + s + '" aria-pressed="' + (s === size) + '">' + s + 'ml</button>';
+    }).join("");
+    return '<article class="card" data-code="' + esc(p.code) + '">' +
+      '<div class="card-visual">' + bottleHTML("small") + '</div>' +
+      '<div class="card-body">' +
+      '<span class="card-eyebrow">PERFUME</span>' +
+      '<h3 class="card-title">' + esc(p.code) + '</h3>' +
+      '<p class="card-meta"><strong>' + esc(p.gender) + '</strong> · ' + esc(p.family) + '</p>' +
+      '<div class="size-selector" role="group" aria-label="Tamanho do perfume ' + esc(p.code) + '">' + sizeBtns + '</div>' +
+      '<p class="card-price" data-price-for="' + esc(p.code) + '">' + brl(priceOf(p.code, size)) + '</p>' +
+      '<div class="card-actions">' +
+      '<button type="button" class="btn btn-outline" data-action="details" data-code="' + esc(p.code) + '">Ver detalhes</button>' +
+      '<a class="btn btn-green" target="_blank" rel="noopener noreferrer" href="' + waLink("Olá! Gostaria de saber mais sobre o perfume " + p.code + " no tamanho " + size + "ml.") + '" data-wa-for="' + esc(p.code) + '">WhatsApp</a>' +
+      '<button type="button" class="btn-add" data-action="add" data-code="' + esc(p.code) + '">Adicionar ao carrinho</button>' +
+      '</div></div></article>';
+  }
+
+  function renderCatalog() {
+    if (!grid) return;
+    var list = sorted(products.filter(matches));
+    grid.innerHTML = list.map(cardHTML).join("");
+    var total = list.length;
+    countEl.textContent = total === 1 ? "1 FRAGRÂNCIA" : total + " FRAGRÂNCIAS";
+    // Visibilidade por classe (não por style inline, para a CSP não bloquear).
+    emptyEl.classList.toggle("is-hidden", total !== 0);
+    var n = activeFilterCount();
+    activeFiltersEl.textContent = n === 0 ? "" : n + (n === 1 ? " filtro ativo" : " filtros ativos");
+    clearFiltersBtn.classList.toggle("is-hidden", n === 0);
+  }
+
+  function updateCardPrice(code) {
+    var priceEl = grid && grid.querySelector('[data-price-for="' + code + '"]');
+    if (priceEl) priceEl.textContent = brl(priceOf(code, sizeOf(code)));
+    var wa = grid && grid.querySelector('[data-wa-for="' + code + '"]');
+    if (wa) {
+      wa.href = waLink("Olá! Gostaria de saber mais sobre o perfume " + code + " no tamanho " + sizeOf(code) + "ml.");
+    }
+    grid.querySelectorAll('[data-action="size"][data-code="' + code + '"]').forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-size")) === sizeOf(code)));
+    });
+  }
+
+  function populateFilters() {
+    var families = Array.from(new Set(products.map(function (p) { return p.family; })))
+      .sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+    familySelect.innerHTML = '<option value="">Todas</option>' +
+      families.map(function (f) { return '<option value="' + esc(f) + '">' + esc(f) + '</option>'; }).join("");
+    var notes = Array.from(new Set(products.reduce(function (acc, p) {
+      return acc.concat(allNotes(p));
+    }, []))).filter(function (n) { return n !== "A confirmar"; })
+      .sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+    noteSelect.innerHTML = '<option value="">Todas</option>' +
+      notes.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join("");
+  }
+
+  /* ---------- modal de detalhes ---------- */
+  function pyramidHTML(p) {
+    function level(title, notes) {
+      return '<div class="pyramid-level"><span>' + title + '</span><div class="pills">' +
+        notes.map(function (n) { return '<span class="pill">' + esc(n) + '</span>'; }).join("") +
+        '</div></div>';
+    }
+    return level("Notas de topo", p.pyramid.topo) +
+      level("Notas de coração", p.pyramid.coracao) +
+      level("Notas de fundo", p.pyramid.fundo);
+  }
+
+  function openModal(code) {
+    var p = byCode[code];
+    if (!p) return;
+    currentModalCode = code;
+    var size = sizeOf(code);
+    var sizeRows = SIZES.map(function (s) {
+      return '<button type="button" class="size-row" data-action="modal-size" data-code="' + esc(code) +
+        '" data-size="' + s + '" aria-pressed="' + (s === size) + '"><span>' + s + 'ml</span><span>' +
+        brl(p.prices[String(s)]) + '</span></button>';
+    }).join("");
+    modalContent.innerHTML =
+      '<div class="modal-visual">' + bottleHTML("large") + '</div>' +
+      '<div class="modal-content">' +
+      '<div class="pills"><span class="pill pill--green">' + esc(p.gender) + '</span>' +
+      '<span class="pill pill--outline">' + esc(p.family) + '</span></div>' +
+      (p.desc ? '<h3>Descrição</h3><p>' + esc(p.desc) + '</p>' : '') +
+      '<h3>Pirâmide olfativa</h3>' + pyramidHTML(p) +
+      '<h3>Tamanhos</h3><div class="size-list">' + sizeRows + '</div>' +
+      '<div class="modal-actions">' +
+      '<a class="btn btn-green" target="_blank" rel="noopener noreferrer" data-modal-wa href="' +
+      waLink("Olá! Tenho interesse no perfume " + code + " no tamanho " + size + "ml.") + '">Pedir no WhatsApp</a>' +
+      '<button type="button" class="btn btn-gold" data-action="modal-add" data-code="' + esc(code) + '">Adicionar ao carrinho</button>' +
+      '</div></div>';
+    modalOverlay.querySelector('[data-modal-title]').textContent = code;
+    modalOverlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+    modalOverlay.querySelector(".modal-close").focus();
+  }
+  function closeModal() {
+    modalOverlay.classList.remove("open");
+    document.body.style.overflow = "";
+    currentModalCode = null;
+  }
+  function refreshModalSize(code) {
+    if (currentModalCode !== code) return;
+    var p = byCode[code];
+    modalOverlay.querySelectorAll('[data-action="modal-size"]').forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-size")) === sizeOf(code)));
+    });
+    var wa = modalOverlay.querySelector("[data-modal-wa]");
+    if (wa) wa.href = waLink("Olá! Tenho interesse no perfume " + code + " no tamanho " + sizeOf(code) + "ml.");
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------- inicialização ---------- */
+  function init() {
+    grid = $("grid"); countEl = $("catalog-count"); emptyEl = $("empty-state");
+    activeFiltersEl = $("active-filters"); clearFiltersBtn = $("clear-filters");
+    searchInput = $("search"); familySelect = $("filter-family");
+    genderSelect = $("filter-gender"); noteSelect = $("filter-note"); sortSelect = $("sort");
+    modalOverlay = $("modal-overlay"); modalContent = $("modal-content");
+    drawer = $("cart-drawer"); drawerOverlay = $("drawer-overlay");
+    cartItemsEl = $("cart-items"); cartTotalEl = $("cart-total"); checkoutBtn = $("checkout-btn");
+    cartCountEls = Array.prototype.slice.call(document.querySelectorAll("[data-cart-count]"));
+
+    // Abrir/fechar carrinho
+    document.querySelectorAll("[data-open-cart]").forEach(function (btn) {
+      btn.addEventListener("click", openDrawer);
+    });
+    $("close-cart").addEventListener("click", closeDrawer);
+    drawerOverlay.addEventListener("click", closeDrawer);
+    if (cartItemsEl) {
+      cartItemsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        var code = btn.getAttribute("data-code");
+        var size = Number(btn.getAttribute("data-size"));
+        var action = btn.getAttribute("data-action");
+        if (action === "inc") setQty(code, size, (cart.find(function (it) { return it.code === code && it.size === size; }) || { qty: 0 }).qty + 1);
+        if (action === "dec") setQty(code, size, (cart.find(function (it) { return it.code === code && it.size === size; }) || { qty: 0 }).qty - 1);
+        if (action === "remove") removeFromCart(code, size);
+      });
+    }
+    if (checkoutBtn) {
+      checkoutBtn.addEventListener("click", function () {
+        if (cart.length === 0) return;
+        window.open(waLink(checkoutMessage()), "_blank", "noopener,noreferrer");
+      });
+    }
+
+    // Modal: fechar por X, clique fora e Escape (corrigido)
+    if (modalOverlay) {
+      modalOverlay.querySelector(".modal-close").addEventListener("click", closeModal);
+      modalOverlay.addEventListener("click", function (e) {
+        if (e.target === modalOverlay) closeModal();
+      });
+      modalContent.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        var code = btn.getAttribute("data-code");
+        if (btn.getAttribute("data-action") === "modal-size") {
+          selectedSizes[code] = Number(btn.getAttribute("data-size"));
+          refreshModalSize(code);
+          updateCardPrice(code);
+        }
+        if (btn.getAttribute("data-action") === "modal-add") {
+          addToCart(code, sizeOf(code));
+          closeModal();
+          openDrawer();
+        }
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (modalOverlay && modalOverlay.classList.contains("open")) closeModal();
+        else if (drawer && drawer.classList.contains("open")) closeDrawer();
+      }
+    });
+
+    renderCart();
+
+    // Catálogo (só na home)
+    if (!grid) return;
+    fetch("data/products.json")
+      .then(function (res) { if (!res.ok) throw new Error("products.json não carregou"); return res.json(); })
+      .then(function (data) {
+        products = data;
+        byCode = {};
+        products.forEach(function (p) { byCode[p.code] = p; });
+        sanitizeCart(); // descarta itens do carrinho com código inexistente
+        renderCart();
+        populateFilters();
+        renderCatalog();
+      })
+      .catch(function () {
+        grid.innerHTML = "";
+        emptyEl.style.display = "";
+        emptyEl.querySelector("h3").textContent = "Não foi possível carregar o catálogo";
+        emptyEl.querySelector("p").textContent = "Verifique sua conexão e recarregue a página.";
+      });
+
+    searchInput.addEventListener("input", function () { filters.q = searchInput.value; renderCatalog(); });
+    familySelect.addEventListener("change", function () { filters.family = familySelect.value; renderCatalog(); });
+    genderSelect.addEventListener("change", function () { filters.gender = genderSelect.value; renderCatalog(); });
+    noteSelect.addEventListener("change", function () { filters.note = noteSelect.value; renderCatalog(); });
+    sortSelect.addEventListener("change", function () { filters.sort = sortSelect.value; renderCatalog(); });
+    clearFiltersBtn.addEventListener("click", function () {
+      filters = { q: "", family: "", gender: "", note: "", sort: filters.sort };
+      searchInput.value = ""; familySelect.value = ""; genderSelect.value = ""; noteSelect.value = "";
+      renderCatalog();
+    });
+    // Botão "Limpar filtros" do estado vazio (sem script inline no HTML).
+    var emptyClear = $("empty-clear");
+    if (emptyClear) {
+      emptyClear.addEventListener("click", function () { clearFiltersBtn.click(); });
+    }
+
+    grid.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      var code = btn.getAttribute("data-code");
+      var action = btn.getAttribute("data-action");
+      if (action === "size") {
+        selectedSizes[code] = Number(btn.getAttribute("data-size"));
+        updateCardPrice(code);
+        if (currentModalCode === code) refreshModalSize(code);
+      }
+      if (action === "details") openModal(code);
+      if (action === "add") addToCart(code, sizeOf(code));
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

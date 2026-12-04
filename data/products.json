@@ -1,0 +1,3450 @@
+[
+  {
+    "code": "SP-01",
+    "num": 1,
+    "gender": "Masculino",
+    "family": "Amadeirado Aromático",
+    "desc": "Um clássico urbano e sofisticado que combina frescor cítrico com um fundo amadeirado marcante. É uma fragrância versátil, ideal para o uso diário de homens modernos.",
+    "pyramid": {
+      "topo": [
+        "Bergamota",
+        "Pimenta Preta",
+        "Abacaxi"
+      ],
+      "coracao": [
+        "Lavanda",
+        "Gerânio",
+        "Coentro"
+      ],
+      "fundo": [
+        "Cedro da Virgínia",
+        "Patchouli",
+        "Couro"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-02",
+    "num": 2,
+    "gender": "Masculino",
+    "family": "Aromático Fougère",
+    "desc": null,
+    "pyramid": {
+      "topo": [
+        "Toranja",
+        "Cardamomo"
+      ],
+      "coracao": [
+        "Lavanda",
+        "Íris"
+      ],
+      "fundo": [
+        "Cedro",
+        "Vetiver",
+        "Âmbar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-03",
+    "num": 3,
+    "gender": "Feminino",
+    "family": "Floral Frutado Gourmand",
+    "desc": "Uma fragrância feminina elegante e festiva, marcada pela efervescência do champanhe e um toque floral delicado. É um perfume que transmite sofisticação e alegria.",
+    "pyramid": {
+      "topo": [
+        "Champanhe",
+        "Notas Frutadas"
+      ],
+      "coracao": [
+        "Flor de Pêssego"
+      ],
+      "fundo": [
+        "Notas Amadeiradas",
+        "Almíscar Branco",
+        "Âmbar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-04",
+    "num": 4,
+    "gender": "Unissex",
+    "family": "Oriental",
+    "desc": "Uma fragrância oriental equilibrada que combina notas cítricas de abertura com um coração floral clássico. O fundo amadeirado e almiscarado confere uma fixação duradoura.",
+    "pyramid": {
+      "topo": [
+        "Bergamota",
+        "Limão"
+      ],
+      "coracao": [
+        "Jasmim",
+        "Rosa"
+      ],
+      "fundo": [
+        "Âmbar",
+        "Almíscar",
+        "Sândalo"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-06",
+    "num": 6,
+    "gender": "Unissex",
+    "family": "Amadeirado Especiado",
+    "desc": "Uma fragrância intensa e luxuosa que destaca notas de âmbar e especiarias. Possui um perfil marcante, ideal para quem busca um aroma sofisticado e duradouro.",
+    "pyramid": {
+      "topo": [
+        "Açafrão",
+        "Jasmim"
+      ],
+      "coracao": [
+        "Madeira de Âmbar",
+        "Âmbar Cinzento"
+      ],
+      "fundo": [
+        "Cedro",
+        "Resina de Abeto"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-07",
+    "num": 7,
+    "gender": "Unissex",
+    "family": "Amadeirado",
+    "desc": "Uma fragrância envolvente que mistura notas frutadas suculentas com uma base quente de baunilha e âmbar. É conhecida por sua excelente performance e rastro marcante.",
+    "pyramid": {
+      "topo": [
+        "Bergamota",
+        "Notas Verdes"
+      ],
+      "coracao": [
+        "Melão",
+        "Abacaxi",
+        "Gourmand",
+        "Âmbar"
+      ],
+      "fundo": [
+        "Notas Amadeiradas",
+        "Baunilha",
+        "Almíscar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-08",
+    "num": 8,
+    "gender": "Unissex",
+    "family": "Amadeirado Especiado",
+    "desc": "Uma fragrância intensa e sofisticada que combina o calor das especiarias com a profundidade do oud. É um perfume marcante, ideal para quem busca elegância e mistério.",
+    "pyramid": {
+      "topo": [
+        "Pimenta rosa",
+        "Maçã",
+        "Alecrim"
+      ],
+      "coracao": [
+        "Cravo-da-índia",
+        "Notas florais"
+      ],
+      "fundo": [
+        "Agarwood (Oud)",
+        "Ládano",
+        "Patchouli",
+        "Vetiver",
+        "Cipreste"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-09",
+    "num": 9,
+    "gender": "Unissex",
+    "family": "Oriental Floral",
+    "desc": "Uma fragrância sofisticada que destaca a rosa em um contexto oriental, apoiada pela profundidade do oud. É um perfume elegante, com excelente projeção e fixação.",
+    "pyramid": {
+      "topo": [
+        "Pimenta Rosa",
+        "Bergamota"
+      ],
+      "coracao": [
+        "Rosa Turca",
+        "Rosa Búlgara",
+        "Jasmim"
+      ],
+      "fundo": [
+        "Oud",
+        "Âmbar",
+        "Baunilha"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-10",
+    "num": 10,
+    "gender": "Feminino",
+    "family": "Oriental Floral",
+    "desc": "Uma versão mais intensa e sedutora do clássico Amor Amor, focada em notas florais e um fundo abaunilhado. É uma fragrância noturna e envolvente.",
+    "pyramid": {
+      "topo": [
+        "Mandarina",
+        "Hera"
+      ],
+      "coracao": [
+        "Jasmim",
+        "Flor de Tiaré"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Especiarias"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-11",
+    "num": 11,
+    "gender": "Feminino",
+    "family": "Oriental Floral",
+    "desc": "Um perfume enigmático que equilibra notas florais luminosas com um fundo oriental profundo e misterioso. É uma fragrância icônica que transita entre a delicadeza e a intensidade.",
+    "pyramid": {
+      "topo": [
+        "Açafrão",
+        "Tomilho",
+        "Mandarina"
+      ],
+      "coracao": [
+        "Lírio",
+        "Orquídea",
+        "Ylang Ylang"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Fava Tonka",
+        "Pau-Brasil",
+        "Musgo de Carvalho"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-12",
+    "num": 12,
+    "gender": "Feminino",
+    "family": "Oriental Baunilha",
+    "desc": "O pioneiro dos perfumes gourmand, conhecido por sua mistura complexa de notas doces e patchouli terroso. É uma fragrância de personalidade forte e inconfundível.",
+    "pyramid": {
+      "topo": [
+        "Algodão-Doce",
+        "Coco",
+        "Cassis",
+        "Melão",
+        "Jasmim",
+        "Bergamota",
+        "Abacaxi",
+        "Mandarina"
+      ],
+      "coracao": [
+        "Mel",
+        "Bagas Vermelhas",
+        "Amora",
+        "Ameixa",
+        "Jasmim",
+        "Damasco",
+        "Pêssego",
+        "Orquídea",
+        "Noz-Moscada",
+        "Rosa"
+      ],
+      "fundo": [
+        "Patchouli",
+        "Chocolate",
+        "Caramelo",
+        "Baunilha",
+        "Fava Tonka",
+        "Âmbar",
+        "Almíscar",
+        "Sândalo"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-13",
+    "num": 13,
+    "gender": "Feminino",
+    "family": "Chipre Floral",
+    "desc": "Um perfume clássico e intenso, com uma estrutura chipre marcante e notas florais ricas. É uma fragrância de presença, ideal para quem prefere aromas clássicos e potentes.",
+    "pyramid": {
+      "topo": [
+        "Coentro",
+        "Notas Verdes",
+        "Jacinto",
+        "Neroli",
+        "Bergamota",
+        "Pau-Brasil"
+      ],
+      "coracao": [
+        "Mel",
+        "Cravo",
+        "Raiz de Orris",
+        "Jasmim",
+        "Ylang Ylang",
+        "Lírio-do-Vale",
+        "Rosa"
+      ],
+      "fundo": [
+        "Patchouli",
+        "Almíscar",
+        "Coco",
+        "Civeta",
+        "Musgo de Carvalho",
+        "Vetiver"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-14",
+    "num": 14,
+    "gender": "Masculino",
+    "family": "Amadeirado Especiado",
+    "desc": "Uma fragrância masculina vibrante que combina o frescor das especiarias com uma base amadeirada sólida. É um perfume moderno e energizante para o dia a dia.",
+    "pyramid": {
+      "topo": [
+        "Gengibre",
+        "Pimenta Rosa",
+        "Cidra"
+      ],
+      "coracao": [
+        "Noz-Moscada",
+        "Lavanda",
+        "Gerânio"
+      ],
+      "fundo": [
+        "Vetiver",
+        "Notas Amadeiradas",
+        "Âmbar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-15",
+    "num": 15,
+    "gender": "Masculino",
+    "family": "Oriental",
+    "desc": "Uma fragrância masculina marcante que equilibra o frescor especiado com a profundidade do tabaco e do café. É conhecida por sua excelente performance e caráter sedutor.",
+    "pyramid": {
+      "topo": [
+        "Pimenta Preta",
+        "Tabaco",
+        "Abacaxi"
+      ],
+      "coracao": [
+        "Patchouli",
+        "Café",
+        "Íris"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Âmbar",
+        "Madeira Seca",
+        "Benjoim",
+        "Ládano"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-16",
+    "num": 16,
+    "gender": "Masculino",
+    "family": "Oriental",
+    "desc": "Uma variação da linha Asad que traz notas mais quentes e alcoólicas, remetendo ao bourbon. É uma fragrância densa, ideal para climas frios e ocasiões noturnas.",
+    "pyramid": {
+      "topo": [
+        "Lavanda",
+        "Café",
+        "Especiarias"
+      ],
+      "coracao": [
+        "Tabaco",
+        "Baunilha",
+        "Madeira"
+      ],
+      "fundo": [
+        "Âmbar",
+        "Patchouli",
+        "Vetiver"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-17",
+    "num": 17,
+    "gender": "Masculino",
+    "family": "Oriental",
+    "desc": "Uma versão concentrada e refinada da linha Asad, com uma abertura especiada e um coração de tabaco e baunilha. Oferece uma experiência olfativa quente e sofisticada.",
+    "pyramid": {
+      "topo": [
+        "Toranja",
+        "Pimenta Rosa",
+        "Açafrão"
+      ],
+      "coracao": [
+        "Tabaco",
+        "Baunilha",
+        "Cedro"
+      ],
+      "fundo": [
+        "Âmbar Claro",
+        "Olíbano",
+        "Patchouli",
+        "Cashmeran"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-18",
+    "num": 18,
+    "gender": "Masculino",
+    "family": "Amadeirado Especiado",
+    "desc": "Uma interpretação tropical e exótica da linha Asad, destacando notas de coco e sal. É uma fragrância única que traz um frescor diferente para a coleção.",
+    "pyramid": {
+      "topo": [
+        "Lavanda",
+        "Pimenta Preta"
+      ],
+      "coracao": [
+        "Água de Coco",
+        "Íris",
+        "Sal"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Incenso"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-19",
+    "num": 19,
+    "gender": "Feminino",
+    "family": "Oriental Floral",
+    "desc": "Uma fragrância floral gourmand suave e etérea que evoca a elegância de um jardim ao amanhecer. Combina a luminosidade da flor de maracujá com um fundo aveludado de baunilha e madeira de âmbar.",
+    "pyramid": {
+      "topo": [
+        "Flor de maracujá",
+        "Gota de orvalho"
+      ],
+      "coracao": [
+        "Orquídea",
+        "Jasmim"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Madeira de âmbar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-20",
+    "num": 20,
+    "gender": "Masculino",
+    "family": "Oriental Especiado",
+    "desc": "Uma fragrância de personalidade intensa que contrasta o frescor aromático da saída com um coração especiado e um fundo quente e adocicado. É um perfume marcante, ideal para noites e ocasiões especiais.",
+    "pyramid": {
+      "topo": [
+        "Pera",
+        "Lavanda",
+        "Hortelã",
+        "Bergamota",
+        "Limão"
+      ],
+      "coracao": [
+        "Canela",
+        "Alcaravia",
+        "Sálvia-esclareia"
+      ],
+      "fundo": [
+        "Casca de baunilha negra",
+        "Âmbar",
+        "Patchouli",
+        "Cedro"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-21",
+    "num": 21,
+    "gender": "Unissex",
+    "family": "Oriental Floral",
+    "desc": null,
+    "pyramid": {
+      "topo": [
+        "Açafrão",
+        "Jasmim"
+      ],
+      "coracao": [
+        "Madeira de Âmbar",
+        "Âmbar Cinzento"
+      ],
+      "fundo": [
+        "Resina de Abeto",
+        "Cedro"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-22",
+    "num": 22,
+    "gender": "Masculino",
+    "family": "Amadeirado Aromático",
+    "desc": "Um perfume atemporal e sofisticado que combina frescor cítrico com uma base amadeirada profunda. É uma fragrância icônica que transmite elegância e liberdade.",
+    "pyramid": {
+      "topo": [
+        "Limão",
+        "Hortelã",
+        "Pimenta rosa",
+        "Toranja"
+      ],
+      "coracao": [
+        "Gengibre",
+        "Iso E Super",
+        "Noz-moscada",
+        "Jasmim"
+      ],
+      "fundo": [
+        "Ládano",
+        "Sândalo",
+        "Patchouli",
+        "Vetiver",
+        "Incenso",
+        "Cedro",
+        "Almíscar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-24",
+    "num": 24,
+    "gender": "Feminino",
+    "family": "Floral Amadeirado",
+    "desc": null,
+    "pyramid": {
+      "topo": [
+        "Cereja preta",
+        "Açafrão",
+        "Pimenta rosa"
+      ],
+      "coracao": [
+        "Rosa de maio",
+        "Peônia",
+        "Violeta",
+        "Madeira de caxemira"
+      ],
+      "fundo": [
+        "Mirra",
+        "Âmbar",
+        "Almíscar",
+        "Frankincense"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-25",
+    "num": 25,
+    "gender": "Feminino",
+    "family": "Oriental Floral",
+    "desc": "Uma fragrância clássica e elegante que equilibra notas frescas e frutadas com um coração floral e um fundo quente e amadeirado. Representa a sofisticação contemporânea da marca.",
+    "pyramid": {
+      "topo": [
+        "Bergamota",
+        "Toranja",
+        "Limão",
+        "Frutas tropicais",
+        "Notas aquáticas"
+      ],
+      "coracao": [
+        "Jasmim",
+        "Flor de laranjeira",
+        "Canela",
+        "Tintura de rosa",
+        "Pralinê"
+      ],
+      "fundo": [
+        "Sândalo",
+        "Patchouli",
+        "Madeira de cashmere",
+        "Cedro",
+        "Almíscar",
+        "Camurça",
+        "Âmbar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-26",
+    "num": 26,
+    "gender": "Feminino",
+    "family": "Oriental Floral",
+    "desc": "Uma edição limitada vibrante e exótica que combina notas tropicais de coco com a cremosidade do sândalo. É uma fragrância solar e envolvente.",
+    "pyramid": {
+      "topo": [
+        "Toranja",
+        "Algas marinhas"
+      ],
+      "coracao": [
+        "Coco",
+        "Ylang Ylang"
+      ],
+      "fundo": [
+        "Sândalo",
+        "Baunilha"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-27",
+    "num": 27,
+    "gender": "Feminino",
+    "family": "Floral",
+    "desc": null,
+    "pyramid": {
+      "topo": [
+        "Peônia",
+        "Lichia",
+        "Frésia"
+      ],
+      "coracao": [
+        "Rosa",
+        "Lírio-do-vale",
+        "Magnólia"
+      ],
+      "fundo": [
+        "Cedro da Virgínia",
+        "Âmbar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-28",
+    "num": 28,
+    "gender": "Masculino",
+    "family": "Amadeirado Especiado",
+    "desc": "Uma fragrância popular conhecida por sua abertura cítrica e frutada que evolui para um fundo amadeirado e esfumaçado. É amplamente reconhecida por sua excelente performance.",
+    "pyramid": {
+      "topo": [
+        "Limão",
+        "Abacaxi",
+        "Bergamota",
+        "Groselha preta",
+        "Maçã"
+      ],
+      "coracao": [
+        "Vidoeiro",
+        "Jasmim",
+        "Rosa"
+      ],
+      "fundo": [
+        "Almíscar",
+        "Âmbar cinzento",
+        "Patchouli",
+        "Baunilha"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-29",
+    "num": 29,
+    "gender": "Unissex",
+    "family": "Floral Amadeirado Almiscarado",
+    "desc": "Uma fragrância versátil e elegante que combina notas cítricas e florais com uma base almiscarada. Oferece uma experiência olfativa fresca e sofisticada.",
+    "pyramid": {
+      "topo": [
+        "Bergamota",
+        "Groselha preta",
+        "Limão",
+        "Lima",
+        "Violeta",
+        "Gengibre"
+      ],
+      "coracao": [
+        "Rosa",
+        "Íris",
+        "Jasmim"
+      ],
+      "fundo": [
+        "Almíscar",
+        "Ambroxan",
+        "Cedro",
+        "Sândalo"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-30",
+    "num": 30,
+    "gender": "Feminino",
+    "family": "Âmbar Floral",
+    "desc": "Um perfume icônico que personifica a elegância moderna com uma combinação vibrante de cítricos e um coração floral sofisticado. É uma fragrância atemporal e muito reconhecida.",
+    "pyramid": {
+      "topo": [
+        "Laranja",
+        "Mandarina",
+        "Bergamota",
+        "Flor de laranjeira"
+      ],
+      "coracao": [
+        "Rosa turca",
+        "Jasmim",
+        "Mimosa",
+        "Ylang Ylang"
+      ],
+      "fundo": [
+        "Patchouli",
+        "Almíscar branco",
+        "Baunilha",
+        "Vetiver",
+        "Fava tonka",
+        "Opoponax"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-31",
+    "num": 31,
+    "gender": "Masculino",
+    "family": "Chipre Frutado",
+    "desc": "Uma fragrância lendária que combina o frescor frutado do abacaxi com a profundidade amadeirada e esfumaçada do vidoeiro. É um símbolo de sucesso e sofisticação masculina.",
+    "pyramid": {
+      "topo": [
+        "Abacaxi",
+        "Bergamota",
+        "Groselha preta",
+        "Maçã"
+      ],
+      "coracao": [
+        "Vidoeiro",
+        "Patchouli",
+        "Jasmim marroquino",
+        "Rosa"
+      ],
+      "fundo": [
+        "Almíscar",
+        "Musgo de carvalho",
+        "Âmbar cinzento",
+        "Baunilha"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-32",
+    "num": 32,
+    "gender": "Feminino",
+    "family": "Floral",
+    "desc": "Uma fragrância floral moderna e feminina que destaca a rosa em uma composição sofisticada e levemente frutada. É conhecida por sua elegância e excelente fixação.",
+    "pyramid": {
+      "topo": [
+        "Lichia",
+        "Ruibarbo",
+        "Bergamota",
+        "Noz-moscada"
+      ],
+      "coracao": [
+        "Rosa turca",
+        "Peônia",
+        "Almíscar",
+        "Pétalas",
+        "Baunilha"
+      ],
+      "fundo": [
+        "Cashmeran",
+        "Cedro",
+        "Vetiver",
+        "Incenso"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-33",
+    "num": 33,
+    "gender": "Masculino",
+    "family": "Amadeirado Aromático",
+    "desc": "Uma fragrância ousada e provocante que combina notas aromáticas com um toque inusitado de caviar salgado. É um perfume moderno para homens de personalidade forte.",
+    "pyramid": {
+      "topo": [
+        "Lavanda",
+        "Bergamota",
+        "Cardamomo",
+        "Violeta"
+      ],
+      "coracao": [
+        "Caviar",
+        "Sal",
+        "Sálvia"
+      ],
+      "fundo": [
+        "Tabaco",
+        "Notas amadeiradas",
+        "Fava tonka",
+        "Ambroxan"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-34",
+    "num": 34,
+    "gender": "Masculino",
+    "family": "Fougère Aromático",
+    "desc": "Uma fragrância energética e vibrante que mistura o frescor da toranja com o toque adocicado da framboesa. É um perfume icônico da marca, focado em vitalidade.",
+    "pyramid": {
+      "topo": [
+        "Anis estrelado",
+        "Toranja"
+      ],
+      "coracao": [
+        "Framboesa",
+        "Lavanda"
+      ],
+      "fundo": [
+        "Notas amadeiradas",
+        "Heliotrópio"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-35",
+    "num": 35,
+    "gender": "Feminino",
+    "family": "Floral Gourmand",
+    "desc": "Uma fragrância solar e radiante que celebra a feminilidade com um toque marinho e gourmand. É uma criação que evoca a força e a beleza de uma deusa moderna.",
+    "pyramid": {
+      "topo": [
+        "Calypsone®",
+        "Bergamota",
+        "Bagas Vermelhas"
+      ],
+      "coracao": [
+        "Lírio",
+        "Ylang Ylang",
+        "Jasmim"
+      ],
+      "fundo": [
+        "Merengue",
+        "Almíscar",
+        "Patchouli"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-36",
+    "num": 36,
+    "gender": "Feminino",
+    "family": "Floral Frutado",
+    "desc": "Uma fragrância fresca e mediterrânea que evoca a brisa do mar e o frescor dos cítricos italianos. É um clássico absoluto para os dias quentes.",
+    "pyramid": {
+      "topo": [
+        "Limão siciliano",
+        "Maçã",
+        "Cedro",
+        "Campânula"
+      ],
+      "coracao": [
+        "Bambu",
+        "Jasmim",
+        "Rosa branca"
+      ],
+      "fundo": [
+        "Cedro",
+        "Almíscar",
+        "Âmbar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-37",
+    "num": 37,
+    "gender": "Feminino",
+    "family": "Floral Âmbar",
+    "desc": "Uma fragrância elegante e moderna que equilibra notas clássicas e contemporâneas. Expressa contrastes únicos, sendo intensa, delicada e naturalmente sofisticada.",
+    "pyramid": {
+      "topo": [
+        "Tangerina"
+      ],
+      "coracao": [
+        "Rosa"
+      ],
+      "fundo": [
+        "Baunilha"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-38",
+    "num": 38,
+    "gender": "Feminino",
+    "family": "Âmbar Floral",
+    "desc": "Uma fragrância cativante e elegante que combina notas especiadas e amadeiradas com a suavidade da baunilha. É um perfume que exala charme e sofisticação.",
+    "pyramid": {
+      "topo": [
+        "Almíscar branco",
+        "Óleo de cipriol"
+      ],
+      "coracao": [
+        "Baunilha",
+        "Cardamomo",
+        "Açafrão"
+      ],
+      "fundo": [
+        "Fava tonka",
+        "Madeira guaiac"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-39",
+    "num": 39,
+    "gender": "Feminino",
+    "family": "Floral",
+    "desc": null,
+    "pyramid": {
+      "topo": [
+        "Pimenta Rosa",
+        "Mandarina",
+        "Bergamota"
+      ],
+      "coracao": [
+        "Rosa",
+        "Notas Atalcadas",
+        "Peônia",
+        "Lírio-do-Vale"
+      ],
+      "fundo": [
+        "Almíscar",
+        "Ambroxan",
+        "Madeira de Cashmere",
+        "Baunilha"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-40",
+    "num": 40,
+    "gender": "Feminino",
+    "family": "Floral Floral",
+    "desc": null,
+    "pyramid": {
+      "topo": [
+        "Mandarina",
+        "Maçã",
+        "Notas Verdes"
+      ],
+      "coracao": [
+        "Jasmim",
+        "Rosa",
+        "Violeta"
+      ],
+      "fundo": [
+        "Sândalo",
+        "Cedro",
+        "Almíscar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-41",
+    "num": 41,
+    "gender": "Masculino",
+    "family": "Amadeirado Aromático",
+    "desc": "Uma fragrância masculina marcante e moderna, conhecida por seu perfil aromático e amadeirado. É uma escolha popular pela sua versatilidade e projeção.",
+    "pyramid": {
+      "topo": [
+        "Maçã",
+        "Bergamota",
+        "Gengibre"
+      ],
+      "coracao": [
+        "Lavanda",
+        "Sálvia",
+        "Bagas de Zimbro",
+        "Gerânio"
+      ],
+      "fundo": [
+        "Fava Tonka",
+        "Madeira de Âmbar",
+        "Cedro",
+        "Vetiver"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-42",
+    "num": 42,
+    "gender": "Feminino",
+    "family": "Floral",
+    "desc": "Uma fragrância feminina luxuosa e floral, caracterizada por um buquê de flores brancas e um fundo adocicado. É uma opção elegante para ocasiões especiais.",
+    "pyramid": {
+      "topo": [
+        "Frutas",
+        "Lírio",
+        "Romã"
+      ],
+      "coracao": [
+        "Tuberosa",
+        "Jasmim",
+        "Gardênia",
+        "Madressilva",
+        "Peônia",
+        "Rosa"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Ambroxan",
+        "Almíscar Branco",
+        "Sândalo"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-43",
+    "num": 43,
+    "gender": "Feminino",
+    "family": "Floral",
+    "desc": "Uma fragrância feminina delicada e floral, frequentemente associada a um perfil olfativo romântico e envolvente. Destaca-se pela combinação de notas frutadas e florais.",
+    "pyramid": {
+      "topo": [
+        "Frutas",
+        "Lírio",
+        "Romã"
+      ],
+      "coracao": [
+        "Tuberosa",
+        "Jasmim",
+        "Gardênia",
+        "Madressilva",
+        "Peônia",
+        "Rosa"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Ambroxan",
+        "Almíscar Branco",
+        "Sândalo"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-44",
+    "num": 44,
+    "gender": "Feminino",
+    "family": "Floral Amadeirado Almiscarado",
+    "desc": null,
+    "pyramid": {
+      "topo": [
+        "Manga",
+        "Bergamota"
+      ],
+      "coracao": [
+        "Jasmim",
+        "Olíbano"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Sândalo"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-45",
+    "num": 45,
+    "gender": "Feminino",
+    "family": "Floral Frutado Gourmand",
+    "desc": "Um perfume icônico e doce, conhecido por suas notas gourmand de cupcake e chocolate branco. É uma fragrância vibrante e jovial.",
+    "pyramid": {
+      "topo": [
+        "Lichia",
+        "Kiwi",
+        "Marmelo"
+      ],
+      "coracao": [
+        "Chocolate Branco",
+        "Cupcake",
+        "Orquídea",
+        "Jasmim"
+      ],
+      "fundo": [
+        "Almíscar",
+        "Raiz de Orris",
+        "Notas Amadeiradas"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-46",
+    "num": 46,
+    "gender": "Feminino",
+    "family": "Oriental Floral",
+    "desc": null,
+    "pyramid": {
+      "topo": [
+        "Pera",
+        "Lichia",
+        "Kiwi"
+      ],
+      "coracao": [
+        "Cupcake",
+        "Chocolate Branco",
+        "Orquídea",
+        "Jasmim"
+      ],
+      "fundo": [
+        "Patchouli",
+        "Almíscar",
+        "Sândalo",
+        "Notas Amadeiradas"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-47",
+    "num": 47,
+    "gender": "Masculino",
+    "family": "Aromático Fougère",
+    "desc": "Um clássico da perfumaria masculina, conhecido por seu aroma versátil e esportivo. Combina notas frutadas com um fundo amadeirado e especiado.",
+    "pyramid": {
+      "topo": [
+        "Maçã",
+        "Ameixa",
+        "Cítricos"
+      ],
+      "coracao": [
+        "Canela",
+        "Jasmim",
+        "Rosa",
+        "Cardamomo"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Âmbar",
+        "Cedro",
+        "Almíscar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-48",
+    "num": 48,
+    "gender": "Masculino",
+    "family": "Cítrico Amadeirado",
+    "desc": "Uma fragrância masculina energética e refrescante, inspirada no espírito dinâmico da marca. Destaca-se por suas notas cítricas e fundo amadeirado.",
+    "pyramid": {
+      "topo": [
+        "Bergamota",
+        "Verbena",
+        "Menta",
+        "Laranja"
+      ],
+      "coracao": [
+        "Jasmim",
+        "Gerânio",
+        "Noz-moscada",
+        "Raiz de Orris"
+      ],
+      "fundo": [
+        "Cedro",
+        "Sândalo",
+        "Musgo de Carvalho",
+        "Baunilha"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-49",
+    "num": 49,
+    "gender": "Unissex",
+    "family": "Cítrico Aromático",
+    "desc": "Uma fragrância clássica e versátil que transmite sensação de liberdade e frescor. Ideal para o uso diário, com notas leves e revigorantes.",
+    "pyramid": {
+      "topo": [
+        "A confirmar"
+      ],
+      "coracao": [
+        "A confirmar"
+      ],
+      "fundo": [
+        "A confirmar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-50",
+    "num": 50,
+    "gender": "Feminino",
+    "family": "Floral Amadeirado Almiscarado",
+    "desc": "Um perfume clássico e atemporal, conhecido por sua elegância e feminilidade. É uma fragrância marcante com um fundo amadeirado e floral.",
+    "pyramid": {
+      "topo": [
+        "Aldeídos",
+        "Frutas",
+        "Bergamota",
+        "Limão"
+      ],
+      "coracao": [
+        "Jasmim",
+        "Rosa",
+        "Heliotrópio",
+        "Lírio-do-vale"
+      ],
+      "fundo": [
+        "Sândalo",
+        "Âmbar",
+        "Baunilha",
+        "Almíscar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-51",
+    "num": 51,
+    "gender": "Unissex",
+    "family": "Aromático Especiado",
+    "desc": "Uma fragrância unissex sofisticada que explora o frescor das bagas de zimbro e a profundidade das madeiras. É uma composição minimalista e elegante.",
+    "pyramid": {
+      "topo": [
+        "Bagas de Zimbro"
+      ],
+      "coracao": [
+        "Noz-moscada"
+      ],
+      "fundo": [
+        "Âmbar",
+        "Madeiras"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-52",
+    "num": 52,
+    "gender": "Feminino",
+    "family": "Âmbar Floral",
+    "desc": "Uma fragrância icônica que representa a dualidade da mulher moderna. Combina notas sensuais de jasmim e tuberosa com o toque viciante da fava tonka e cacau.",
+    "pyramid": {
+      "topo": [
+        "Amêndoa"
+      ],
+      "coracao": [
+        "Jasmim Sambac",
+        "Tuberosa"
+      ],
+      "fundo": [
+        "Fava Tonka",
+        "Cacau"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-53",
+    "num": 53,
+    "gender": "Feminino",
+    "family": "Âmbar Floral",
+    "desc": "Uma interpretação radiante e romântica da linha Good Girl. Destaca-se por suas notas florais delicadas e um fundo cremoso de baunilha.",
+    "pyramid": {
+      "topo": [
+        "Bergamota",
+        "Amêndoa Amarga"
+      ],
+      "coracao": [
+        "Peônia",
+        "Ylang Ylang",
+        "Água de Rosas"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Fava Tonka"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-54",
+    "num": 54,
+    "gender": "Feminino",
+    "family": "Floral Frutado",
+    "desc": null,
+    "pyramid": {
+      "topo": [
+        "Lichia",
+        "Groselha Vermelha"
+      ],
+      "coracao": [
+        "Rosa"
+      ],
+      "fundo": [
+        "Vetiver",
+        "Baunilha"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-55",
+    "num": 55,
+    "gender": "Masculino",
+    "family": "Amadeirado",
+    "desc": "Uma fragrância sofisticada e poderosa que equilibra o frescor aromático com a profundidade do oud e um toque moderno de pralinê. É uma criação que evoca o luxo contemporâneo com uma assinatura marcante.",
+    "pyramid": {
+      "topo": [
+        "Bergamota",
+        "Pimenta Rosa"
+      ],
+      "coracao": [
+        "Açafrão",
+        "Pralinê",
+        "Lavanda",
+        "Salva-esclareia"
+      ],
+      "fundo": [
+        "Oud",
+        "Patchouli",
+        "Vetiver",
+        "Couro"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-56",
+    "num": 56,
+    "gender": "Feminino",
+    "family": "Amadeirado Frutal",
+    "desc": "Uma fragrância sensual e viciante, criada para incentivar a liberdade e o prazer feminino. Destaca-se pelo exclusivo Acorde Código Secreto e um frasco inovador em formato de cadeado.",
+    "pyramid": {
+      "topo": [
+        "Cereja",
+        "Cassis",
+        "Amora",
+        "Vinho de pêssego"
+      ],
+      "coracao": [
+        "Jasmim",
+        "Tuberosa",
+        "Notas licorosas",
+        "Acorde secreto"
+      ],
+      "fundo": [
+        "Sândalo",
+        "Âmbar",
+        "Nota gourmand"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-57",
+    "num": 57,
+    "gender": "Masculino",
+    "family": "Amadeirado",
+    "desc": "Uma fragrância que explora a dualidade entre força e sensibilidade, centrada em um trio de óleos de cedro. É um perfume moderno, fresco e profundamente amadeirado.",
+    "pyramid": {
+      "topo": [
+        "Bergamota"
+      ],
+      "coracao": [
+        "Zimbro",
+        "Pimenta preta"
+      ],
+      "fundo": [
+        "Cedro do Atlas",
+        "Cedro da Virgínia",
+        "Cedro do Himalaia"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-58",
+    "num": 58,
+    "gender": "Masculino",
+    "family": "Amadeirado Aromático",
+    "desc": "Uma fragrância intensa e sedutora, projetada para o homem ambicioso que busca marcar presença à noite. Combina notas amadeiradas com um toque aromático envolvente.",
+    "pyramid": {
+      "topo": [
+        "Lavanda",
+        "Bétula"
+      ],
+      "coracao": [
+        "Violeta"
+      ],
+      "fundo": [
+        "Notas Amadeiradas",
+        "Almíscar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-59",
+    "num": 59,
+    "gender": "Masculino",
+    "family": "Amadeirado Especiado",
+    "desc": "Um clássico da perfumaria masculina que combina notas frutadas frescas com um coração especiado quente. É uma fragrância elegante, versátil e atemporal.",
+    "pyramid": {
+      "topo": [
+        "Maçã",
+        "Ameixa",
+        "Limão",
+        "Bergamota",
+        "Musgo de carvalho",
+        "Gerânio"
+      ],
+      "coracao": [
+        "Canela",
+        "Mogno",
+        "Cravo"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Sândalo",
+        "Cedro",
+        "Vetiver",
+        "Oliveira"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-60",
+    "num": 60,
+    "gender": "Feminino",
+    "family": "Floral Chipre",
+    "desc": "Um perfume floral moderno e luminoso, projetado para ser leve e sofisticado. Destaca-se pelo uso de rosas sustentáveis e um frasco ultrafino.",
+    "pyramid": {
+      "topo": [
+        "Pera",
+        "Bergamota"
+      ],
+      "coracao": [
+        "Rosa de Mai",
+        "Rosa Damascena",
+        "Jasmim indiano"
+      ],
+      "fundo": [
+        "Almíscar branco",
+        "Baunilha"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-61",
+    "num": 61,
+    "gender": "Masculino",
+    "family": "Amadeirado Aquático",
+    "desc": "Uma fragrância energética e viciante que combina frescor aquático com uma base amadeirada intensa. É um símbolo de vitória e poder.",
+    "pyramid": {
+      "topo": [
+        "Notas marinhas",
+        "Toranja",
+        "Mandarina"
+      ],
+      "coracao": [
+        "Folha de louro",
+        "Jasmim"
+      ],
+      "fundo": [
+        "Âmbar cinzento",
+        "Madeira de guaiaco",
+        "Musgo de carvalho",
+        "Patchouli"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-62",
+    "num": 62,
+    "gender": "Unissex",
+    "family": "Âmbar",
+    "desc": "Uma fragrância luxuosa e intensa que equilibra o toque especiado do açafrão com a suavidade do couro e da baunilha. É conhecida por sua excelente fixação e projeção.",
+    "pyramid": {
+      "topo": [
+        "Açafrão",
+        "Limão"
+      ],
+      "coracao": [
+        "Couro",
+        "Camurça"
+      ],
+      "fundo": [
+        "Âmbar",
+        "Baunilha",
+        "Cedro"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-63",
+    "num": 63,
+    "gender": "Feminino",
+    "family": "Floral Frutado",
+    "desc": "Um ícone da perfumaria feminina que celebra a feminilidade absoluta com um buquê floral rico e equilibrado. É uma fragrância elegante, luminosa e sofisticada.",
+    "pyramid": {
+      "topo": [
+        "Magnólia",
+        "Melão",
+        "Pêssego",
+        "Pera",
+        "Bergamota",
+        "Mandarina"
+      ],
+      "coracao": [
+        "Tuberosa",
+        "Ameixa",
+        "Violeta",
+        "Orquídea",
+        "Frésia",
+        "Jasmim",
+        "Lírio-do-vale",
+        "Rosa"
+      ],
+      "fundo": [
+        "Almíscar",
+        "Baunilha",
+        "Cedro",
+        "Amora"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-64",
+    "num": 64,
+    "gender": "Unissex",
+    "family": "Âmbar Especiado",
+    "desc": "Uma fragrância ousada e vibrante que combina especiarias quentes com um coração floral aromático. É conhecida por sua personalidade marcante e moderna.",
+    "pyramid": {
+      "topo": [
+        "Pimenta preta",
+        "Laranja sanguínea",
+        "Especiarias"
+      ],
+      "coracao": [
+        "Lavanda",
+        "Flor de laranjeira"
+      ],
+      "fundo": [
+        "Notas amadeiradas",
+        "Musgo",
+        "Sândalo",
+        "Fava tonka",
+        "Âmbar branco"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-65",
+    "num": 65,
+    "gender": "Unissex",
+    "family": "Frutado",
+    "desc": "Uma fragrância artística e complexa que explora notas frutadas exóticas com uma base terrosa e amadeirada. É uma criação distinta e cheia de caráter.",
+    "pyramid": {
+      "topo": [
+        "Uvas",
+        "Abacaxi",
+        "Ervas"
+      ],
+      "coracao": [
+        "Jasmim",
+        "Patchouli",
+        "Neroli"
+      ],
+      "fundo": [
+        "Vetiver",
+        "Âmbar",
+        "Oud"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-67",
+    "num": 67,
+    "gender": "Unissex",
+    "family": "Âmbar Gourmand",
+    "desc": "Uma variação intensa e aromática do clássico Khamrah, enriquecida com notas marcantes de café. É uma fragrância quente, doce e envolvente.",
+    "pyramid": {
+      "topo": [
+        "Cardamomo",
+        "Gengibre",
+        "Canela"
+      ],
+      "coracao": [
+        "Café",
+        "Pralinê",
+        "Frutas cristalizadas",
+        "Flores brancas"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Almíscar",
+        "Benjoim",
+        "Fava tonka",
+        "Madeiras"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-68",
+    "num": 68,
+    "gender": "Feminino",
+    "family": "Floral Amadeirado",
+    "desc": "Uma fragrância ousada que celebra o proibido, combinando um buquê de flores brancas com notas de fundo intensas e amadeiradas. É elegante, moderna e marcante.",
+    "pyramid": {
+      "topo": [
+        "Pera",
+        "Bergamota"
+      ],
+      "coracao": [
+        "Tuberosa",
+        "Jasmim sambac",
+        "Flor de laranjeira"
+      ],
+      "fundo": [
+        "Patchouli",
+        "Baunilha",
+        "Ambroxan",
+        "Vetiver"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-69",
+    "num": 69,
+    "gender": "Feminino",
+    "family": "Floral Amadeirado",
+    "desc": "Uma interpretação mais profunda e misteriosa da linha L'Interdit, introduzindo notas de tabaco e especiarias que conferem uma sofisticação sombria e intensa.",
+    "pyramid": {
+      "topo": [
+        "Lavanda",
+        "Cardamomo",
+        "Pimenta preta"
+      ],
+      "coracao": [
+        "Tuberosa",
+        "Flor de laranjeira",
+        "Jasmim sambac"
+      ],
+      "fundo": [
+        "Tabaco",
+        "Patchouli",
+        "Vetiver",
+        "Cistus"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-70",
+    "num": 70,
+    "gender": "Feminino",
+    "family": "Âmbar Baunilha",
+    "desc": "Uma fragrância gourmand irresistível que celebra a sensualidade feminina com a doçura da baunilha e o frescor suculento da pera. É um perfume viciante e sedutor.",
+    "pyramid": {
+      "topo": [
+        "Pera"
+      ],
+      "coracao": [
+        "Vetiver"
+      ],
+      "fundo": [
+        "Baunilha"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-71",
+    "num": 71,
+    "gender": "Feminino",
+    "family": "Floral Frutado",
+    "desc": null,
+    "pyramid": {
+      "topo": [
+        "Pitaya"
+      ],
+      "coracao": [
+        "Frangipani Vermelho",
+        "Peônia de Cereja"
+      ],
+      "fundo": [
+        "Baunilha Solar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-72",
+    "num": 72,
+    "gender": "Feminino",
+    "family": "Âmbar Baunilha",
+    "desc": "Uma fragrância afrodisíaca e intensa, composta por notas gourmand e florais que criam uma aura de mistério e sedução noturna. É um perfume marcante e duradouro.",
+    "pyramid": {
+      "topo": [
+        "Pera",
+        "Tangerina",
+        "Bergamota"
+      ],
+      "coracao": [
+        "Morango",
+        "Orquídea baunilha",
+        "Rosa negra",
+        "Maracujá"
+      ],
+      "fundo": [
+        "Pralinê",
+        "Caramelo",
+        "Lichia",
+        "Baunilha",
+        "Patchouli",
+        "Incenso",
+        "Café",
+        "Alcaçuz",
+        "Cumarina",
+        "Papiro"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-73",
+    "num": 73,
+    "gender": "Feminino",
+    "family": "Floral",
+    "desc": "Uma interpretação floral e luminosa do clássico La Vie Est Belle, focada na elegância da rosa. É uma fragrância que celebra a felicidade e a beleza natural.",
+    "pyramid": {
+      "topo": [
+        "Bergamota",
+        "Laranja",
+        "Caules Verdes"
+      ],
+      "coracao": [
+        "Rosa Damascena",
+        "Rosa",
+        "Água de Rosas",
+        "Íris"
+      ],
+      "fundo": [
+        "Ambroxan",
+        "Almíscar",
+        "Notas Amadeiradas",
+        "Sândalo",
+        "Musgo"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-74",
+    "num": 74,
+    "gender": "Feminino",
+    "family": "Floral Frutado",
+    "desc": "Uma fragrância vibrante e sensual que combina notas florais frescas com um toque doce de mel.",
+    "pyramid": {
+      "topo": [
+        "Framboesa",
+        "Neroli",
+        "Limão Amalfi"
+      ],
+      "coracao": [
+        "Jasmim",
+        "Flor de Laranjeira Africana",
+        "Gardênia"
+      ],
+      "fundo": [
+        "Mel Branco",
+        "Patchouli",
+        "Âmbar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-75",
+    "num": 75,
+    "gender": "Unissex",
+    "family": "Âmbar Floral",
+    "desc": "Uma fragrância luxuosa e radiante que evoca a beleza de um pôr do sol dourado.",
+    "pyramid": {
+      "topo": [
+        "Abacaxi",
+        "Bagas Vermelhas",
+        "Maçã",
+        "Cardamomo",
+        "Coentro"
+      ],
+      "coracao": [
+        "Rosa Búlgara",
+        "Rosa Turca",
+        "Magnólia",
+        "Jasmim Sambac"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Almíscar",
+        "Âmbar",
+        "Madeira de Cashmere",
+        "Cedro"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-76",
+    "num": 76,
+    "gender": "Masculino",
+    "family": "Oriental Fougère",
+    "desc": null,
+    "pyramid": {
+      "topo": [
+        "Lavanda",
+        "Menta",
+        "Cardamomo",
+        "Bergamota",
+        "Artemísia"
+      ],
+      "coracao": [
+        "Canela",
+        "Flor de Laranjeira",
+        "Alcarávia"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Fava Tonka",
+        "Âmbar",
+        "Sândalo",
+        "Cedro"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-77",
+    "num": 77,
+    "gender": "Feminino",
+    "family": "Fougère Âmbar",
+    "desc": "Uma fragrância icônica que redefine a liberdade com um contraste entre a lavanda francesa e a flor de laranjeira marroquina.",
+    "pyramid": {
+      "topo": [
+        "Lavanda",
+        "Mandarina",
+        "Groselha Preta",
+        "Petitgrain"
+      ],
+      "coracao": [
+        "Lavanda",
+        "Flor de Laranjeira",
+        "Jasmim"
+      ],
+      "fundo": [
+        "Baunilha de Madagascar",
+        "Almíscar",
+        "Cedro",
+        "Âmbar Cinzento"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-78",
+    "num": 78,
+    "gender": "Feminino",
+    "family": "Floral",
+    "desc": "Um clássico da perfumaria brasileira que destaca a sofisticação da flor de lírio.",
+    "pyramid": {
+      "topo": [
+        "Mandarina",
+        "Pera",
+        "Pêssego",
+        "Damasco",
+        "Pimenta Rosa"
+      ],
+      "coracao": [
+        "Osmanthus",
+        "Gardênia",
+        "Jasmim",
+        "Rosa",
+        "Íris",
+        "Violeta",
+        "Lírio"
+      ],
+      "fundo": [
+        "Sândalo",
+        "Musgo",
+        "Almíscar",
+        "Baunilha",
+        "Patchouli",
+        "Vetiver"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-79",
+    "num": 79,
+    "gender": "Unissex",
+    "family": "Cítrico Aromático",
+    "desc": "Uma fragrância refrescante que captura a essência vibrante da costa italiana de Amalfi.",
+    "pyramid": {
+      "topo": [
+        "Toranja",
+        "Mandarina",
+        "Menta",
+        "Groselha Preta",
+        "Manjericão",
+        "Estragão"
+      ],
+      "coracao": [
+        "Flor de Laranjeira",
+        "Jasmim",
+        "Sálvia Esclaréia",
+        "Shiso",
+        "Pimenta Preta",
+        "Coriandro"
+      ],
+      "fundo": [
+        "Almíscar",
+        "Vetiver",
+        "Ládano",
+        "Civeta",
+        "Âmbar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-80",
+    "num": 80,
+    "gender": "Unissex",
+    "family": "Âmbar Amadeirado",
+    "desc": "Uma fragrância intensa e misteriosa que equilibra notas especiadas com uma base amadeirada profunda.",
+    "pyramid": {
+      "topo": [
+        "Açafrão",
+        "Mandarina",
+        "Lavanda"
+      ],
+      "coracao": [
+        "Madeira de Âmbar",
+        "Cedro",
+        "Gerânio"
+      ],
+      "fundo": [
+        "Akigalawood",
+        "Incenso",
+        "Ládano"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-81",
+    "num": 81,
+    "gender": "Feminino",
+    "family": "Floral",
+    "desc": "Um perfume floral contemporâneo que celebra a feminilidade e a descoberta de novos horizontes.",
+    "pyramid": {
+      "topo": [
+        "Flor de Laranjeira",
+        "Bergamota"
+      ],
+      "coracao": [
+        "Tuberosa",
+        "Jasmim Indiano"
+      ],
+      "fundo": [
+        "Baunilha de Madagascar",
+        "Almíscar Branco",
+        "Cedro da Virgínia"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-82",
+    "num": 82,
+    "gender": "Masculino",
+    "family": "Aromático",
+    "desc": "Uma fragrância moderna e elegante que expressa a identidade masculina com notas frescas e amadeiradas.",
+    "pyramid": {
+      "topo": [
+        "Bergamota da Calábria",
+        "Bergamota"
+      ],
+      "coracao": [
+        "Flor de Laranjeira da Tunísia"
+      ],
+      "fundo": [
+        "Ambrofix",
+        "Patchouli"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-83",
+    "num": 83,
+    "gender": "Feminino",
+    "family": "Almiscarado Floral Amadeirado",
+    "desc": "Um perfume icônico conhecido por sua assinatura de almíscar sensual e elegante.",
+    "pyramid": {
+      "topo": [
+        "Flor de Laranjeira Africana",
+        "Osmanthus",
+        "Bergamota"
+      ],
+      "coracao": [
+        "Almíscar",
+        "Âmbar"
+      ],
+      "fundo": [
+        "Vetiver",
+        "Baunilha",
+        "Patchouli"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-84",
+    "num": 84,
+    "gender": "Unissex",
+    "family": "Chipre",
+    "desc": "Uma fragrância vibrante e sofisticada que homenageia a elegância e a arte com notas frutadas e amadeiradas.",
+    "pyramid": {
+      "topo": [
+        "Abacaxi",
+        "Toranja",
+        "Bergamota"
+      ],
+      "coracao": [
+        "Cedro",
+        "Patchouli",
+        "Jasmim"
+      ],
+      "fundo": [
+        "Musgo de Carvalho",
+        "Notas Amadeiradas"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-85",
+    "num": 85,
+    "gender": "Feminino",
+    "family": "Âmbar Floral",
+    "desc": "Uma fragrância divina que combina notas salgadas e baunilha para um efeito viciante e sensual.",
+    "pyramid": {
+      "topo": [
+        "Jasmim Aquático",
+        "Flor de Gengibre",
+        "Mandarina Verde"
+      ],
+      "coracao": [
+        "Sal",
+        "Baunilha"
+      ],
+      "fundo": [
+        "Âmbar Cinzento",
+        "Madeira de Cashmere",
+        "Sândalo"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-86",
+    "num": 86,
+    "gender": "Feminino",
+    "family": "Âmbar",
+    "desc": "Uma versão mais profunda e intensa do clássico Olympea, focada em notas orientais e salgadas.",
+    "pyramid": {
+      "topo": [
+        "Flor de Laranjeira",
+        "Pimenta Branca"
+      ],
+      "coracao": [
+        "Baunilha",
+        "Âmbar"
+      ],
+      "fundo": [
+        "Sal",
+        "Âmbar Cinzento"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-87",
+    "num": 87,
+    "gender": "Masculino",
+    "family": "Amadeirado Especiado",
+    "desc": "Um perfume marcante e audacioso, símbolo de sucesso e poder na perfumaria masculina.",
+    "pyramid": {
+      "topo": [
+        "Mandarina Sanguínea",
+        "Toranja",
+        "Menta"
+      ],
+      "coracao": [
+        "Canela",
+        "Notas Especiadas",
+        "Rosa"
+      ],
+      "fundo": [
+        "Âmbar",
+        "Couro",
+        "Notas Amadeiradas",
+        "Patchouli Indiano"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-88",
+    "num": 88,
+    "gender": "Masculino",
+    "family": "Couro",
+    "desc": "Uma interpretação intensa e solar da fragrância original, com um toque de couro e notas salgadas.",
+    "pyramid": {
+      "topo": [
+        "Notas Solares",
+        "Sal",
+        "Tuberosa"
+      ],
+      "coracao": [
+        "Monoi",
+        "Cashmeran"
+      ],
+      "fundo": [
+        "Ládano",
+        "Couro",
+        "Âmbar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-89",
+    "num": 89,
+    "gender": "Masculino",
+    "family": "Âmbar Amadeirado",
+    "desc": "Uma versão mais madura e sofisticada, destacando notas de tabaco e especiarias.",
+    "pyramid": {
+      "topo": [
+        "Clementina",
+        "Canela"
+      ],
+      "coracao": [
+        "Tabaco",
+        "Mirra"
+      ],
+      "fundo": [
+        "Patchouli",
+        "Fava Tonka"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-90",
+    "num": 90,
+    "gender": "Feminino",
+    "family": "Floral Frutado Gourmand",
+    "desc": "Uma fragrância doce e delicada que evoca uma sobremesa sofisticada com notas florais e frutadas.",
+    "pyramid": {
+      "topo": [
+        "Mandarina",
+        "Bergamota",
+        "Toranja"
+      ],
+      "coracao": [
+        "Flor de Laranjeira",
+        "Framboesa",
+        "Groselha Preta"
+      ],
+      "fundo": [
+        "Chantilly",
+        "Marshmallow",
+        "Almíscar",
+        "Ambreta"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-91",
+    "num": 91,
+    "gender": "Unissex",
+    "family": "Oriental",
+    "desc": "Uma fragrância intensa e misteriosa que destaca a profundidade do oud combinada com especiarias quentes. É uma escolha marcante para quem busca um perfume oriental sofisticado.",
+    "pyramid": {
+      "topo": [
+        "Açafrão",
+        "Noz-moscada"
+      ],
+      "coracao": [
+        "Oud",
+        "Patchouli"
+      ],
+      "fundo": [
+        "Almíscar",
+        "Âmbar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-92",
+    "num": 92,
+    "gender": "Masculino",
+    "family": "Amadeirado Aromático",
+    "desc": "Um perfume futurista que combina a energia revigorante do limão com a cremosidade da baunilha. Sua composição é moderna e ousada, ideal para o uso diário.",
+    "pyramid": {
+      "topo": [
+        "Lavanda",
+        "Limão"
+      ],
+      "coracao": [
+        "Maçã",
+        "Patchouli",
+        "Notas Terrosas"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Vetiver"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-93",
+    "num": 93,
+    "gender": "Masculino",
+    "family": "Amadeirado",
+    "desc": "Perfume masculino com notas amadeiradas marcantes, refletindo a identidade da perfumaria árabe moderna. Uma fragrância de presença e durabilidade.",
+    "pyramid": {
+      "topo": [
+        "Mandarina",
+        "Limão",
+        "Bergamota"
+      ],
+      "coracao": [
+        "Cedro"
+      ],
+      "fundo": [
+        "Sândalo",
+        "Âmbar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-94",
+    "num": 94,
+    "gender": "Masculino",
+    "family": "Aromático Aquático",
+    "desc": "Um clássico da perfumaria masculina que evoca a liberdade do oceano e a brisa fresca. É uma fragrância versátil, limpa e extremamente refrescante.",
+    "pyramid": {
+      "topo": [
+        "Melão",
+        "Mandarina",
+        "Pepino"
+      ],
+      "coracao": [
+        "Manjericão",
+        "Sálvia",
+        "Gerânio"
+      ],
+      "fundo": [
+        "Camurça",
+        "Notas Amadeiradas",
+        "Almíscar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-95",
+    "num": 95,
+    "gender": "Feminino",
+    "family": "Floral Âmbar",
+    "desc": "Uma fragrância floral avant-garde que celebra a feminilidade multifacetada. Combina notas cítricas e florais com uma base quente e envolvente.",
+    "pyramid": {
+      "topo": [
+        "Pera",
+        "Tangerina",
+        "Bergamota"
+      ],
+      "coracao": [
+        "Flor de Laranjeira",
+        "Jasmim Sambac",
+        "Essência de Néroli"
+      ],
+      "fundo": [
+        "Baunilha Bourbon",
+        "Âmbar",
+        "Almíscar Branco"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-96",
+    "num": 96,
+    "gender": "Feminino",
+    "family": "Floral",
+    "desc": "Uma fragrância delicada e romântica que destaca a beleza das flores. É um perfume que evoca a suavidade e a elegância de um jardim em flor.",
+    "pyramid": {
+      "topo": [
+        "A confirmar"
+      ],
+      "coracao": [
+        "A confirmar"
+      ],
+      "fundo": [
+        "A confirmar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-97",
+    "num": 97,
+    "gender": "Feminino",
+    "family": "Oriental Floral",
+    "desc": "Uma fragrância doce e envolvente, repleta de notas frutadas e um fundo floral sofisticado. Perfeita para quem busca um perfume marcante e feminino.",
+    "pyramid": {
+      "topo": [
+        "Morango",
+        "Framboesa",
+        "Cereja",
+        "Groselha preta",
+        "Mirtilo"
+      ],
+      "coracao": [
+        "Violeta",
+        "Jasmim"
+      ],
+      "fundo": [
+        "Almíscar",
+        "Âmbar",
+        "Baunilha",
+        "Pétalas de rosa",
+        "Patchouli",
+        "Cashmeran",
+        "Musgo de carvalho"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-98",
+    "num": 98,
+    "gender": "Feminino",
+    "family": "Floral",
+    "desc": "Uma edição especial e romântica da linha Sabah Al Ward, focada em notas florais delicadas. Ideal para ocasiões especiais e momentos de carinho.",
+    "pyramid": {
+      "topo": [
+        "A confirmar"
+      ],
+      "coracao": [
+        "A confirmar"
+      ],
+      "fundo": [
+        "A confirmar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-99",
+    "num": 99,
+    "gender": "Masculino",
+    "family": "Aromático Especiado",
+    "desc": "Uma interpretação ultra-concentrada e intensa da linha Sauvage. Destaca-se pelo coração de lavanda e uma base rica de madeiras e especiarias.",
+    "pyramid": {
+      "topo": [
+        "Canela",
+        "Noz-moscada",
+        "Cardamomo",
+        "Toranja"
+      ],
+      "coracao": [
+        "Lavanda"
+      ],
+      "fundo": [
+        "Alcaçuz",
+        "Sândalo",
+        "Âmbar",
+        "Patchouli",
+        "Vetiver"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-100",
+    "num": 100,
+    "gender": "Masculino",
+    "family": "Oriental Fougère",
+    "desc": "Uma versão mais profunda e envolvente do Sauvage original, mantendo o frescor cítrico com um toque oriental. É uma fragrância sofisticada e de longa duração.",
+    "pyramid": {
+      "topo": [
+        "Bergamota"
+      ],
+      "coracao": [
+        "Lavanda",
+        "Pimenta de Szechuan",
+        "Anis Estrelado",
+        "Noz-moscada"
+      ],
+      "fundo": [
+        "Ambroxan",
+        "Baunilha"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-101",
+    "num": 101,
+    "gender": "Feminino",
+    "family": "Oriental Floral",
+    "desc": "Uma fragrância noturna intensa e viciante, focada em notas doces de mel e flores brancas. É ousada e feita para marcar presença.",
+    "pyramid": {
+      "topo": [
+        "Mel",
+        "Laranja Amarga"
+      ],
+      "coracao": [
+        "Tuberosa",
+        "Nardo"
+      ],
+      "fundo": [
+        "Fava Tonka",
+        "Patchouli",
+        "Sândalo"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-102",
+    "num": 102,
+    "gender": "Feminino",
+    "family": "Chipre Floral",
+    "desc": "Um perfume icônico que equilibra a doçura do mel com a elegância das flores brancas. É uma fragrância moderna, sensual e muito reconhecível.",
+    "pyramid": {
+      "topo": [
+        "Laranja Sanguínea",
+        "Gardênia"
+      ],
+      "coracao": [
+        "Mel"
+      ],
+      "fundo": [
+        "Patchouli"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-103",
+    "num": 103,
+    "gender": "Masculino",
+    "family": "Amadeirado Oriental",
+    "desc": "Uma fragrância masculina poderosa e energizante, com um toque gourmand de caramelo. É ideal para homens que buscam um perfume marcante e moderno.",
+    "pyramid": {
+      "topo": [
+        "Sálvia",
+        "Tangerina"
+      ],
+      "coracao": [
+        "Caramelo",
+        "Fava Tonka"
+      ],
+      "fundo": [
+        "Vetiver"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-104",
+    "num": 104,
+    "gender": "Masculino",
+    "family": "Amadeirado Aromático",
+    "desc": "Uma fragrância elegante e fresca, com notas amadeiradas que transmitem confiança. É uma excelente opção para o uso diário e ambientes profissionais.",
+    "pyramid": {
+      "topo": [
+        "Bergamota",
+        "Pimenta"
+      ],
+      "coracao": [
+        "Lavanda",
+        "Gerânio"
+      ],
+      "fundo": [
+        "Vetiver",
+        "Cedro",
+        "Patchouli"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-105",
+    "num": 105,
+    "gender": "Feminino",
+    "family": "Chipre Frutado",
+    "desc": "Um perfume sofisticado e moderno que combina a doçura do cassis com a elegância floral. É uma fragrância atemporal que exala feminilidade.",
+    "pyramid": {
+      "topo": [
+        "Cassis"
+      ],
+      "coracao": [
+        "Frésia",
+        "Rosa de Maio"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Patchouli",
+        "Ambroxan",
+        "Notas Amadeiradas"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-106",
+    "num": 106,
+    "gender": "Masculino",
+    "family": "Oriental Amadeirado",
+    "desc": "Um perfume masculino intenso e de alta fixação, conhecido por sua projeção marcante. Combina notas cítricas e especiadas com um fundo amadeirado.",
+    "pyramid": {
+      "topo": [
+        "Flor de Laranjeira",
+        "Limão"
+      ],
+      "coracao": [
+        "Alecrim",
+        "Noz-moscada",
+        "Lavanda",
+        "Cardamomo"
+      ],
+      "fundo": [
+        "Lichia",
+        "Fava Tonka",
+        "Madeira de Teca",
+        "Vetiver"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-107",
+    "num": 107,
+    "gender": "Masculino",
+    "family": "Amadeirado Especiado",
+    "desc": "Uma explosão de especiarias quentes que cria uma fragrância viciante e masculina. É um perfume ideal para climas frios e ocasiões noturnas.",
+    "pyramid": {
+      "topo": [
+        "Bergamota",
+        "Toranja",
+        "Pimenta Rosa",
+        "Elemi"
+      ],
+      "coracao": [
+        "Açafrão",
+        "Canela",
+        "Pimenta"
+      ],
+      "fundo": [
+        "Vetiver",
+        "Tabaco",
+        "Couro"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-108",
+    "num": 108,
+    "gender": "Masculino",
+    "family": "Fougère Aromático",
+    "desc": "Uma fragrância moderna e romântica que combina notas especiadas com a doçura da baunilha e da castanha. É um perfume envolvente e muito popular.",
+    "pyramid": {
+      "topo": [
+        "Cardamomo",
+        "Pimenta Rosa",
+        "Folha de Violeta"
+      ],
+      "coracao": [
+        "Sálvia"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Castanha"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-109",
+    "num": 109,
+    "gender": "Feminino",
+    "family": "Oriental Floral",
+    "desc": "Uma fragrância doce e vibrante que combina notas florais com um fundo quente. É descrita como um perfume que transmite energia e doçura duradoura.",
+    "pyramid": {
+      "topo": [
+        "Lavanda",
+        "Bergamota"
+      ],
+      "coracao": [
+        "Flor de Laranjeira",
+        "Jasmim Egípcio"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Âmbar",
+        "Vetiver"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-110",
+    "num": 110,
+    "gender": "Masculino",
+    "family": "Aromático",
+    "desc": "“Não foi possível verificar dados oficiais suficientes para esta fragrância específica.” (texto exibido no lugar da descrição)",
+    "pyramid": {
+      "topo": [
+        "Bergamota",
+        "Menta"
+      ],
+      "coracao": [
+        "Lavanda",
+        "Sálvia Esclaréia"
+      ],
+      "fundo": [
+        "Almíscar",
+        "Cedro",
+        "Vetiver"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-111",
+    "num": 111,
+    "gender": "Masculino",
+    "family": "Especiado Aromático",
+    "desc": "“Existem múltiplas fragrâncias com nomes similares, impossibilitando a identificação precisa sem mais contexto.” (texto exibido no lugar da descrição)",
+    "pyramid": {
+      "topo": [
+        "Maçã",
+        "Notas Verdes",
+        "Hortelã"
+      ],
+      "coracao": [
+        "Noz-moscada",
+        "Cominho",
+        "Pimenta"
+      ],
+      "fundo": [
+        "Couro",
+        "Cedro",
+        "Almíscar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-112",
+    "num": 112,
+    "gender": "Unissex",
+    "family": "Oriental Especiado",
+    "desc": "Uma fragrância icônica e opulenta que evoca a atmosfera de clubes privados ingleses. Combina notas ricas de tabaco e baunilha com um toque de especiarias e cacau.",
+    "pyramid": {
+      "topo": [
+        "Folha de Tabaco",
+        "Notas Especiadas"
+      ],
+      "coracao": [
+        "Baunilha",
+        "Cacau",
+        "Fava Tonka",
+        "Flor de Tabaco"
+      ],
+      "fundo": [
+        "Frutas Secas",
+        "Notas Amadeiradas"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-113",
+    "num": 113,
+    "gender": "Masculino",
+    "family": "Cítrico Aromático",
+    "desc": "“O nome popular não corresponde a um registro oficial único de fragrância.” (texto exibido no lugar da descrição)",
+    "pyramid": {
+      "topo": [
+        "Menta",
+        "Bergamota",
+        "Toranja",
+        "Lavanda"
+      ],
+      "coracao": [
+        "Maçã Granny Smith",
+        "Rosa",
+        "Cranberry"
+      ],
+      "fundo": [
+        "Âmbar",
+        "Cacto",
+        "Flor de Algodão"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-114",
+    "num": 114,
+    "gender": "Feminino",
+    "family": "Floral Frutado",
+    "desc": "Um clássico da perfumaria americana, conhecido por seu frescor floral e energia jovial. É uma fragrância leve e revigorante.",
+    "pyramid": {
+      "topo": [
+        "Groselha Preta",
+        "Camélia",
+        "Flor de Macieira",
+        "Mandarina"
+      ],
+      "coracao": [
+        "Madressilva",
+        "Lírio",
+        "Violeta",
+        "Menta",
+        "Toranja",
+        "Limão",
+        "Rosa"
+      ],
+      "fundo": [
+        "Magnólia",
+        "Couro",
+        "Sândalo",
+        "Jasmim",
+        "Cedro"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-115",
+    "num": 115,
+    "gender": "Masculino",
+    "family": "Aromático Especiado",
+    "desc": "Uma fragrância sofisticada que equilibra o frescor cítrico com a profundidade do café e da baunilha. Parte da coleção Shooting Stars da marca.",
+    "pyramid": {
+      "topo": [
+        "Limão",
+        "Toranja"
+      ],
+      "coracao": [
+        "Sândalo",
+        "Notas Amadeiradas",
+        "Rosa",
+        "Amyris",
+        "Rum"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Café",
+        "Almíscar",
+        "Âmbar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-116",
+    "num": 116,
+    "gender": "Feminino",
+    "family": "Família olfativa não informada no site",
+    "desc": null,
+    "pyramid": {
+      "topo": [
+        "A confirmar"
+      ],
+      "coracao": [
+        "A confirmar"
+      ],
+      "fundo": [
+        "A confirmar"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-117",
+    "num": 117,
+    "gender": "Masculino",
+    "family": "Fougére Aromático (grafia do site)",
+    "desc": "Um perfume icônico que exala paixão e desejo, inspirado na mitologia grega. É uma fragrância vibrante, fresca e intensamente masculina.",
+    "pyramid": {
+      "topo": [
+        "Hortelã",
+        "Maçã verde",
+        "Limão"
+      ],
+      "coracao": [
+        "Fava tonka",
+        "Ambroxan",
+        "Gerânio"
+      ],
+      "fundo": [
+        "Baunilha de Madagascar",
+        "Cedro da Virgínia",
+        "Cedro Atlas",
+        "Vetiver",
+        "Musgo de carvalho"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-118",
+    "num": 118,
+    "gender": "Masculino",
+    "family": "Oriental Amadeirado",
+    "desc": "Uma fragrância intensa e rebelde que mistura notas cítricas com um coração doce e especiado. É um perfume marcante e noturno.",
+    "pyramid": {
+      "topo": [
+        "Limão",
+        "Sálvia"
+      ],
+      "coracao": [
+        "Pralinê",
+        "Canela",
+        "Bálsamo de Tolú",
+        "Cardamomo Negro"
+      ],
+      "fundo": [
+        "Âmbar Negro",
+        "Patchouli",
+        "Pau-rosa"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-119",
+    "num": 119,
+    "gender": "Feminino",
+    "family": "Oriental Baunilha",
+    "desc": "Um perfume doce e tropical, muito popular por seu aroma gourmand envolvente. Destaca-se pela combinação de frutas e baunilha cremosa.",
+    "pyramid": {
+      "topo": [
+        "Orquídea",
+        "Heliotrópio",
+        "Tangerina"
+      ],
+      "coracao": [
+        "Acorde Gourmand",
+        "Frutas Tropicais"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Almíscar",
+        "Sândalo"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-120",
+    "num": 120,
+    "gender": "Feminino",
+    "family": "Âmbar Baunilha",
+    "desc": "Uma versão mais intensa e profunda da linha Yara, focada em notas cremosas e frutadas. Mantém o DNA gourmand característico da coleção.",
+    "pyramid": {
+      "topo": [
+        "Pêssego",
+        "Laranja",
+        "Jasmim"
+      ],
+      "coracao": [
+        "Baunilha",
+        "Sândalo"
+      ],
+      "fundo": [
+        "Almíscar",
+        "Patchouli"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  },
+  {
+    "code": "SP-121",
+    "num": 121,
+    "gender": "Feminino",
+    "family": "Floral Frutado",
+    "desc": "Uma fragrância solar e tropical que destaca notas de manga e maracujá. É uma opção alegre e vibrante dentro da linha Yara.",
+    "pyramid": {
+      "topo": [
+        "Manga",
+        "Maracujá",
+        "Bergamota"
+      ],
+      "coracao": [
+        "Flor de Laranjeira",
+        "Jasmim",
+        "Heliotrópio"
+      ],
+      "fundo": [
+        "Baunilha",
+        "Almíscar",
+        "Cashmeran"
+      ]
+    },
+    "prices": {
+      "25": 40,
+      "50": 70,
+      "100": 115
+    }
+  }
+]
