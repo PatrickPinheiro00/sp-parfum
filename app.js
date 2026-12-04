@@ -272,17 +272,51 @@
     return n;
   }
 
-  /* Foto da marca (images/frasco-card.jpg) em todos os cards. Uma foto
-     enviada pelo administrador (Firebase Storage ou guardada no banco
-     de dados como data URL) continua aparecendo no lugar dela. */
-  function visualHTML(p, size) {
-    if (p.image && (/^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/sp-parfum-b7b71\.firebasestorage\.app\/o\//.test(p.image) ||
+  /* Fotos do card em carrossel: a foto da marca, o frasco recortado e,
+     quando o perfume tem foto própria (inspiração ou enviada pelo
+     administrador), ela também entra na rotação. O carrossel troca de
+     foto a cada 1 segundo (ver startCarousels). */
+  function carouselImages(p) {
+    var list = ["images/frasco-card.jpg"];
+    if (p.image && (/^images\/SP-\d+\.jpg$/.test(p.image) ||
+        /^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/sp-parfum-b7b71\.firebasestorage\.app\/o\//.test(p.image) ||
         /^data:image\/(jpeg|png|webp);base64,/.test(p.image))) {
-      return '<img src="' + esc(p.image) + '" alt="Perfume ' + esc(p.code) +
-        '" loading="lazy" decoding="async">';
+      list.push(p.image);
     }
-    return '<img src="images/frasco-card.jpg" alt="Perfume ' + esc(p.code) +
-      '" loading="lazy" decoding="async">';
+    list.push("images/frasco-sp.png");
+    return list;
+  }
+
+  function visualHTML(p, size) {
+    var imgs = carouselImages(p);
+    var html = '<div class="visual-carousel" data-idx="0">';
+    for (var i = 0; i < imgs.length; i++) {
+      html += '<img src="' + esc(imgs[i]) + '" alt="Perfume ' + esc(p.code) +
+        '" loading="lazy" decoding="async"' + (i === 0 ? ' class="active"' : "") + '>';
+    }
+    return html + "</div>";
+  }
+
+  /* Um único temporizador para todos os carrosséis da página (cards e
+     modal): a cada 1 segundo avança uma foto em cada carrossel. Novos
+     cards (busca/filtros) e o modal são pegos automaticamente, porque
+     a lista é lida a cada volta. */
+  var carouselTimer = null;
+  function startCarousels() {
+    if (carouselTimer) return;
+    carouselTimer = setInterval(function () {
+      var boxes = document.querySelectorAll(".visual-carousel");
+      for (var b = 0; b < boxes.length; b++) {
+        var box = boxes[b];
+        var imgs = box.querySelectorAll("img");
+        if (imgs.length < 2) continue;
+        var idx = Number(box.getAttribute("data-idx") || 0);
+        imgs[idx].classList.remove("active");
+        idx = (idx + 1) % imgs.length;
+        imgs[idx].classList.add("active");
+        box.setAttribute("data-idx", String(idx));
+      }
+    }, 1000);
   }
 
   function cardHTML(p) {
@@ -518,6 +552,7 @@
         renderCart();
         populateFilters();
         renderCatalog();
+        startCarousels();
       })
       .catch(function () {
         grid.innerHTML = "";

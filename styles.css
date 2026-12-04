@@ -198,6 +198,14 @@ button, a { touch-action: manipulation; }
 .modal-body { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 24px; }
 .modal-visual { background: var(--beige); border-radius: 14px; display: flex; align-items: center; justify-content: center; padding: 24px 12px; }
 .modal-visual img { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+/* ---------- Carrossel de fotos do card ---------- */
+/* Todas as fotos têm proporção 4:5, então o quadro fica com altura
+   fixa e não pula quando a foto troca. As fotos ficam empilhadas e
+   só a ativa aparece (o JS troca a classe .active a cada 1s). */
+.visual-carousel { position: relative; width: 100%; aspect-ratio: 4 / 5; }
+.visual-carousel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; opacity: 0; transition: opacity 0.35s ease; }
+.visual-carousel img.active { opacity: 1; }
 .modal-content h3 { color: var(--green); font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; margin: 20px 0 10px; }
 .modal-content h3:first-child { margin-top: 0; }
 .pills { display: flex; gap: 8px; flex-wrap: wrap; }
