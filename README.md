@@ -44,6 +44,18 @@ o `}`), cole no lugar certo da lista (em ordem de código) e ajuste:
 Cuidado com as vírgulas: todos os blocos terminam com vírgula, **menos o
 último** da lista. Depois de editar, confira se o arquivo continua válido.
 
+### Trocar ou adicionar a foto de um perfume
+Salve a foto como `images/SP-XX.jpg` (ex.: `images/SP-112.jpg`) e, em
+`data/products.json`, acrescente ao perfume o campo:
+
+```json
+"image": "images/SP-112.jpg"
+```
+
+Perfumes sem esse campo continuam com o frasco desenhado. Use fotos
+quadradas/verticais em JPG, de preferência até ~150 KB, sem dados de
+localização na foto. As fotos ficam na pasta `images/` do repositório.
+
 ### Trocar textos (hero, história, rodapé)
 - Textos da página inicial (título, subtítulo, faixa de aviso): `index.html`.
 - Textos da história da marca: `historia.html`.

@@ -218,6 +218,17 @@
       '<span class="label-word">PARFUM</span></span></span></div>';
   }
 
+  /* Foto do perfume quando existe (ex.: SP-112 a SP-121); os demais
+     continuam com o frasco desenhado. Só aceita caminho local no formato
+     images/SP-NN.jpg — qualquer outro valor volta para o frasco. */
+  function visualHTML(p, size) {
+    if (p.image && /^images\/SP-\d+\.jpg$/.test(p.image)) {
+      return '<img src="' + esc(p.image) + '" alt="Perfume ' + esc(p.code) +
+        '" loading="lazy" decoding="async">';
+    }
+    return bottleHTML(size);
+  }
+
   function cardHTML(p) {
     var size = sizeOf(p.code);
     var sizeBtns = SIZES.map(function (s) {
@@ -225,7 +236,7 @@
         '" data-size="' + s + '" aria-pressed="' + (s === size) + '">' + s + 'ml</button>';
     }).join("");
     return '<article class="card" data-code="' + esc(p.code) + '">' +
-      '<div class="card-visual">' + bottleHTML("small") + '</div>' +
+      '<div class="card-visual">' + visualHTML(p, "small") + '</div>' +
       '<div class="card-body">' +
       '<span class="card-eyebrow">PERFUME</span>' +
       '<h3 class="card-title">' + esc(p.code) + '</h3>' +
@@ -300,7 +311,7 @@
         brl(p.prices[String(s)]) + '</span></button>';
     }).join("");
     modalContent.innerHTML =
-      '<div class="modal-visual">' + bottleHTML("large") + '</div>' +
+      '<div class="modal-visual">' + visualHTML(p, "large") + '</div>' +
       '<div class="modal-content">' +
       '<div class="pills"><span class="pill pill--green">' + esc(p.gender) + '</span>' +
       '<span class="pill pill--outline">' + esc(p.family) + '</span></div>' +

@@ -175,6 +175,7 @@ button { font-family: inherit; cursor: pointer; }
   box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
 }
 .card-visual { background: var(--beige); padding: 20px 12px 14px; display: flex; justify-content: center; }
+.card-visual img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .card-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card-eyebrow { color: var(--gold-dark); font-size: 11px; font-weight: 700; letter-spacing: 0.28em; }
 .card-title { margin: 0; font-size: 28px; color: var(--green); line-height: 1.1; }
@@ -223,6 +224,7 @@ button { font-family: inherit; cursor: pointer; }
 .modal-close:hover { background: rgba(255, 255, 255, 0.3); }
 .modal-body { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 24px; }
 .modal-visual { background: var(--beige); border-radius: 14px; display: flex; align-items: center; justify-content: center; padding: 24px 12px; }
+.modal-visual img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .modal-content h3 { color: var(--green); font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; margin: 20px 0 10px; }
 .modal-content h3:first-child { margin-top: 0; }
 .pills { display: flex; gap: 8px; flex-wrap: wrap; }
