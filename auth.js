@@ -94,7 +94,7 @@ function translateError(err) {
     case "auth/web-storage-unsupported": return "O navegador está bloqueando o armazenamento do login. Ative os cookies e tente novamente.";
     case "auth/invalid-api-key": return "Configuração de login inválida. Fale com a SP Parfum.";
     case "auth/requires-recent-login": return "Por segurança, entre novamente e tente outra vez.";
-    default: return "Não foi possível concluir. Tente novamente.";
+    default: return "Não foi possível concluir. Tente novamente." + (code ? " (" + code + ")" : "");
   }
 }
 
