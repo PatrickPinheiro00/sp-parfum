@@ -109,6 +109,10 @@ button, a { touch-action: manipulation; }
   box-shadow: 0 0 60px rgba(197, 160, 89, 0.18);
 }
 .hero-visual figcaption { color: var(--gold); letter-spacing: 0.24em; font-size: 12px; text-transform: uppercase; text-align: center; }
+.hero-photo {
+  display: block; width: min(100%, 340px); height: auto;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35));
+}
 
 .notice-strip {
   background: var(--beige); color: var(--green);
