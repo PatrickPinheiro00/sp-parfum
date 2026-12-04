@@ -272,18 +272,11 @@
     return n;
   }
 
-  function bottleHTML(size) {
-    return '<div class="bottle bottle--' + size + '" aria-hidden="true">' +
-      '<span class="bottle-cap"></span><span class="bottle-neck"></span>' +
-      '<span class="bottle-body"><span class="bottle-label"><span class="monogram">S</span>' +
-      '<span class="label-word">PARFUM</span></span></span></div>';
-  }
-
   /* Foto do perfume quando existe (ex.: SP-112 a SP-121); os demais
-     continuam com o frasco desenhado. Aceita o caminho local
-     images/SP-NN.jpg, a foto enviada pelo administrador (Firebase
-     Storage) e a foto guardada no banco de dados (data URL) — qualquer
-     outro valor volta para o frasco. */
+     usam a foto da marca (images/frasco-card.jpg). Aceita o caminho
+     local images/SP-NN.jpg, a foto enviada pelo administrador
+     (Firebase Storage) e a foto guardada no banco de dados (data
+     URL) — qualquer outro valor usa a foto da marca. */
   function visualHTML(p, size) {
     if (p.image && (/^images\/SP-\d+\.jpg$/.test(p.image) ||
         /^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/sp-parfum-b7b71\.firebasestorage\.app\/o\//.test(p.image) ||
@@ -291,7 +284,8 @@
       return '<img src="' + esc(p.image) + '" alt="Perfume ' + esc(p.code) +
         '" loading="lazy" decoding="async">';
     }
-    return bottleHTML(size);
+    return '<img src="images/frasco-card.jpg" alt="Perfume ' + esc(p.code) +
+      '" loading="lazy" decoding="async">';
   }
 
   function cardHTML(p) {

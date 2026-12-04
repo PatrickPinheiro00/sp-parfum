@@ -118,37 +118,6 @@ button, a { touch-action: manipulation; }
 .notice-strip .info { color: var(--gold-dark); font-weight: 700; }
 
 /* ---------- Frasco em CSS (sem imagens externas) ---------- */
-.bottle { display: flex; flex-direction: column; align-items: center; }
-.bottle-cap { width: 34px; height: 26px; background: linear-gradient(135deg, #d9bc7a, var(--gold) 55%, #a9833f); border-radius: 4px 4px 2px 2px; }
-.bottle-neck { width: 22px; height: 14px; background: #e9e2cf; border: 1px solid #d8cdb2; }
-.bottle-body {
-  width: 120px; height: 168px; border-radius: 14px;
-  background: linear-gradient(160deg, #fffdf8 0%, #f3ecda 55%, #e7dcc0 100%);
-  border: 1px solid #ddcf9f;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.55), 0 10px 24px rgba(6, 64, 43, 0.12);
-}
-.bottle-label {
-  width: 86px; height: 86px; border-radius: 50%; background: #fff;
-  border: 2px solid var(--gold);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
-  color: var(--gold-dark); text-align: center;
-}
-.bottle-label .monogram { font-family: "Playfair Display", Georgia, serif; font-size: 34px; font-weight: 700; line-height: 1; }
-.bottle-label .label-word { font-size: 8px; letter-spacing: 0.22em; font-weight: 700; margin-top: 3px; }
-.bottle--large .bottle-cap { width: 46px; height: 34px; }
-.bottle--large .bottle-neck { width: 30px; height: 18px; }
-.bottle--large .bottle-body { width: 168px; height: 236px; border-radius: 18px; }
-.bottle--large .bottle-label { width: 122px; height: 122px; }
-.bottle--large .bottle-label .monogram { font-size: 48px; }
-.bottle--large .bottle-label .label-word { font-size: 10px; }
-.bottle--small .bottle-cap { width: 24px; height: 18px; }
-.bottle--small .bottle-neck { width: 16px; height: 10px; }
-.bottle--small .bottle-body { width: 84px; height: 118px; border-radius: 10px; }
-.bottle--small .bottle-label { width: 60px; height: 60px; }
-.bottle--small .bottle-label .monogram { font-size: 24px; }
-.bottle--small .bottle-label .label-word { font-size: 6px; }
-
 /* ---------- Filtros ---------- */
 .filters {
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
