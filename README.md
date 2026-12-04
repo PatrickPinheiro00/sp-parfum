@@ -30,6 +30,10 @@ o `}`), cole no lugar certo da lista (em ordem de código) e ajuste:
 
 - `"code"`: ex. `"SP-122"` — **sempre no formato SP-NN**
 - `"num"`: o número, sem o `SP-` (ex.: `122`)
+- `"name"`, `"brand"`, `"aliases"`: nome e marca da inspiração e apelidos
+  de busca. Ficam **ocultos no card e no modal**, como no site original,
+  mas a busca encontra o perfume por eles (ex.: buscar "Yara" acha os
+  SP-119, SP-120 e SP-121). Não mostre esses campos no card.
 - `"gender"`: `"Feminino"`, `"Masculino"` ou `"Unissex"`
 - `"family"`: a família olfativa (ex.: `"Floral Frutado"`)
 - `"desc"`: a descrição entre aspas, ou `null` se não tiver descrição
@@ -64,7 +68,11 @@ o número é `5585986392217` (55 + DDD 85 + 98639-2217).
 | `.nojekyll` | Diz ao GitHub Pages para servir os arquivos como estão |
 
 ## Sobre os dados
-Os 118 perfumes (SP-01 a SP-121, sem SP-05, SP-23 e SP-66) vieram do
-catálogo original. 12 perfumes não tinham descrição no site original
-(`"desc": null`) e 4 estavam com a pirâmide "A confirmar" (SP-49, SP-96,
-SP-98 e SP-116) — nada foi inventado, esses campos aparecem como estavam.
+Os 118 perfumes (SP-01 a SP-121, sem SP-05, SP-23 e SP-66, que estão
+suspensos) vieram da exportação oficial do catálogo (`Product_export.csv`).
+Cada um traz `name` e `brand` da inspiração, ocultos na tela mas buscáveis.
+10 perfumes não têm descrição (`"desc": null`); 3 estão com a pirâmide
+"A confirmar" (SP-49, SP-96 e SP-98) — nada foi inventado, esses campos
+aparecem como estavam. Descrições que eram apenas notas internas sobre o
+nome ("nome ambíguo", "não foi possível verificar...") também ficam como
+`null`, como no site original.

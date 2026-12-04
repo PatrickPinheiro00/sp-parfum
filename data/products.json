@@ -2,24 +2,37 @@
   {
     "code": "SP-01",
     "num": 1,
+    "name": "212 Men",
+    "brand": "Carolina Herrera",
+    "aliases": [
+      "212 men nyc"
+    ],
     "gender": "Masculino",
-    "family": "Amadeirado Aromático",
+    "family": "Amadeirado Floral Almiscarado",
     "desc": "Um clássico urbano e sofisticado que combina frescor cítrico com um fundo amadeirado marcante. É uma fragrância versátil, ideal para o uso diário de homens modernos.",
     "pyramid": {
       "topo": [
+        "Notas Verdes",
+        "Toranja",
+        "Especiarias",
         "Bergamota",
-        "Pimenta Preta",
-        "Abacaxi"
+        "Lavanda",
+        "Petitgrain"
       ],
       "coracao": [
-        "Lavanda",
-        "Gerânio",
-        "Coentro"
+        "Gengibre",
+        "Violeta",
+        "Gardênia",
+        "Sálvia",
+        "Pimentão Verde"
       ],
       "fundo": [
-        "Cedro da Virgínia",
-        "Patchouli",
-        "Couro"
+        "Almíscar",
+        "Sândalo",
+        "Vetiver",
+        "Incenso",
+        "Madeira Guaiac",
+        "Ládano"
       ]
     },
     "prices": {
@@ -31,22 +44,26 @@
   {
     "code": "SP-02",
     "num": 2,
-    "gender": "Masculino",
-    "family": "Aromático Fougère",
+    "name": "212 VIP",
+    "brand": "Carolina Herrera",
+    "aliases": [
+      "212 VIP feminino"
+    ],
+    "gender": "Feminino",
+    "family": "Oriental Baunilha",
     "desc": null,
     "pyramid": {
       "topo": [
-        "Toranja",
-        "Cardamomo"
+        "Maracujá",
+        "Rum"
       ],
       "coracao": [
-        "Lavanda",
-        "Íris"
+        "Almíscar",
+        "Gardênia"
       ],
       "fundo": [
-        "Cedro",
-        "Vetiver",
-        "Âmbar"
+        "Fava Tonka",
+        "Baunilha"
       ]
     },
     "prices": {
@@ -58,8 +75,13 @@
   {
     "code": "SP-03",
     "num": 3,
+    "name": "212 VIP Rosé",
+    "brand": "Carolina Herrera",
+    "aliases": [
+      "212 VIP ROSE"
+    ],
     "gender": "Feminino",
-    "family": "Floral Frutado Gourmand",
+    "family": "Floral Frutado",
     "desc": "Uma fragrância feminina elegante e festiva, marcada pela efervescência do champanhe e um toque floral delicado. É um perfume que transmite sofisticação e alegria.",
     "pyramid": {
       "topo": [
@@ -84,6 +106,11 @@
   {
     "code": "SP-04",
     "num": 4,
+    "name": "Afeef",
+    "brand": "Lattafa Perfumes",
+    "aliases": [
+      "AFEEF lattafa"
+    ],
     "gender": "Unissex",
     "family": "Oriental",
     "desc": "Uma fragrância oriental equilibrada que combina notas cítricas de abertura com um coração floral clássico. O fundo amadeirado e almiscarado confere uma fixação duradoura.",
@@ -111,6 +138,11 @@
   {
     "code": "SP-06",
     "num": 6,
+    "name": "Amber Rouge",
+    "brand": "Orientica Perfumes",
+    "aliases": [
+      "AMBER ROUGE orientica"
+    ],
     "gender": "Unissex",
     "family": "Amadeirado Especiado",
     "desc": "Uma fragrância intensa e luxuosa que destaca notas de âmbar e especiarias. Possui um perfil marcante, ideal para quem busca um aroma sofisticado e duradouro.",
@@ -137,6 +169,11 @@
   {
     "code": "SP-07",
     "num": 7,
+    "name": "Royal Amber",
+    "brand": "Orientica Perfumes",
+    "aliases": [
+      "AMBER ROYAL orientica"
+    ],
     "gender": "Unissex",
     "family": "Amadeirado",
     "desc": "Uma fragrância envolvente que mistura notas frutadas suculentas com uma base quente de baunilha e âmbar. É conhecida por sua excelente performance e rastro marcante.",
@@ -166,6 +203,12 @@
   {
     "code": "SP-08",
     "num": 8,
+    "name": "Ameer",
+    "brand": "Lattafa Perfumes",
+    "aliases": [
+      "Ameer lattafa",
+      "Ameer Al Oudh Intense Oud"
+    ],
     "gender": "Unissex",
     "family": "Amadeirado Especiado",
     "desc": "Uma fragrância intensa e sofisticada que combina o calor das especiarias com a profundidade do oud. É um perfume marcante, ideal para quem busca elegância e mistério.",
@@ -196,6 +239,11 @@
   {
     "code": "SP-09",
     "num": 9,
+    "name": "Bade'e Al Oud Amethyst",
+    "brand": "Lattafa Perfumes",
+    "aliases": [
+      "AMETHYST LATTAFA"
+    ],
     "gender": "Unissex",
     "family": "Oriental Floral",
     "desc": "Uma fragrância sofisticada que destaca a rosa em um contexto oriental, apoiada pela profundidade do oud. É um perfume elegante, com excelente projeção e fixação.",
@@ -224,6 +272,11 @@
   {
     "code": "SP-10",
     "num": 10,
+    "name": "Amor Amor Tentation",
+    "brand": "Cacharel",
+    "aliases": [
+      "AMOR AMOR TENTATION"
+    ],
     "gender": "Feminino",
     "family": "Oriental Floral",
     "desc": "Uma versão mais intensa e sedutora do clássico Amor Amor, focada em notas florais e um fundo abaunilhado. É uma fragrância noturna e envolvente.",
@@ -250,6 +303,11 @@
   {
     "code": "SP-11",
     "num": 11,
+    "name": "Ange ou Démon",
+    "brand": "Givenchy",
+    "aliases": [
+      "ANGE OU DEMON"
+    ],
     "gender": "Feminino",
     "family": "Oriental Floral",
     "desc": "Um perfume enigmático que equilibra notas florais luminosas com um fundo oriental profundo e misterioso. É uma fragrância icônica que transita entre a delicadeza e a intensidade.",
@@ -280,6 +338,11 @@
   {
     "code": "SP-12",
     "num": 12,
+    "name": "Angel",
+    "brand": "Mugler",
+    "aliases": [
+      "ANGEL"
+    ],
     "gender": "Feminino",
     "family": "Oriental Baunilha",
     "desc": "O pioneiro dos perfumes gourmand, conhecido por sua mistura complexa de notas doces e patchouli terroso. É uma fragrância de personalidade forte e inconfundível.",
@@ -326,6 +389,11 @@
   {
     "code": "SP-13",
     "num": 13,
+    "name": "Animale",
+    "brand": "Animale",
+    "aliases": [
+      "ANIMALE feminino"
+    ],
     "gender": "Feminino",
     "family": "Chipre Floral",
     "desc": "Um perfume clássico e intenso, com uma estrutura chipre marcante e notas florais ricas. É uma fragrância de presença, ideal para quem prefere aromas clássicos e potentes.",
@@ -365,6 +433,11 @@
   {
     "code": "SP-14",
     "num": 14,
+    "name": "Animale Wild",
+    "brand": "Animale",
+    "aliases": [
+      "ANIMALE WILD masculino"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado Especiado",
     "desc": "Uma fragrância masculina vibrante que combina o frescor das especiarias com uma base amadeirada sólida. É um perfume moderno e energizante para o dia a dia.",
@@ -394,6 +467,11 @@
   {
     "code": "SP-15",
     "num": 15,
+    "name": "Asad",
+    "brand": "Lattafa Perfumes",
+    "aliases": [
+      "Asad lattafa"
+    ],
     "gender": "Masculino",
     "family": "Oriental",
     "desc": "Uma fragrância masculina marcante que equilibra o frescor especiado com a profundidade do tabaco e do café. É conhecida por sua excelente performance e caráter sedutor.",
@@ -425,6 +503,11 @@
   {
     "code": "SP-16",
     "num": 16,
+    "name": "Asad Bourbon",
+    "brand": "Lattafa Perfumes",
+    "aliases": [
+      "ASAD BOURBON"
+    ],
     "gender": "Masculino",
     "family": "Oriental",
     "desc": "Uma variação da linha Asad que traz notas mais quentes e alcoólicas, remetendo ao bourbon. É uma fragrância densa, ideal para climas frios e ocasiões noturnas.",
@@ -454,6 +537,11 @@
   {
     "code": "SP-17",
     "num": 17,
+    "name": "Asad Elixir",
+    "brand": "Lattafa Perfumes",
+    "aliases": [
+      "ASAD elixir"
+    ],
     "gender": "Masculino",
     "family": "Oriental",
     "desc": "Uma versão concentrada e refinada da linha Asad, com uma abertura especiada e um coração de tabaco e baunilha. Oferece uma experiência olfativa quente e sofisticada.",
@@ -484,6 +572,11 @@
   {
     "code": "SP-18",
     "num": 18,
+    "name": "Asad Zanzibar",
+    "brand": "Lattafa Perfumes",
+    "aliases": [
+      "Asad Zanzibar"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado Especiado",
     "desc": "Uma interpretação tropical e exótica da linha Asad, destacando notas de coco e sal. É uma fragrância única que traz um frescor diferente para a coleção.",
@@ -511,6 +604,11 @@
   {
     "code": "SP-19",
     "num": 19,
+    "name": "Atheeri",
+    "brand": "Lattafa",
+    "aliases": [
+      "Atheeri Lattafa"
+    ],
     "gender": "Feminino",
     "family": "Oriental Floral",
     "desc": "Uma fragrância floral gourmand suave e etérea que evoca a elegância de um jardim ao amanhecer. Combina a luminosidade da flor de maracujá com um fundo aveludado de baunilha e madeira de âmbar.",
@@ -537,6 +635,11 @@
   {
     "code": "SP-20",
     "num": 20,
+    "name": "Attar Al Wesal",
+    "brand": "Al Wataniah",
+    "aliases": [
+      "Attar AK Wesal Al Wataniah"
+    ],
     "gender": "Masculino",
     "family": "Oriental Especiado",
     "desc": "Uma fragrância de personalidade intensa que contrasta o frescor aromático da saída com um coração especiado e um fundo quente e adocicado. É um perfume marcante, ideal para noites e ocasiões especiais.",
@@ -569,6 +672,11 @@
   {
     "code": "SP-21",
     "num": 21,
+    "name": "Baccarat Rouge 540",
+    "brand": "Maison Francis Kurkdjian",
+    "aliases": [
+      "baccarat rouge"
+    ],
     "gender": "Unissex",
     "family": "Oriental Floral",
     "desc": null,
@@ -595,6 +703,11 @@
   {
     "code": "SP-22",
     "num": 22,
+    "name": "Bleu de Chanel",
+    "brand": "Chanel",
+    "aliases": [
+      "BLEU DE CHANEL"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado Aromático",
     "desc": "Um perfume atemporal e sofisticado que combina frescor cítrico com uma base amadeirada profunda. É uma fragrância icônica que transmite elegância e liberdade.",
@@ -630,9 +743,14 @@
   {
     "code": "SP-24",
     "num": 24,
+    "name": "Carmina",
+    "brand": "Creed",
+    "aliases": [
+      "Carmina Creed"
+    ],
     "gender": "Feminino",
     "family": "Floral Amadeirado",
-    "desc": null,
+    "desc": "Uma fragrância luxuosa e envolvente que destaca a intensidade da rosa e da cereja preta. Possui um rastro marcante e sofisticado, característico da perfumaria de nicho da Creed.",
     "pyramid": {
       "topo": [
         "Cereja preta",
@@ -661,6 +779,11 @@
   {
     "code": "SP-25",
     "num": 25,
+    "name": "CH Women",
+    "brand": "Carolina Herrera",
+    "aliases": [
+      "CH Carolina Herrera"
+    ],
     "gender": "Feminino",
     "family": "Oriental Floral",
     "desc": "Uma fragrância clássica e elegante que equilibra notas frescas e frutadas com um coração floral e um fundo quente e amadeirado. Representa a sofisticação contemporânea da marca.",
@@ -698,6 +821,11 @@
   {
     "code": "SP-26",
     "num": 26,
+    "name": "CH Queens",
+    "brand": "Carolina Herrera",
+    "aliases": [
+      "Ch Queens"
+    ],
     "gender": "Feminino",
     "family": "Oriental Floral",
     "desc": "Uma edição limitada vibrante e exótica que combina notas tropicais de coco com a cremosidade do sândalo. É uma fragrância solar e envolvente.",
@@ -724,6 +852,11 @@
   {
     "code": "SP-27",
     "num": 27,
+    "name": "Chloé Eau de Parfum",
+    "brand": "Chloé",
+    "aliases": [
+      "CHLOÉ"
+    ],
     "gender": "Feminino",
     "family": "Floral",
     "desc": null,
@@ -752,6 +885,11 @@
   {
     "code": "SP-28",
     "num": 28,
+    "name": "Club de Nuit Intense Man",
+    "brand": "Armaf",
+    "aliases": [
+      "CLUB NUIT INTENSE"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado Especiado",
     "desc": "Uma fragrância popular conhecida por sua abertura cítrica e frutada que evolui para um fundo amadeirado e esfumaçado. É amplamente reconhecida por sua excelente performance.",
@@ -784,6 +922,11 @@
   {
     "code": "SP-29",
     "num": 29,
+    "name": "Club de Nuit Sillage",
+    "brand": "Armaf",
+    "aliases": [
+      "CLUB NUIT SILLAGE"
+    ],
     "gender": "Unissex",
     "family": "Floral Amadeirado Almiscarado",
     "desc": "Uma fragrância versátil e elegante que combina notas cítricas e florais com uma base almiscarada. Oferece uma experiência olfativa fresca e sofisticada.",
@@ -817,6 +960,11 @@
   {
     "code": "SP-30",
     "num": 30,
+    "name": "Coco Mademoiselle",
+    "brand": "Chanel",
+    "aliases": [
+      "COCO MADEMOISELLE"
+    ],
     "gender": "Feminino",
     "family": "Âmbar Floral",
     "desc": "Um perfume icônico que personifica a elegância moderna com uma combinação vibrante de cítricos e um coração floral sofisticado. É uma fragrância atemporal e muito reconhecida.",
@@ -851,6 +999,11 @@
   {
     "code": "SP-31",
     "num": 31,
+    "name": "Aventus",
+    "brand": "Creed",
+    "aliases": [
+      "creed aventus"
+    ],
     "gender": "Masculino",
     "family": "Chipre Frutado",
     "desc": "Uma fragrância lendária que combina o frescor frutado do abacaxi com a profundidade amadeirada e esfumaçada do vidoeiro. É um símbolo de sucesso e sofisticação masculina.",
@@ -883,6 +1036,11 @@
   {
     "code": "SP-32",
     "num": 32,
+    "name": "Delina",
+    "brand": "Parfums de Marly",
+    "aliases": [
+      "DELINA ROSA"
+    ],
     "gender": "Feminino",
     "family": "Floral",
     "desc": "Uma fragrância floral moderna e feminina que destaca a rosa em uma composição sofisticada e levemente frutada. É conhecida por sua elegância e excelente fixação.",
@@ -916,6 +1074,11 @@
   {
     "code": "SP-33",
     "num": 33,
+    "name": "Bad",
+    "brand": "Diesel",
+    "aliases": [
+      "DIESIL BAD"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado Aromático",
     "desc": "Uma fragrância ousada e provocante que combina notas aromáticas com um toque inusitado de caviar salgado. É um perfume moderno para homens de personalidade forte.",
@@ -947,6 +1110,11 @@
   {
     "code": "SP-34",
     "num": 34,
+    "name": "Fuel for Life Homme",
+    "brand": "Diesel",
+    "aliases": [
+      "DIESIL FUEL FOR LIFE"
+    ],
     "gender": "Masculino",
     "family": "Fougère Aromático",
     "desc": "Uma fragrância energética e vibrante que mistura o frescor da toranja com o toque adocicado da framboesa. É um perfume icônico da marca, focado em vitalidade.",
@@ -973,6 +1141,11 @@
   {
     "code": "SP-35",
     "num": 35,
+    "name": "Divine",
+    "brand": "Jean Paul Gaultier",
+    "aliases": [
+      "DIVINE"
+    ],
     "gender": "Feminino",
     "family": "Floral Gourmand",
     "desc": "Uma fragrância solar e radiante que celebra a feminilidade com um toque marinho e gourmand. É uma criação que evoca a força e a beleza de uma deusa moderna.",
@@ -1002,6 +1175,11 @@
   {
     "code": "SP-36",
     "num": 36,
+    "name": "Light Blue",
+    "brand": "Dolce & Gabbana",
+    "aliases": [
+      "DOLCE GABBANA LIGTH BLUE"
+    ],
     "gender": "Feminino",
     "family": "Floral Frutado",
     "desc": "Uma fragrância fresca e mediterrânea que evoca a brisa do mar e o frescor dos cítricos italianos. É um clássico absoluto para os dias quentes.",
@@ -1032,6 +1210,11 @@
   {
     "code": "SP-37",
     "num": 37,
+    "name": "The One Eau de Parfum",
+    "brand": "Dolce & Gabbana",
+    "aliases": [
+      "DOLCE GABBANA THE ONE"
+    ],
     "gender": "Feminino",
     "family": "Floral Âmbar",
     "desc": "Uma fragrância elegante e moderna que equilibra notas clássicas e contemporâneas. Expressa contrastes únicos, sendo intensa, delicada e naturalmente sofisticada.",
@@ -1055,6 +1238,11 @@
   {
     "code": "SP-38",
     "num": 38,
+    "name": "Durrat Al Aroos",
+    "brand": "Al Wataniah",
+    "aliases": [
+      "DURRAT AL AROOS"
+    ],
     "gender": "Feminino",
     "family": "Âmbar Floral",
     "desc": "Uma fragrância cativante e elegante que combina notas especiadas e amadeiradas com a suavidade da baunilha. É um perfume que exala charme e sofisticação.",
@@ -1082,9 +1270,14 @@
   {
     "code": "SP-39",
     "num": 39,
+    "name": "Eladaria",
+    "brand": "Creed",
+    "aliases": [
+      "Eladaria Creed"
+    ],
     "gender": "Feminino",
     "family": "Floral",
-    "desc": null,
+    "desc": "Perfume de luxo com composição floral refinada, característico da alta perfumaria da marca Creed. Fragrância sofisticada e exclusiva.",
     "pyramid": {
       "topo": [
         "Pimenta Rosa",
@@ -1113,9 +1306,14 @@
   {
     "code": "SP-40",
     "num": 40,
+    "name": "Essencial Feminino",
+    "brand": "Natura",
+    "aliases": [
+      "Essencial Natura"
+    ],
     "gender": "Feminino",
     "family": "Floral Floral",
-    "desc": null,
+    "desc": "Essencial é uma linha icônica da Natura que abrange diversas variações masculinas e femininas. Representa a sofisticação e a essência da perfumaria brasileira.",
     "pyramid": {
       "topo": [
         "Mandarina",
@@ -1142,6 +1340,11 @@
   {
     "code": "SP-41",
     "num": 41,
+    "name": "Fakhar Black",
+    "brand": "Lattafa",
+    "aliases": [
+      "FAKHAR BLACK"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado Aromático",
     "desc": "Uma fragrância masculina marcante e moderna, conhecida por seu perfil aromático e amadeirado. É uma escolha popular pela sua versatilidade e projeção.",
@@ -1173,6 +1376,11 @@
   {
     "code": "SP-42",
     "num": 42,
+    "name": "Fakhar Gold",
+    "brand": "Lattafa",
+    "aliases": [
+      "FAKHAR GOLD"
+    ],
     "gender": "Feminino",
     "family": "Floral",
     "desc": "Uma fragrância feminina luxuosa e floral, caracterizada por um buquê de flores brancas e um fundo adocicado. É uma opção elegante para ocasiões especiais.",
@@ -1206,6 +1414,11 @@
   {
     "code": "SP-43",
     "num": 43,
+    "name": "Fakhar Rose",
+    "brand": "Lattafa",
+    "aliases": [
+      "FAKHAR ROSE"
+    ],
     "gender": "Feminino",
     "family": "Floral",
     "desc": "Uma fragrância feminina delicada e floral, frequentemente associada a um perfil olfativo romântico e envolvente. Destaca-se pela combinação de notas frutadas e florais.",
@@ -1239,9 +1452,14 @@
   {
     "code": "SP-44",
     "num": 44,
+    "name": "Fame",
+    "brand": "Paco Rabanne",
+    "aliases": [
+      "FAME paco rabanne"
+    ],
     "gender": "Feminino",
     "family": "Floral Amadeirado Almiscarado",
-    "desc": null,
+    "desc": "Fame é uma fragrância feminina que celebra a feminilidade moderna e lúdica. Combina a suculência da manga com a cremosidade da baunilha e do sândalo.",
     "pyramid": {
       "topo": [
         "Manga",
@@ -1265,6 +1483,11 @@
   {
     "code": "SP-45",
     "num": 45,
+    "name": "Fantasy",
+    "brand": "Britney Spears",
+    "aliases": [
+      "FANTASY"
+    ],
     "gender": "Feminino",
     "family": "Floral Frutado Gourmand",
     "desc": "Um perfume icônico e doce, conhecido por suas notas gourmand de cupcake e chocolate branco. É uma fragrância vibrante e jovial.",
@@ -1295,6 +1518,11 @@
   {
     "code": "SP-46",
     "num": 46,
+    "name": "Fantasy Intense",
+    "brand": "Britney Spears",
+    "aliases": [
+      "FANTAZY INTENSE"
+    ],
     "gender": "Feminino",
     "family": "Oriental Floral",
     "desc": null,
@@ -1326,6 +1554,11 @@
   {
     "code": "SP-47",
     "num": 47,
+    "name": "Ferrari Black",
+    "brand": "Ferrari",
+    "aliases": [
+      "FERRARI BLACK"
+    ],
     "gender": "Masculino",
     "family": "Aromático Fougère",
     "desc": "Um clássico da perfumaria masculina, conhecido por seu aroma versátil e esportivo. Combina notas frutadas com um fundo amadeirado e especiado.",
@@ -1357,6 +1590,11 @@
   {
     "code": "SP-48",
     "num": 48,
+    "name": "Ferrari Red",
+    "brand": "Ferrari",
+    "aliases": [
+      "FERRARI RED"
+    ],
     "gender": "Masculino",
     "family": "Cítrico Amadeirado",
     "desc": "Uma fragrância masculina energética e refrescante, inspirada no espírito dinâmico da marca. Destaca-se por suas notas cítricas e fundo amadeirado.",
@@ -1389,6 +1627,11 @@
   {
     "code": "SP-49",
     "num": 49,
+    "name": "Free",
+    "brand": "O Boticário",
+    "aliases": [
+      "FREE"
+    ],
     "gender": "Unissex",
     "family": "Cítrico Aromático",
     "desc": "Uma fragrância clássica e versátil que transmite sensação de liberdade e frescor. Ideal para o uso diário, com notas leves e revigorantes.",
@@ -1412,6 +1655,11 @@
   {
     "code": "SP-50",
     "num": 50,
+    "name": "Gabriela Sabatini",
+    "brand": "Gabriela Sabatini",
+    "aliases": [
+      "Gabriela Sabatini"
+    ],
     "gender": "Feminino",
     "family": "Floral Amadeirado Almiscarado",
     "desc": "Um perfume clássico e atemporal, conhecido por sua elegância e feminilidade. É uma fragrância marcante com um fundo amadeirado e floral.",
@@ -1444,6 +1692,11 @@
   {
     "code": "SP-51",
     "num": 51,
+    "name": "Gentle Fluidity Silver",
+    "brand": "Maison Francis Kurkdjian",
+    "aliases": [
+      "GENTLE FLUIDTY SILVER"
+    ],
     "gender": "Unissex",
     "family": "Aromático Especiado",
     "desc": "Uma fragrância unissex sofisticada que explora o frescor das bagas de zimbro e a profundidade das madeiras. É uma composição minimalista e elegante.",
@@ -1468,6 +1721,11 @@
   {
     "code": "SP-52",
     "num": 52,
+    "name": "Good Girl",
+    "brand": "Carolina Herrera",
+    "aliases": [
+      "GOOD GIRL"
+    ],
     "gender": "Feminino",
     "family": "Âmbar Floral",
     "desc": "Uma fragrância icônica que representa a dualidade da mulher moderna. Combina notas sensuais de jasmim e tuberosa com o toque viciante da fava tonka e cacau.",
@@ -1493,6 +1751,11 @@
   {
     "code": "SP-53",
     "num": 53,
+    "name": "Good Girl Blush",
+    "brand": "Carolina Herrera",
+    "aliases": [
+      "GOOD GIRL BLUSH"
+    ],
     "gender": "Feminino",
     "family": "Âmbar Floral",
     "desc": "Uma interpretação radiante e romântica da linha Good Girl. Destaca-se por suas notas florais delicadas e um fundo cremoso de baunilha.",
@@ -1520,9 +1783,14 @@
   {
     "code": "SP-54",
     "num": 54,
+    "name": "Very Good Girl",
+    "brand": "Carolina Herrera",
+    "aliases": [
+      "GOOD GIRL RED"
+    ],
     "gender": "Feminino",
     "family": "Floral Frutado",
-    "desc": null,
+    "desc": "Frequentemente referido como 'Good Girl Red' devido ao frasco, Very Good Girl é uma fragrância floral frutada que exala feminilidade e ousadia.",
     "pyramid": {
       "topo": [
         "Lichia",
@@ -1545,6 +1813,11 @@
   {
     "code": "SP-55",
     "num": 55,
+    "name": "Haltane",
+    "brand": "Parfums de Marly",
+    "aliases": [
+      "Haltane Parfums De Marly"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado",
     "desc": "Uma fragrância sofisticada e poderosa que equilibra o frescor aromático com a profundidade do oud e um toque moderno de pralinê. É uma criação que evoca o luxo contemporâneo com uma assinatura marcante.",
@@ -1575,6 +1848,11 @@
   {
     "code": "SP-56",
     "num": 56,
+    "name": "Her Code",
+    "brand": "O Boticário",
+    "aliases": [
+      "HER CODE"
+    ],
     "gender": "Feminino",
     "family": "Amadeirado Frutal",
     "desc": "Uma fragrância sensual e viciante, criada para incentivar a liberdade e o prazer feminino. Destaca-se pelo exclusivo Acorde Código Secreto e um frasco inovador em formato de cadeado.",
@@ -1606,6 +1884,11 @@
   {
     "code": "SP-57",
     "num": 57,
+    "name": "Hero",
+    "brand": "Burberry",
+    "aliases": [
+      "Hero Burberry"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado",
     "desc": "Uma fragrância que explora a dualidade entre força e sensibilidade, centrada em um trio de óleos de cedro. É um perfume moderno, fresco e profundamente amadeirado.",
@@ -1632,6 +1915,11 @@
   {
     "code": "SP-58",
     "num": 58,
+    "name": "Bottled Night",
+    "brand": "Hugo Boss",
+    "aliases": [
+      "HUGO BOSS"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado Aromático",
     "desc": "Uma fragrância intensa e sedutora, projetada para o homem ambicioso que busca marcar presença à noite. Combina notas amadeiradas com um toque aromático envolvente.",
@@ -1657,6 +1945,11 @@
   {
     "code": "SP-59",
     "num": 59,
+    "name": "Boss Bottled",
+    "brand": "Hugo Boss",
+    "aliases": [
+      "HUGO BOSS BOTTLED"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado Especiado",
     "desc": "Um clássico da perfumaria masculina que combina notas frutadas frescas com um coração especiado quente. É uma fragrância elegante, versátil e atemporal.",
@@ -1691,6 +1984,11 @@
   {
     "code": "SP-60",
     "num": 60,
+    "name": "Idôle",
+    "brand": "Lancôme",
+    "aliases": [
+      "IDÔLE"
+    ],
     "gender": "Feminino",
     "family": "Floral Chipre",
     "desc": "Um perfume floral moderno e luminoso, projetado para ser leve e sofisticado. Destaca-se pelo uso de rosas sustentáveis e um frasco ultrafino.",
@@ -1718,6 +2016,11 @@
   {
     "code": "SP-61",
     "num": 61,
+    "name": "Invictus",
+    "brand": "Paco Rabanne",
+    "aliases": [
+      "INVICTUS"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado Aquático",
     "desc": "Uma fragrância energética e viciante que combina frescor aquático com uma base amadeirada intensa. É um símbolo de vitória e poder.",
@@ -1747,6 +2050,11 @@
   {
     "code": "SP-62",
     "num": 62,
+    "name": "Ishq Al Shuyukh Gold",
+    "brand": "Lattafa",
+    "aliases": [
+      "Ishq Al Shuyukh Gold"
+    ],
     "gender": "Unissex",
     "family": "Âmbar",
     "desc": "Uma fragrância luxuosa e intensa que equilibra o toque especiado do açafrão com a suavidade do couro e da baunilha. É conhecida por sua excelente fixação e projeção.",
@@ -1774,6 +2082,11 @@
   {
     "code": "SP-63",
     "num": 63,
+    "name": "J'adore",
+    "brand": "Dior",
+    "aliases": [
+      "J'ADORE"
+    ],
     "gender": "Feminino",
     "family": "Floral Frutado",
     "desc": "Um ícone da perfumaria feminina que celebra a feminilidade absoluta com um buquê floral rico e equilibrado. É uma fragrância elegante, luminosa e sofisticada.",
@@ -1812,6 +2125,11 @@
   {
     "code": "SP-64",
     "num": 64,
+    "name": "Kalan",
+    "brand": "Parfums de Marly",
+    "aliases": [
+      "Kalan Parfums de Marly"
+    ],
     "gender": "Unissex",
     "family": "Âmbar Especiado",
     "desc": "Uma fragrância ousada e vibrante que combina especiarias quentes com um coração floral aromático. É conhecida por sua personalidade marcante e moderna.",
@@ -1842,6 +2160,11 @@
   {
     "code": "SP-65",
     "num": 65,
+    "name": "Karagoz",
+    "brand": "Nishane",
+    "aliases": [
+      "Karagoz Nishane"
+    ],
     "gender": "Unissex",
     "family": "Frutado",
     "desc": "Uma fragrância artística e complexa que explora notas frutadas exóticas com uma base terrosa e amadeirada. É uma criação distinta e cheia de caráter.",
@@ -1871,6 +2194,11 @@
   {
     "code": "SP-67",
     "num": 67,
+    "name": "Khamrah Qahwa",
+    "brand": "Lattafa",
+    "aliases": [
+      "KHAMRAH QAHWA LATTAFA"
+    ],
     "gender": "Unissex",
     "family": "Âmbar Gourmand",
     "desc": "Uma variação intensa e aromática do clássico Khamrah, enriquecida com notas marcantes de café. É uma fragrância quente, doce e envolvente.",
@@ -1903,6 +2231,11 @@
   {
     "code": "SP-68",
     "num": 68,
+    "name": "L'Interdit",
+    "brand": "Givenchy",
+    "aliases": [
+      "L'INTERDIT"
+    ],
     "gender": "Feminino",
     "family": "Floral Amadeirado",
     "desc": "Uma fragrância ousada que celebra o proibido, combinando um buquê de flores brancas com notas de fundo intensas e amadeiradas. É elegante, moderna e marcante.",
@@ -1932,6 +2265,11 @@
   {
     "code": "SP-69",
     "num": 69,
+    "name": "L'Interdit Absolu",
+    "brand": "Givenchy",
+    "aliases": [
+      "L'INTERDIT ABSOLU"
+    ],
     "gender": "Feminino",
     "family": "Floral Amadeirado",
     "desc": "Uma interpretação mais profunda e misteriosa da linha L'Interdit, introduzindo notas de tabaco e especiarias que conferem uma sofisticação sombria e intensa.",
@@ -1962,6 +2300,11 @@
   {
     "code": "SP-70",
     "num": 70,
+    "name": "La Belle",
+    "brand": "Jean Paul Gaultier",
+    "aliases": [
+      "La Belle Jean Paul Gaultier"
+    ],
     "gender": "Feminino",
     "family": "Âmbar Baunilha",
     "desc": "Uma fragrância gourmand irresistível que celebra a sensualidade feminina com a doçura da baunilha e o frescor suculento da pera. É um perfume viciante e sedutor.",
@@ -1985,6 +2328,11 @@
   {
     "code": "SP-71",
     "num": 71,
+    "name": "La Bomba",
+    "brand": "Carolina Herrera",
+    "aliases": [
+      "La Bomba"
+    ],
     "gender": "Feminino",
     "family": "Floral Frutado",
     "desc": null,
@@ -2009,6 +2357,11 @@
   {
     "code": "SP-72",
     "num": 72,
+    "name": "La Nuit Trésor",
+    "brand": "Lancôme",
+    "aliases": [
+      "LA NUIT TRESOR"
+    ],
     "gender": "Feminino",
     "family": "Âmbar Baunilha",
     "desc": "Uma fragrância afrodisíaca e intensa, composta por notas gourmand e florais que criam uma aura de mistério e sedução noturna. É um perfume marcante e duradouro.",
@@ -2046,6 +2399,11 @@
   {
     "code": "SP-73",
     "num": 73,
+    "name": "La Vie Est Belle Rose Extraordinaire",
+    "brand": "Lancôme",
+    "aliases": [
+      "LA VIE FLORALE"
+    ],
     "gender": "Feminino",
     "family": "Floral",
     "desc": "Uma interpretação floral e luminosa do clássico La Vie Est Belle, focada na elegância da rosa. É uma fragrância que celebra a felicidade e a beleza natural.",
@@ -2078,6 +2436,11 @@
   {
     "code": "SP-74",
     "num": 74,
+    "name": "Lady Million",
+    "brand": "Paco Rabanne",
+    "aliases": [
+      "LADY MILLION"
+    ],
     "gender": "Feminino",
     "family": "Floral Frutado",
     "desc": "Uma fragrância vibrante e sensual que combina notas florais frescas com um toque doce de mel.",
@@ -2107,6 +2470,11 @@
   {
     "code": "SP-75",
     "num": 75,
+    "name": "Lamar",
+    "brand": "Kajal",
+    "aliases": [
+      "LAMAR KAJAL"
+    ],
     "gender": "Unissex",
     "family": "Âmbar Floral",
     "desc": "Uma fragrância luxuosa e radiante que evoca a beleza de um pôr do sol dourado.",
@@ -2141,6 +2509,11 @@
   {
     "code": "SP-76",
     "num": 76,
+    "name": "Le Male",
+    "brand": "Jean Paul Gaultier",
+    "aliases": [
+      "LE MALE in blue"
+    ],
     "gender": "Masculino",
     "family": "Oriental Fougère",
     "desc": null,
@@ -2174,6 +2547,11 @@
   {
     "code": "SP-77",
     "num": 77,
+    "name": "Libre",
+    "brand": "Yves Saint Laurent",
+    "aliases": [
+      "LIBRE"
+    ],
     "gender": "Feminino",
     "family": "Fougère Âmbar",
     "desc": "Uma fragrância icônica que redefine a liberdade com um contraste entre a lavanda francesa e a flor de laranjeira marroquina.",
@@ -2205,6 +2583,11 @@
   {
     "code": "SP-78",
     "num": 78,
+    "name": "Lily Essence",
+    "brand": "O Boticário",
+    "aliases": [
+      "Lily Essence"
+    ],
     "gender": "Feminino",
     "family": "Floral",
     "desc": "Um clássico da perfumaria brasileira que destaca a sofisticação da flor de lírio.",
@@ -2243,6 +2626,11 @@
   {
     "code": "SP-79",
     "num": 79,
+    "name": "Mandarino di Amalfi Acqua",
+    "brand": "Tom Ford",
+    "aliases": [
+      "MANDARINO DI AMALFI ACQUA"
+    ],
     "gender": "Unissex",
     "family": "Cítrico Aromático",
     "desc": "Uma fragrância refrescante que captura a essência vibrante da costa italiana de Amalfi.",
@@ -2280,6 +2668,11 @@
   {
     "code": "SP-80",
     "num": 80,
+    "name": "Musamam",
+    "brand": "Lattafa",
+    "aliases": [
+      "Musamam"
+    ],
     "gender": "Unissex",
     "family": "Âmbar Amadeirado",
     "desc": "Uma fragrância intensa e misteriosa que equilibra notas especiadas com uma base amadeirada profunda.",
@@ -2309,6 +2702,11 @@
   {
     "code": "SP-81",
     "num": 81,
+    "name": "My Way",
+    "brand": "Giorgio Armani",
+    "aliases": [
+      "MY WAY"
+    ],
     "gender": "Feminino",
     "family": "Floral",
     "desc": "Um perfume floral contemporâneo que celebra a feminilidade e a descoberta de novos horizontes.",
@@ -2336,6 +2734,11 @@
   {
     "code": "SP-82",
     "num": 82,
+    "name": "MYSLF",
+    "brand": "Yves Saint Laurent",
+    "aliases": [
+      "MYSLF"
+    ],
     "gender": "Masculino",
     "family": "Aromático",
     "desc": "Uma fragrância moderna e elegante que expressa a identidade masculina com notas frescas e amadeiradas.",
@@ -2361,6 +2764,11 @@
   {
     "code": "SP-83",
     "num": 83,
+    "name": "For Her Eau de Toilette",
+    "brand": "Narciso Rodriguez",
+    "aliases": [
+      "NARCISO RODRIGUES FOR HER"
+    ],
     "gender": "Feminino",
     "family": "Almiscarado Floral Amadeirado",
     "desc": "Um perfume icônico conhecido por sua assinatura de almíscar sensual e elegante.",
@@ -2389,6 +2797,11 @@
   {
     "code": "SP-84",
     "num": 84,
+    "name": "Hacivat",
+    "brand": "Nishane",
+    "aliases": [
+      "hacivat NISHANE"
+    ],
     "gender": "Unissex",
     "family": "Chipre",
     "desc": "Uma fragrância vibrante e sofisticada que homenageia a elegância e a arte com notas frutadas e amadeiradas.",
@@ -2417,6 +2830,11 @@
   {
     "code": "SP-85",
     "num": 85,
+    "name": "Olympea",
+    "brand": "Paco Rabanne",
+    "aliases": [
+      "OLYMPEA"
+    ],
     "gender": "Feminino",
     "family": "Âmbar Floral",
     "desc": "Uma fragrância divina que combina notas salgadas e baunilha para um efeito viciante e sensual.",
@@ -2445,6 +2863,11 @@
   {
     "code": "SP-86",
     "num": 86,
+    "name": "Olympea Intense",
+    "brand": "Paco Rabanne",
+    "aliases": [
+      "OLYMPÉA INTENSE"
+    ],
     "gender": "Feminino",
     "family": "Âmbar",
     "desc": "Uma versão mais profunda e intensa do clássico Olympea, focada em notas orientais e salgadas.",
@@ -2471,6 +2894,11 @@
   {
     "code": "SP-87",
     "num": 87,
+    "name": "1 Million",
+    "brand": "Paco Rabanne",
+    "aliases": [
+      "ONE MILLION"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado Especiado",
     "desc": "Um perfume marcante e audacioso, símbolo de sucesso e poder na perfumaria masculina.",
@@ -2501,6 +2929,11 @@
   {
     "code": "SP-88",
     "num": 88,
+    "name": "1 Million Parfum",
+    "brand": "Paco Rabanne",
+    "aliases": [
+      "ONE MILLION PARFUM"
+    ],
     "gender": "Masculino",
     "family": "Couro",
     "desc": "Uma interpretação intensa e solar da fragrância original, com um toque de couro e notas salgadas.",
@@ -2529,6 +2962,11 @@
   {
     "code": "SP-89",
     "num": 89,
+    "name": "1 Million Prive",
+    "brand": "Paco Rabanne",
+    "aliases": [
+      "ONE MILLION PRIVÉ"
+    ],
     "gender": "Masculino",
     "family": "Âmbar Amadeirado",
     "desc": "Uma versão mais madura e sofisticada, destacando notas de tabaco e especiarias.",
@@ -2555,6 +2993,11 @@
   {
     "code": "SP-90",
     "num": 90,
+    "name": "Oriana",
+    "brand": "Parfums de Marly",
+    "aliases": [
+      "ORIANA"
+    ],
     "gender": "Feminino",
     "family": "Floral Frutado Gourmand",
     "desc": "Uma fragrância doce e delicada que evoca uma sobremesa sofisticada com notas florais e frutadas.",
@@ -2585,6 +3028,11 @@
   {
     "code": "SP-91",
     "num": 91,
+    "name": "Oud Mystery Intense",
+    "brand": "Al Wataniah",
+    "aliases": [
+      "Oud Mystery Intense Al Wataniah"
+    ],
     "gender": "Unissex",
     "family": "Oriental",
     "desc": "Uma fragrância intensa e misteriosa que destaca a profundidade do oud combinada com especiarias quentes. É uma escolha marcante para quem busca um perfume oriental sofisticado.",
@@ -2611,6 +3059,11 @@
   {
     "code": "SP-92",
     "num": 92,
+    "name": "Phantom",
+    "brand": "Paco Rabanne",
+    "aliases": [
+      "PHANTOM"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado Aromático",
     "desc": "Um perfume futurista que combina a energia revigorante do limão com a cremosidade da baunilha. Sua composição é moderna e ousada, ideal para o uso diário.",
@@ -2638,6 +3091,11 @@
   {
     "code": "SP-93",
     "num": 93,
+    "name": "Pisa",
+    "brand": "Lattafa Perfumes",
+    "aliases": [
+      "Pisa Lattafa"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado",
     "desc": "Perfume masculino com notas amadeiradas marcantes, refletindo a identidade da perfumaria árabe moderna. Uma fragrância de presença e durabilidade.",
@@ -2664,6 +3122,11 @@
   {
     "code": "SP-94",
     "num": 94,
+    "name": "Polo Blue",
+    "brand": "Ralph Lauren",
+    "aliases": [
+      "POLO BLUE"
+    ],
     "gender": "Masculino",
     "family": "Aromático Aquático",
     "desc": "Um clássico da perfumaria masculina que evoca a liberdade do oceano e a brisa fresca. É uma fragrância versátil, limpa e extremamente refrescante.",
@@ -2693,6 +3156,11 @@
   {
     "code": "SP-95",
     "num": 95,
+    "name": "Paradoxe",
+    "brand": "Prada",
+    "aliases": [
+      "Prada Paradoxe"
+    ],
     "gender": "Feminino",
     "family": "Floral Âmbar",
     "desc": "Uma fragrância floral avant-garde que celebra a feminilidade multifacetada. Combina notas cítricas e florais com uma base quente e envolvente.",
@@ -2722,6 +3190,11 @@
   {
     "code": "SP-96",
     "num": 96,
+    "name": "Sabah Al Ward",
+    "brand": "Al Wataniah",
+    "aliases": [
+      "SABAH"
+    ],
     "gender": "Feminino",
     "family": "Floral",
     "desc": "Uma fragrância delicada e romântica que destaca a beleza das flores. É um perfume que evoca a suavidade e a elegância de um jardim em flor.",
@@ -2745,6 +3218,11 @@
   {
     "code": "SP-97",
     "num": 97,
+    "name": "Sabah Al Ward Sugar",
+    "brand": "Al Wataniah",
+    "aliases": [
+      "Sabah sugar"
+    ],
     "gender": "Feminino",
     "family": "Oriental Floral",
     "desc": "Uma fragrância doce e envolvente, repleta de notas frutadas e um fundo floral sofisticado. Perfeita para quem busca um perfume marcante e feminino.",
@@ -2779,6 +3257,11 @@
   {
     "code": "SP-98",
     "num": 98,
+    "name": "Sabah Al Ward Valentine",
+    "brand": "Al Wataniah",
+    "aliases": [
+      "Sabah valentine"
+    ],
     "gender": "Feminino",
     "family": "Floral",
     "desc": "Uma edição especial e romântica da linha Sabah Al Ward, focada em notas florais delicadas. Ideal para ocasiões especiais e momentos de carinho.",
@@ -2802,6 +3285,11 @@
   {
     "code": "SP-99",
     "num": 99,
+    "name": "Sauvage Elixir",
+    "brand": "Dior",
+    "aliases": [
+      "SAUVAGE ELIXIR"
+    ],
     "gender": "Masculino",
     "family": "Aromático Especiado",
     "desc": "Uma interpretação ultra-concentrada e intensa da linha Sauvage. Destaca-se pelo coração de lavanda e uma base rica de madeiras e especiarias.",
@@ -2832,6 +3320,11 @@
   {
     "code": "SP-100",
     "num": 100,
+    "name": "Sauvage Eau de Parfum",
+    "brand": "Dior",
+    "aliases": [
+      "SAUVAGE EAU PARFUM"
+    ],
     "gender": "Masculino",
     "family": "Oriental Fougère",
     "desc": "Uma versão mais profunda e envolvente do Sauvage original, mantendo o frescor cítrico com um toque oriental. É uma fragrância sofisticada e de longa duração.",
@@ -2859,6 +3352,11 @@
   {
     "code": "SP-101",
     "num": 101,
+    "name": "Scandal By Night",
+    "brand": "Jean Paul Gaultier",
+    "aliases": [
+      "SCANDAL BY NIGHT FEM"
+    ],
     "gender": "Feminino",
     "family": "Oriental Floral",
     "desc": "Uma fragrância noturna intensa e viciante, focada em notas doces de mel e flores brancas. É ousada e feita para marcar presença.",
@@ -2886,6 +3384,11 @@
   {
     "code": "SP-102",
     "num": 102,
+    "name": "Scandal",
+    "brand": "Jean Paul Gaultier",
+    "aliases": [
+      "SCANDAL FEM"
+    ],
     "gender": "Feminino",
     "family": "Chipre Floral",
     "desc": "Um perfume icônico que equilibra a doçura do mel com a elegância das flores brancas. É uma fragrância moderna, sensual e muito reconhecível.",
@@ -2910,6 +3413,11 @@
   {
     "code": "SP-103",
     "num": 103,
+    "name": "Scandal Pour Homme",
+    "brand": "Jean Paul Gaultier",
+    "aliases": [
+      "SCANDAL POUR HOMME"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado Oriental",
     "desc": "Uma fragrância masculina poderosa e energizante, com um toque gourmand de caramelo. É ideal para homens que buscam um perfume marcante e moderno.",
@@ -2935,6 +3443,11 @@
   {
     "code": "SP-104",
     "num": 104,
+    "name": "Ashaheen Silver",
+    "brand": "Al Wataniah",
+    "aliases": [
+      "ASHAHEEN SILVER"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado Aromático",
     "desc": "Uma fragrância elegante e fresca, com notas amadeiradas que transmitem confiança. É uma excelente opção para o uso diário e ambientes profissionais.",
@@ -2962,6 +3475,11 @@
   {
     "code": "SP-105",
     "num": 105,
+    "name": "Si",
+    "brand": "Giorgio Armani",
+    "aliases": [
+      "SI Giorgio Armani"
+    ],
     "gender": "Feminino",
     "family": "Chipre Frutado",
     "desc": "Um perfume sofisticado e moderno que combina a doçura do cassis com a elegância floral. É uma fragrância atemporal que exala feminilidade.",
@@ -2989,6 +3507,11 @@
   {
     "code": "SP-106",
     "num": 106,
+    "name": "Silver Scent",
+    "brand": "Jacques Bogart",
+    "aliases": [
+      "SILVER SCENT"
+    ],
     "gender": "Masculino",
     "family": "Oriental Amadeirado",
     "desc": "Um perfume masculino intenso e de alta fixação, conhecido por sua projeção marcante. Combina notas cítricas e especiadas com um fundo amadeirado.",
@@ -3019,6 +3542,11 @@
   {
     "code": "SP-107",
     "num": 107,
+    "name": "Spicebomb",
+    "brand": "Viktor&Rolf",
+    "aliases": [
+      "SPICE BOMB"
+    ],
     "gender": "Masculino",
     "family": "Amadeirado Especiado",
     "desc": "Uma explosão de especiarias quentes que cria uma fragrância viciante e masculina. É um perfume ideal para climas frios e ocasiões noturnas.",
@@ -3049,6 +3577,11 @@
   {
     "code": "SP-108",
     "num": 108,
+    "name": "Emporio Armani Stronger With You",
+    "brand": "Giorgio Armani",
+    "aliases": [
+      "Stronger Whit You"
+    ],
     "gender": "Masculino",
     "family": "Fougère Aromático",
     "desc": "Uma fragrância moderna e romântica que combina notas especiadas com a doçura da baunilha e da castanha. É um perfume envolvente e muito popular.",
@@ -3075,6 +3608,11 @@
   {
     "code": "SP-109",
     "num": 109,
+    "name": "Tharwah Gold",
+    "brand": "Lattafa",
+    "aliases": [
+      "Tharwah Gold"
+    ],
     "gender": "Feminino",
     "family": "Oriental Floral",
     "desc": "Uma fragrância doce e vibrante que combina notas florais com um fundo quente. É descrita como um perfume que transmite energia e doçura duradoura.",
@@ -3102,9 +3640,14 @@
   {
     "code": "SP-110",
     "num": 110,
+    "name": "Tharwah Silver",
+    "brand": "Lattafa",
+    "aliases": [
+      "Tharwah Silver"
+    ],
     "gender": "Masculino",
     "family": "Aromático",
-    "desc": "“Não foi possível verificar dados oficiais suficientes para esta fragrância específica.” (texto exibido no lugar da descrição)",
+    "desc": null,
     "pyramid": {
       "topo": [
         "Bergamota",
@@ -3129,9 +3672,14 @@
   {
     "code": "SP-111",
     "num": 111,
+    "name": "The Golden Secret",
+    "brand": "Antonio Banderas",
+    "aliases": [
+      "The Golden Secret"
+    ],
     "gender": "Masculino",
     "family": "Especiado Aromático",
-    "desc": "“Existem múltiplas fragrâncias com nomes similares, impossibilitando a identificação precisa sem mais contexto.” (texto exibido no lugar da descrição)",
+    "desc": null,
     "pyramid": {
       "topo": [
         "Maçã",
@@ -3158,6 +3706,11 @@
   {
     "code": "SP-112",
     "num": 112,
+    "name": "Tobacco Vanille",
+    "brand": "Tom Ford",
+    "aliases": [
+      "TOBACCO VANILLE"
+    ],
     "gender": "Unissex",
     "family": "Oriental Especiado",
     "desc": "Uma fragrância icônica e opulenta que evoca a atmosfera de clubes privados ingleses. Combina notas ricas de tabaco e baunilha com um toque de especiarias e cacau.",
@@ -3186,9 +3739,14 @@
   {
     "code": "SP-113",
     "num": 113,
+    "name": "Tommy",
+    "brand": "Tommy Hilfiger",
+    "aliases": [
+      "TOMMY BOY"
+    ],
     "gender": "Masculino",
     "family": "Cítrico Aromático",
-    "desc": "“O nome popular não corresponde a um registro oficial único de fragrância.” (texto exibido no lugar da descrição)",
+    "desc": null,
     "pyramid": {
       "topo": [
         "Menta",
@@ -3216,6 +3774,11 @@
   {
     "code": "SP-114",
     "num": 114,
+    "name": "Tommy Girl",
+    "brand": "Tommy Hilfiger",
+    "aliases": [
+      "TOMMY GIRL"
+    ],
     "gender": "Feminino",
     "family": "Floral Frutado",
     "desc": "Um clássico da perfumaria americana, conhecido por seu frescor floral e energia jovial. É uma fragrância leve e revigorante.",
@@ -3252,6 +3815,11 @@
   {
     "code": "SP-115",
     "num": 115,
+    "name": "Uden",
+    "brand": "Xerjoff",
+    "aliases": [
+      "UDEN XERJOFF"
+    ],
     "gender": "Masculino",
     "family": "Aromático Especiado",
     "desc": "Uma fragrância sofisticada que equilibra o frescor cítrico com a profundidade do café e da baunilha. Parte da coleção Shooting Stars da marca.",
@@ -3283,18 +3851,24 @@
   {
     "code": "SP-116",
     "num": 116,
+    "name": "Vénus Nina Ricci",
+    "brand": "Nina Ricci",
+    "aliases": [],
     "gender": "Feminino",
-    "family": "Família olfativa não informada no site",
+    "family": "Chipre Floral",
     "desc": null,
     "pyramid": {
       "topo": [
-        "A confirmar"
+        "Folha de Magnólia",
+        "Mandarina"
       ],
       "coracao": [
-        "A confirmar"
+        "Magnólia",
+        "Jasmim"
       ],
       "fundo": [
-        "A confirmar"
+        "Baunilha",
+        "Patchouli"
       ]
     },
     "prices": {
@@ -3306,8 +3880,13 @@
   {
     "code": "SP-117",
     "num": 117,
+    "name": "Eros",
+    "brand": "Versace",
+    "aliases": [
+      "VERSACE"
+    ],
     "gender": "Masculino",
-    "family": "Fougére Aromático (grafia do site)",
+    "family": "Fougére Aromático",
     "desc": "Um perfume icônico que exala paixão e desejo, inspirado na mitologia grega. É uma fragrância vibrante, fresca e intensamente masculina.",
     "pyramid": {
       "topo": [
@@ -3337,6 +3916,11 @@
   {
     "code": "SP-118",
     "num": 118,
+    "name": "Black XS",
+    "brand": "Paco Rabanne",
+    "aliases": [
+      "XS BLACK"
+    ],
     "gender": "Masculino",
     "family": "Oriental Amadeirado",
     "desc": "Uma fragrância intensa e rebelde que mistura notas cítricas com um coração doce e especiado. É um perfume marcante e noturno.",
@@ -3366,6 +3950,11 @@
   {
     "code": "SP-119",
     "num": 119,
+    "name": "Yara",
+    "brand": "Lattafa",
+    "aliases": [
+      "YARA"
+    ],
     "gender": "Feminino",
     "family": "Oriental Baunilha",
     "desc": "Um perfume doce e tropical, muito popular por seu aroma gourmand envolvente. Destaca-se pela combinação de frutas e baunilha cremosa.",
@@ -3394,6 +3983,11 @@
   {
     "code": "SP-120",
     "num": 120,
+    "name": "Yara Elixir",
+    "brand": "Lattafa",
+    "aliases": [
+      "Yara Elixir"
+    ],
     "gender": "Feminino",
     "family": "Âmbar Baunilha",
     "desc": "Uma versão mais intensa e profunda da linha Yara, focada em notas cremosas e frutadas. Mantém o DNA gourmand característico da coleção.",
@@ -3421,6 +4015,11 @@
   {
     "code": "SP-121",
     "num": 121,
+    "name": "Yara Tous",
+    "brand": "Lattafa",
+    "aliases": [
+      "Yara Tous"
+    ],
     "gender": "Feminino",
     "family": "Floral Frutado",
     "desc": "Uma fragrância solar e tropical que destaca notas de manga e maracujá. É uma opção alegre e vibrante dentro da linha Yara.",

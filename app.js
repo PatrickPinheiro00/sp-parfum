@@ -168,10 +168,20 @@
   function allNotes(p) {
     return p.pyramid.topo.concat(p.pyramid.coracao, p.pyramid.fundo);
   }
+  function norm(s) {
+    return String(s == null ? "" : s).toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
   function matches(p) {
-    var q = filters.q.trim().toLowerCase();
+    var q = norm(filters.q.trim());
     if (q) {
-      var hay = [p.code, p.family, p.gender, p.desc || ""].concat(allNotes(p)).join(" ").toLowerCase();
+      /* Nome, marca e apelidos da inspiração ficam ocultos no card e no
+         modal (mesmo padrão do site original), mas entram na busca — é
+         assim que "212 Men", "Yara" ou "Lattafa" encontram o SP-XX.
+         A busca ignora acentos, então "venus" acha "Vénus". */
+      var hay = norm([p.code, p.name || "", p.brand || ""].concat(p.aliases || [])
+        .concat([p.family, p.gender, p.desc || ""]).concat(allNotes(p))
+        .join(" "));
       if (hay.indexOf(q) === -1) return false;
     }
     if (filters.family && p.family !== filters.family) return false;
