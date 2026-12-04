@@ -543,9 +543,13 @@ button, a { touch-action: manipulation; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .modal-body { grid-template-columns: 1fr; }
   .modal-visual { padding: 16px; }
-  .main-nav { gap: 0; }
-  .main-nav a { padding: 8px 8px; font-size: 12px; }
-  .header-inner { gap: 12px; flex-wrap: wrap; }
+  /* Cabeçalho em duas linhas no celular: logo + botões em cima,
+     menu embaixo distribuído por igual, com uma linha separando. */
+  .header-inner { gap: 0 12px; flex-wrap: wrap; }
+  .logo img { height: 46px; }
+  .auth-button { margin-left: auto; }
+  .main-nav { flex: 1 1 100%; order: 3; margin-left: 0; justify-content: space-evenly; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 10px; }
+  .main-nav a { padding: 8px 6px; font-size: 12px; white-space: nowrap; }
 }
 @media (max-width: 560px) {
   .grid { grid-template-columns: 1fr; }
@@ -556,6 +560,9 @@ button, a { touch-action: manipulation; }
   .modal-actions .btn { min-width: 0; width: 100%; }
   .footer-inner { justify-content: center; text-align: center; }
   .cart-button .cart-label { display: none; }
+  .logo img { height: 44px; }
+  .main-nav a { font-size: 11px; padding: 8px 4px; letter-spacing: 0.1em; }
+  #auth-btn-label { display: none; }
 }
 
 /* ---------- Botão flutuante WhatsApp (Dúvidas) ---------- */
