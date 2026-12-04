@@ -462,11 +462,56 @@ try {
     /* Volta do login por redirecionamento (usado quando a janela de
        login não funciona no navegador, comum no iPhone): conclui o
        login e abre a conta ou o cadastro para completar. */
+    /* DIAGNÓSTICO TEMPORÁRIO — remover depois de descobrir por que o
+       retorno do redirect não conclui o login. Mostra na página o que
+       aconteceu no retorno, para poder ler sem abrir o console. */
+    var DEBUG_KEY = "sp-parfum-auth-debug";
+    function debugShow(rec) {
+      var el = document.getElementById("auth-debug-banner");
+      if (!el) {
+        el = document.createElement("div");
+        el.id = "auth-debug-banner";
+        el.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:9999;background:#b00020;color:#fff;font:12px/1.5 monospace;padding:8px;white-space:pre-wrap;word-break:break-word;";
+        if (document.body) document.body.appendChild(el);
+      }
+      if (el) el.textContent = "DIAGNOSTICO LOGIN: " + JSON.stringify(rec);
+    }
+    function debugRecord(patch) {
+      var rec = {};
+      try { rec = JSON.parse(localStorage.getItem(DEBUG_KEY) || "{}"); } catch (e) { rec = {}; }
+      rec.time = new Date().toISOString();
+      for (var k in patch) rec[k] = patch[k];
+      try { localStorage.setItem(DEBUG_KEY, JSON.stringify(rec)); } catch (e) {}
+      /* Mostra o banner só quando há um retorno de redirect para
+         diagnosticar (não em visitas normais). */
+      if (rec.stage !== "init" || (rec.pendingRedirect && rec.pendingRedirect.length)) debugShow(rec);
+      return rec;
+    }
+    try {
+      var prev = JSON.parse(localStorage.getItem(DEBUG_KEY) || "null");
+      if (prev && prev.stage !== "init") debugShow(prev);
+    } catch (e) {}
+    var pendingKeys = [];
+    try {
+      for (var si = 0; si < sessionStorage.length; si++) {
+        var sk = sessionStorage.key(si);
+        if (/pendingRedirect/i.test(sk)) pendingKeys.push(sk + "=" + sessionStorage.getItem(sk));
+      }
+    } catch (e) { pendingKeys.push("sessionStorage indisponivel"); }
+    debugRecord({ stage: "init", pendingRedirect: pendingKeys, gapi: typeof window.gapi });
+    var redirectSettled = false;
+    setTimeout(function () {
+      if (!redirectSettled) debugRecord({ stage: "redirectTimeout", settled: false, note: "getRedirectResult nao respondeu em 12s (evento nao chegou)" });
+    }, 12000);
     getRedirectResult(auth).then(function (result) {
+      redirectSettled = true;
+      debugRecord({ stage: "redirectResult", hasUser: !!(result && result.user), email: result && result.user ? result.user.email : null, provider: result && result.providerId });
       if (result && result.user) {
         afterSignedIn(result.user, "Login feito! Bem-vindo(a) à SP Parfum.");
       }
     }).catch(function (err) {
+      redirectSettled = true;
+      debugRecord({ stage: "redirectError", code: err && err.code, message: err && err.message });
       console.warn("SP Parfum: falha no retorno do login.", err && err.code);
       showMsg(translateError(err), "error");
     });
