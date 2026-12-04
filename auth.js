@@ -31,8 +31,18 @@ import {
   orderBy,
   limit,
   getDocs,
-  serverTimestamp
+  serverTimestamp,
+  increment
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* E-mail do administrador (único). A comparação é feita em minúsculas.
+   O bloqueio de verdade está nas regras do Firestore/Storage (o e-mail
+   vem no token de autenticação); aqui é só a porta de entrada da
+   interface — quem não é administrador nem vê o painel. */
+var ADMIN_EMAIL = "patrick.pinheiro00@gmail.com";
+function isAdminUser() {
+  return !!currentUser && String(currentUser.email || "").toLowerCase() === ADMIN_EMAIL;
+}
 
 var config = window.SP_FIREBASE_CONFIG || null;
 var auth = null;
@@ -60,7 +70,16 @@ window.SPAuth = {
      por causa do registro). */
   saveOrder: function (order) {
     return saveOrder(order);
-  }
+  },
+  /* Verdadeiro só quando quem está logado é o administrador. */
+  isAdmin: function () { return isAdminUser(); },
+  /* Catálogo da vitrine (Firestore, com volta para o products.json).
+     Devolve a lista de perfumes visíveis ou null quando ainda não há
+     catálogo no Firestore (aí o app.js usa o products.json). */
+  loadProducts: function () { return loadProductsFromStore(); },
+  /* Registra uma visita do dia (contador do painel do administrador).
+     Conta uma vez por sessão do navegador. Nunca trava o site. */
+  recordVisit: function () { recordVisit(); }
 };
 
 function notifyChange() {
@@ -73,10 +92,75 @@ function cleanStr(v, max) {
   return v.trim().slice(0, max || 200);
 }
 
+/* ---------- catálogo da vitrine (Firestore) ---------- */
+/* O catálogo passa a viver no Firestore (coleção "products") para o
+   administrador poder editar pela própria vitrine. A importação é
+   feita uma vez pelo painel do administrador ("Importar catálogo"),
+   que grava os 118 perfumes e um documento meta/catalog com a
+   quantidade. Enquanto não houver meta, ou se o Firestore falhar, o
+   site usa o data/products.json como antes — o catálogo nunca some. */
+function normalizeProduct(p) {
+  function arr(v) { return Array.isArray(v) ? v.map(function (x) { return String(x); }) : []; }
+  var prices = (p && p.prices) || {};
+  return {
+    code: String((p && p.code) || ""),
+    num: Number((p && p.num) || 0),
+    name: String((p && p.name) || ""),
+    brand: String((p && p.brand) || ""),
+    aliases: arr(p && p.aliases),
+    gender: String((p && p.gender) || ""),
+    family: String((p && p.family) || ""),
+    desc: (p && typeof p.desc === "string") ? p.desc : null,
+    pyramid: {
+      topo: arr(p && p.pyramid && p.pyramid.topo),
+      coracao: arr(p && p.pyramid && p.pyramid.coracao),
+      fundo: arr(p && p.pyramid && p.pyramid.fundo)
+    },
+    prices: { 25: Number(prices[25] || prices["25"] || 0), 50: Number(prices[50] || prices["50"] || 0), 100: Number(prices[100] || prices["100"] || 0) },
+    image: String((p && p.image) || ""),
+    hidden: (p && p.hidden) === true
+  };
+}
+async function loadProductsFromStore() {
+  if (!db) return null;
+  try {
+    var meta = await getDoc(doc(db, "meta", "catalog"));
+    if (!meta.exists() || !meta.data() || Number(meta.data().count) <= 0) return null;
+    var snap = await getDocs(query(collection(db, "products"), orderBy("num", "asc")));
+    var list = [];
+    snap.forEach(function (d) {
+      var p = normalizeProduct(d.data() || {});
+      if (p.code && !p.hidden) list.push(p);
+    });
+    return list;
+  } catch (e) {
+    return null;
+  }
+}
+
+/* ---------- visitas do dia (painel do administrador) ---------- */
+function todayKey() {
+  var n = new Date();
+  function pad(x) { return String(x).padStart(2, "0"); }
+  return n.getFullYear() + "-" + pad(n.getMonth() + 1) + "-" + pad(n.getDate());
+}
+function recordVisit() {
+  try {
+    if (!db) return;
+    if (typeof sessionStorage !== "undefined" && sessionStorage.getItem("sp-visit-counted")) return;
+    setDoc(doc(db, "stats", "visits-" + todayKey()),
+      { count: increment(1), date: todayKey() }, { merge: true })
+      .then(function () {
+        try { sessionStorage.setItem("sp-visit-counted", "1"); } catch (e) { /* ignora */ }
+      })
+      .catch(function () { /* o contador nunca trava o site */ });
+  } catch (e) { /* ignora */ }
+}
+
 /* ---------- elementos do modal ---------- */
 function $(id) { return document.getElementById(id); }
 var overlay, authTitle, authBtn, authBtnLabel;
-var viewLogin, viewComplete, viewAccount, authMsg;
+var viewLogin, viewComplete, viewAccount, authMsg, adminLink;
 var tabSignin, tabSignup, signupFields, authForm, authEmail, authPassword,
     authName, authWhatsapp, authSubmit, forgotBtn, googleBtn, facebookBtn;
 var completeForm, completeName, completeWhatsapp, completeAddress, completeEmailLine;
@@ -264,6 +348,15 @@ async function saveOrder(order) {
       total: total,
       address: cleanStr(order && order.address, 300),
       channel: "whatsapp",
+      /* Andamento do pedido (o administrador atualiza; o cliente vê
+         em "Acompanhar pedido"). Todo pedido nasce como Recebido. */
+      status: "Recebido",
+      statusUpdatedAt: serverTimestamp(),
+      /* Quem pediu (para o painel do administrador listar os pedidos
+         sem precisar buscar o cadastro de cada cliente). */
+      customerName: profile ? cleanStr(profile.name, 120) : "",
+      customerEmail: currentUser.email || "",
+      customerWhatsapp: profile ? cleanStr(profile.whatsapp, 40) : "",
       createdAt: serverTimestamp(),
       createdAtMs: Date.now()
     });
@@ -275,16 +368,48 @@ async function saveOrder(order) {
 }
 
 /* Carrega os pedidos da conta (mais recentes primeiro) e mostra no
-   "Minha conta": data, cada escolha com valor por unidade e total. */
+   "Minha conta": data, cada escolha com valor por unidade e total —
+   e em "Acompanhar pedido" o andamento de cada um. */
 var ordersEl = null;
+var trackEl = null;
+var STATUS_FLOW = ["Recebido", "Em preparo", "A caminho", "Entregue"];
+function orderStatus(o) {
+  var s = String((o && o.status) || "Recebido");
+  if (STATUS_FLOW.indexOf(s) === -1 && s !== "Cancelado") s = "Recebido";
+  return s;
+}
+function trackHTML(o) {
+  var status = orderStatus(o);
+  var dateLabel = orderDate(o.createdAt) || orderDate(o.createdAtMs) || "Pedido";
+  var items = Array.isArray(o.items) ? o.items : [];
+  var summary = items.map(function (it) {
+    return escHtml(it.code) + " " + Number(it.size) + "ml ×" + Number(it.qty);
+  }).join(", ");
+  if (status === "Cancelado") {
+    return '<article class="track-card"><header class="order-date">' + escHtml(dateLabel) +
+      '</header><p class="track-summary">' + summary + '</p>' +
+      '<p class="track-cancelled">Pedido cancelado</p></article>';
+  }
+  var currentIdx = STATUS_FLOW.indexOf(status);
+  var steps = STATUS_FLOW.map(function (step, i) {
+    var cls = i < currentIdx ? "done" : (i === currentIdx ? "current" : "");
+    return '<li class="' + cls + '"><span class="track-dot"></span>' + escHtml(step) + '</li>';
+  }).join("");
+  return '<article class="track-card"><header class="order-date">' + escHtml(dateLabel) +
+    '</header><p class="track-summary">' + summary + '</p>' +
+    '<ol class="track-steps">' + steps + '</ol></article>';
+}
 async function loadOrders() {
   if (!ordersEl) ordersEl = $("auth-orders-list");
-  if (!ordersEl) return;
+  if (!trackEl) trackEl = $("auth-track-list");
+  if (!ordersEl && !trackEl) return;
   if (!auth || !db || !currentUser) {
-    ordersEl.innerHTML = '<p class="orders-empty">Entre na sua conta para ver seus pedidos.</p>';
+    if (ordersEl) ordersEl.innerHTML = '<p class="orders-empty">Entre na sua conta para ver seus pedidos.</p>';
+    if (trackEl) trackEl.innerHTML = '<p class="orders-empty">Entre na sua conta para acompanhar seus pedidos.</p>';
     return;
   }
-  ordersEl.innerHTML = '<p class="orders-empty">Carregando seus pedidos…</p>';
+  if (ordersEl) ordersEl.innerHTML = '<p class="orders-empty">Carregando seus pedidos…</p>';
+  if (trackEl) trackEl.innerHTML = '<p class="orders-empty">Carregando…</p>';
   try {
     var snap = await getDocs(query(
       collection(db, "users", currentUser.uid, "orders"),
@@ -293,27 +418,33 @@ async function loadOrders() {
     var list = [];
     snap.forEach(function (d) { list.push(d.data() || {}); });
     if (list.length === 0) {
-      ordersEl.innerHTML = '<p class="orders-empty">Você ainda não fez nenhum pedido por aqui. Seus pedidos vão aparecer aqui com data, produtos e valores.</p>';
+      if (ordersEl) ordersEl.innerHTML = '<p class="orders-empty">Você ainda não fez nenhum pedido por aqui. Seus pedidos vão aparecer aqui com data, produtos e valores.</p>';
+      if (trackEl) trackEl.innerHTML = '<p class="orders-empty">Nenhum pedido em andamento. Quando você fizer um pedido, o andamento dele aparece aqui.</p>';
       return;
     }
-    ordersEl.innerHTML = list.map(function (o) {
-      var items = Array.isArray(o.items) ? o.items : [];
-      var dateLabel = orderDate(o.createdAt) || orderDate(o.createdAtMs) || "Pedido";
-      var itemsHtml = items.map(function (it) {
-        var sub = (Number(it.unitPrice) || 0) * (Number(it.qty) || 0);
-        return '<div class="order-item"><span>' + escHtml(it.code) + ' · ' + Number(it.size) +
-          'ml · ' + Number(it.qty) + 'x · ' + brlAuth(it.unitPrice) + ' cada</span>' +
-          '<strong>' + brlAuth(sub) + '</strong></div>';
+    if (ordersEl) {
+      ordersEl.innerHTML = list.map(function (o) {
+        var items = Array.isArray(o.items) ? o.items : [];
+        var dateLabel = orderDate(o.createdAt) || orderDate(o.createdAtMs) || "Pedido";
+        var itemsHtml = items.map(function (it) {
+          var sub = (Number(it.unitPrice) || 0) * (Number(it.qty) || 0);
+          return '<div class="order-item"><span>' + escHtml(it.code) + ' · ' + Number(it.size) +
+            'ml · ' + Number(it.qty) + 'x · ' + brlAuth(it.unitPrice) + ' cada</span>' +
+            '<strong>' + brlAuth(sub) + '</strong></div>';
+        }).join("");
+        var addr = o.address ? '<p class="order-address">Entrega em: ' + escHtml(o.address) + '</p>' : "";
+        return '<article class="order-card"><header class="order-date">' + escHtml(dateLabel) +
+          '</header><p class="order-status">Status: <strong>' + escHtml(orderStatus(o)) + '</strong></p>' +
+          itemsHtml +
+          '<div class="order-total"><span>Total</span><strong>' + brlAuth(o.total) + '</strong></div>' +
+          addr + '</article>';
       }).join("");
-      var addr = o.address ? '<p class="order-address">Entrega em: ' + escHtml(o.address) + '</p>' : "";
-      return '<article class="order-card"><header class="order-date">' + escHtml(dateLabel) +
-        '</header>' + itemsHtml +
-        '<div class="order-total"><span>Total</span><strong>' + brlAuth(o.total) + '</strong></div>' +
-        addr + '</article>';
-    }).join("");
+    }
+    if (trackEl) trackEl.innerHTML = list.map(trackHTML).join("");
   } catch (e) {
     console.warn("SP Parfum: não foi possível carregar os pedidos.", e && e.code);
-    ordersEl.innerHTML = '<p class="orders-empty">Não foi possível carregar seus pedidos agora. Tente novamente em instantes.</p>';
+    if (ordersEl) ordersEl.innerHTML = '<p class="orders-empty">Não foi possível carregar seus pedidos agora. Tente novamente em instantes.</p>';
+    if (trackEl) trackEl.innerHTML = '<p class="orders-empty">Não foi possível carregar o acompanhamento agora.</p>';
   }
 }
 
@@ -333,6 +464,14 @@ function updateAuthButton() {
   if (!authBtnLabel) return;
   authBtnLabel.textContent = currentUser ? (firstName() || "Minha conta") : "Entrar";
   if (authBtn) authBtn.setAttribute("aria-label", currentUser ? "Ver minha conta" : "Entrar ou criar uma conta");
+  updateAdminLink();
+}
+
+/* O botão do painel do administrador só aparece para o administrador. */
+function updateAdminLink() {
+  if (!adminLink) adminLink = $("auth-admin-link");
+  if (!adminLink) return;
+  adminLink.classList.toggle("is-hidden", !isAdminUser());
 }
 
 /* ---------- fluxos de login ---------- */
@@ -519,6 +658,7 @@ function wireUI() {
   viewComplete = $("auth-view-complete");
   viewAccount = $("auth-view-account");
   authMsg = $("auth-msg");
+  adminLink = $("auth-admin-link");
   tabSignin = $("auth-tab-signin");
   tabSignup = $("auth-tab-signup");
   signupFields = $("auth-signup-fields");

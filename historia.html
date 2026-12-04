@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://lh3.googleusercontent.com data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://firebase.googleapis.com; frame-src https://sp-parfum-b7b71.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://lh3.googleusercontent.com https://firebasestorage.googleapis.com data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://firebase.googleapis.com https://firebasestorage.googleapis.com; frame-src https://sp-parfum-b7b71.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <title>Nossa História | SP Parfum</title>
   <meta name="description" content="A SP Parfum nasceu em 2025, a partir de uma insatisfação com o mercado da perfumaria.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204-pedidos">
+  <link rel="stylesheet" href="styles.css?v=20261204-admin">
 </head>
 <body>
   <header class="site-header">
@@ -187,6 +187,9 @@
           <p class="auth-note">Seus dados ficam salvos só na sua conta e vão preenchidos nos seus pedidos. Mudou de endereço? Atualize o local de entrega acima e salve — o próximo pedido já vai com o endereço novo.</p>
           <h3 class="auth-section-title">Meus pedidos</h3>
           <div id="auth-orders-list" class="orders-list"></div>
+          <h3 class="auth-section-title">Acompanhar pedido</h3>
+          <div id="auth-track-list" class="orders-list"></div>
+          <a class="btn btn-green auth-submit is-hidden" id="auth-admin-link" href="admin.html">Abrir painel do administrador</a>
           <button type="button" class="btn btn-outline auth-submit" id="auth-signout">Sair da conta</button>
         </div>
       </div>
@@ -224,8 +227,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="firebase-config.js?v=20261204-pedidos"></script>
-  <script type="module" src="auth.js?v=20261204-pedidos"></script>
-  <script src="app.js?v=20261204-pedidos"></script>
+  <script src="firebase-config.js?v=20261204-admin"></script>
+  <script type="module" src="auth.js?v=20261204-admin"></script>
+  <script src="app.js?v=20261204-admin"></script>
 </body>
 </html>

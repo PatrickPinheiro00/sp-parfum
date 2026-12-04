@@ -1,18 +1,46 @@
 /* SP Parfum — regras do Firestore (cole no console do Firebase).
    Como aplicar: Firebase console > Firestore Database > Regras >
    cole este conteúdo e clique em Publicar.
-   Cada pessoa só lê e escreve o próprio documento em "users/{uid}" e
-   só cria e lê os próprios pedidos em "users/{uid}/orders/{orderId}"
-   (o pedido é o registro de compras que aparece em "Minha conta").
+   - Cada pessoa só lê e escreve o próprio documento em "users/{uid}"
+     e só cria e lê os próprios pedidos em "users/{uid}/orders".
+   - O administrador (patrick.pinheiro00@gmail.com, conferido pelo
+     e-mail do token de autenticação) lê todos os usuários e pedidos,
+     atualiza o andamento dos pedidos e escreve o catálogo (products)
+     e o meta — é assim que o painel do administrador funciona.
+   - O catálogo (products) e o meta são públicos para leitura: é o
+     que a vitrine do site lê.
+   - stats (contador de visitas do dia) pode ser criado/atualizado
+     por qualquer visitante e lido só pelo administrador.
    Nenhum outro acesso é permitido. */
 rules_version = '2';
 service cloud.firestore {
+  function isAdmin() {
+    return request.auth != null && request.auth.token.email == "patrick.pinheiro00@gmail.com";
+  }
+  function isOwner(userId) {
+    return request.auth != null && request.auth.uid == userId;
+  }
   match /databases/{database}/documents {
     match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if isOwner(userId) || isAdmin();
+      allow write: if isOwner(userId);
     }
     match /users/{userId}/orders/{orderId} {
-      allow read, create: if request.auth != null && request.auth.uid == userId;
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId);
+      allow update: if isAdmin();
+    }
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /meta/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /stats/{statId} {
+      allow read: if isAdmin();
+      allow create, update: if true;
     }
     match /{document=**} {
       allow read, write: if false;

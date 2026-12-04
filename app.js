@@ -276,10 +276,12 @@
   }
 
   /* Foto do perfume quando existe (ex.: SP-112 a SP-121); os demais
-     continuam com o frasco desenhado. Só aceita caminho local no formato
-     images/SP-NN.jpg — qualquer outro valor volta para o frasco. */
+     continuam com o frasco desenhado. Aceita o caminho local
+     images/SP-NN.jpg e a foto enviada pelo administrador (Firebase
+     Storage) — qualquer outro valor volta para o frasco. */
   function visualHTML(p, size) {
-    if (p.image && /^images\/SP-\d+\.jpg$/.test(p.image)) {
+    if (p.image && (/^images\/SP-\d+\.jpg$/.test(p.image) ||
+        /^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/sp-parfum-b7b71\.firebasestorage\.app\/o\//.test(p.image))) {
       return '<img src="' + esc(p.image) + '" alt="Perfume ' + esc(p.code) +
         '" loading="lazy" decoding="async">';
     }
@@ -483,10 +485,39 @@
 
     renderCart();
 
+    /* Visita do dia (contador do painel do administrador): uma por
+       sessão do navegador; nunca trava o site se o login não carregou. */
+    try {
+      if (window.SPAuth && typeof window.SPAuth.recordVisit === "function") {
+        window.SPAuth.recordVisit();
+      }
+    } catch (e) { /* ignora */ }
+
     // Catálogo (só na home)
     if (!grid) return;
-    fetch("data/products.json")
-      .then(function (res) { if (!res.ok) throw new Error("products.json não carregou"); return res.json(); })
+    /* A vitrine vive no Firestore quando o administrador já importou o
+       catálogo (para poder editar, ocultar e excluir pela vitrine); se
+       ainda não houver catálogo lá, ou se o Firestore falhar, usa o
+       data/products.json como antes. */
+    var productsPromise;
+    try {
+      if (window.SPAuth && typeof window.SPAuth.loadProducts === "function") {
+        productsPromise = window.SPAuth.loadProducts().then(function (list) {
+          if (Array.isArray(list)) return list;
+          throw new Error("sem catálogo no Firestore");
+        });
+      } else {
+        productsPromise = Promise.reject(new Error("login não carregou"));
+      }
+    } catch (e) {
+      productsPromise = Promise.reject(e);
+    }
+    productsPromise.catch(function () {
+      return fetch("data/products.json").then(function (res) {
+        if (!res.ok) throw new Error("products.json não carregou");
+        return res.json();
+      });
+    })
       .then(function (data) {
         products = data;
         byCode = {};

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://lh3.googleusercontent.com https://firebasestorage.googleapis.com data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://firebase.googleapis.com https://firebasestorage.googleapis.com; frame-src https://sp-parfum-b7b71.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <title>Painel do administrador — SP Parfum</title>
+  <meta name="description" content="Painel do administrador da SP Parfum: vitrine, pedidos e resultados.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261204-admin">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html" aria-label="SP Parfum — início">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span class="logo-name"><b>SP</b> Parfum</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="index.html#catalogo">Catálogo</a>
+        <a href="historia.html">Nossa História</a>
+        <a href="https://wa.me/5585986392217" target="_blank" rel="noopener noreferrer">Contato</a>
+      </nav>
+      <button type="button" class="auth-button" id="auth-btn" aria-label="Entrar ou criar uma conta">
+        <span aria-hidden="true">👤</span> <span id="auth-btn-label">Entrar</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="wrap">
+      <div id="admin-gate">
+        <p class="admin-gate-text">Verificando acesso…</p>
+      </div>
+
+      <div id="admin-panel" hidden>
+        <p class="hero-eyebrow">SP PARFUM · ADMINISTRADOR</p>
+        <h1 class="admin-title">Painel do administrador</h1>
+        <p class="admin-sub">Vitrine, pedidos e resultados — só você vê esta página.</p>
+
+        <div class="admin-tabs" role="tablist" aria-label="Seções do painel">
+          <button type="button" class="admin-tab active" id="admin-tab-dashboard" role="tab" aria-selected="true">Dashboard</button>
+          <button type="button" class="admin-tab" id="admin-tab-orders" role="tab" aria-selected="false">Pedidos</button>
+          <button type="button" class="admin-tab" id="admin-tab-products" role="tab" aria-selected="false">Vitrine</button>
+        </div>
+
+        <!-- Dashboard -->
+        <section id="admin-view-dashboard" aria-label="Dashboard">
+          <div class="metric-grid">
+            <div class="metric-card"><span class="metric-value" id="metric-customers">—</span><span class="metric-label">Clientes cadastrados</span></div>
+            <div class="metric-card"><span class="metric-value" id="metric-visits">—</span><span class="metric-label">Visitas hoje</span></div>
+            <div class="metric-card"><span class="metric-value" id="metric-sales-today">—</span><span class="metric-label">Vendas hoje</span></div>
+            <div class="metric-card"><span class="metric-value" id="metric-sales-total">—</span><span class="metric-label">Vendas totais</span></div>
+          </div>
+          <h2 class="admin-section-title">Os 10 perfumes mais comprados</h2>
+          <div id="admin-top10" class="top10-list"><p class="orders-empty">Carregando…</p></div>
+          <p class="auth-note">Visitas contam uma vez por sessão do navegador. Vendas contam os pedidos registrados no site (clientes logados, pelo WhatsApp).</p>
+        </section>
+
+        <!-- Pedidos -->
+        <section id="admin-view-orders" aria-label="Pedidos" hidden>
+          <h2 class="admin-section-title">Pedidos recebidos</h2>
+          <p class="auth-note">Atualize o andamento de cada pedido — o cliente vê o status em “Minha conta”, na opção “Acompanhar pedido”.</p>
+          <div id="admin-orders-list"><p class="orders-empty">Carregando pedidos…</p></div>
+        </section>
+
+        <!-- Vitrine -->
+        <section id="admin-view-products" aria-label="Vitrine" hidden>
+          <h2 class="admin-section-title">Vitrine — perfumes</h2>
+          <div id="admin-products-import"></div>
+          <div class="admin-products-bar">
+            <input type="search" id="admin-products-search" placeholder="Buscar por código, nome ou marca…" aria-label="Buscar perfume">
+            <button type="button" class="btn btn-green" id="admin-product-add">Adicionar perfume</button>
+          </div>
+          <div id="admin-products-list"><p class="orders-empty">Carregando vitrine…</p></div>
+          <div id="admin-product-form-wrap" hidden>
+            <h3 class="admin-section-title" id="admin-product-form-title">Adicionar perfume</h3>
+            <form id="admin-product-form" novalidate>
+              <div class="field"><label for="admin-p-code">Código SP</label><input type="text" id="admin-p-code" placeholder="Ex.: SP-122" required></div>
+              <div class="field"><label for="admin-p-name">Nome da inspiração (oculto no site, só você vê)</label><input type="text" id="admin-p-name" placeholder="Ex.: 212 Men"></div>
+              <div class="field"><label for="admin-p-brand">Marca da inspiração (oculta no site)</label><input type="text" id="admin-p-brand" placeholder="Ex.: Carolina Herrera"></div>
+              <div class="field"><label for="admin-p-aliases">Apelidos para a busca (separados por vírgula)</label><input type="text" id="admin-p-aliases" placeholder="Ex.: 212, men"></div>
+              <div class="field"><label for="admin-p-gender">Gênero</label>
+                <select id="admin-p-gender"><option value="">—</option><option>Masculino</option><option>Feminino</option><option>Unissex</option></select>
+              </div>
+              <div class="field"><label for="admin-p-family">Família olfativa</label><input type="text" id="admin-p-family" placeholder="Ex.: Amadeirado Floral"></div>
+              <div class="field"><label for="admin-p-desc">Descrição</label><textarea id="admin-p-desc" rows="3" placeholder="Descrição do perfume"></textarea></div>
+              <div class="field"><label for="admin-p-topo">Notas de topo (separadas por vírgula)</label><input type="text" id="admin-p-topo" placeholder="Ex.: Bergamota, Limão"></div>
+              <div class="field"><label for="admin-p-coracao">Notas de coração (separadas por vírgula)</label><input type="text" id="admin-p-coracao" placeholder="Ex.: Jasmim, Rosa"></div>
+              <div class="field"><label for="admin-p-fundo">Notas de fundo (separadas por vírgula)</label><input type="text" id="admin-p-fundo" placeholder="Ex.: Baunilha, Almíscar"></div>
+              <div class="field"><label>Preços (R$)</label>
+                <div class="admin-prices">
+                  <label>25ml <input type="number" id="admin-p-price25" min="0" step="0.01" placeholder="40"></label>
+                  <label>50ml <input type="number" id="admin-p-price50" min="0" step="0.01" placeholder="70"></label>
+                  <label>100ml <input type="number" id="admin-p-price100" min="0" step="0.01" placeholder="115"></label>
+                </div>
+              </div>
+              <div class="field"><label for="admin-p-photo">Foto do perfume</label>
+                <input type="file" id="admin-p-photo" accept="image/*">
+                <p class="auth-note" id="admin-p-photo-note">A foto é enviada para o armazenamento da SP Parfum e aparece no card e nos detalhes. Deixe em branco para manter a foto atual (ou o frasco desenhado).</p>
+                <div id="admin-p-photo-preview"></div>
+              </div>
+              <p class="auth-msg" id="admin-product-msg" role="alert" aria-live="polite"></p>
+              <div class="admin-form-actions">
+                <button type="submit" class="btn btn-green" id="admin-product-save">Salvar perfume</button>
+                <button type="button" class="btn btn-outline" id="admin-product-cancel">Cancelar</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>SP PARFUM</span>
+      <span class="gold-text">SEU CHEIRO CRIA LEMBRANÇAS</span>
+      <a href="privacidade.html" class="footer-link">Política de Privacidade</a>
+    </div>
+  </footer>
+
+  <!-- Login / Minha conta -->
+  <div class="modal-overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal auth-modal">
+      <div class="modal-head">
+        <div>
+          <span class="card-eyebrow">MINHA CONTA</span>
+          <h2 id="auth-title">Entrar</h2>
+        </div>
+        <button type="button" class="modal-close" data-auth-close aria-label="Fechar login">✕</button>
+      </div>
+      <div class="modal-body auth-body">
+        <p class="auth-msg" id="auth-msg" role="alert" aria-live="polite"></p>
+        <!-- Entrar / Criar conta -->
+        <div id="auth-view-login">
+          <div class="auth-tabs" role="tablist" aria-label="Entrar ou criar conta">
+            <button type="button" class="auth-tab active" id="auth-tab-signin" role="tab" aria-selected="true">Entrar</button>
+            <button type="button" class="auth-tab" id="auth-tab-signup" role="tab" aria-selected="false">Criar conta</button>
+          </div>
+          <button type="button" class="btn btn-google" id="auth-google">
+            <span aria-hidden="true">G</span> Entrar com Google
+          </button>
+          <button type="button" class="btn btn-outline auth-provider" id="auth-facebook">
+            Entrar com Facebook
+          </button>
+          <div class="auth-divider" aria-hidden="true"><span>ou com e-mail</span></div>
+          <form id="auth-form" novalidate>
+            <div id="auth-signup-fields" hidden>
+              <div class="field">
+                <label for="auth-name">Nome</label>
+                <input type="text" id="auth-name" autocomplete="name" placeholder="Seu nome">
+              </div>
+              <div class="field">
+                <label for="auth-whatsapp">WhatsApp</label>
+                <input type="tel" id="auth-whatsapp" autocomplete="tel" placeholder="(85) 98639-2217">
+              </div>
+            </div>
+            <div class="field">
+              <label for="auth-email">E-mail</label>
+              <input type="email" id="auth-email" autocomplete="email" placeholder="voce@email.com" required>
+            </div>
+            <div class="field">
+              <label for="auth-password">Senha</label>
+              <input type="password" id="auth-password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres" required minlength="6">
+            </div>
+            <button type="submit" class="btn btn-green auth-submit" id="auth-submit">Entrar</button>
+          </form>
+          <button type="button" class="link-button" id="auth-forgot">Esqueci a senha</button>
+        </div>
+        <!-- Complete seu cadastro -->
+        <div id="auth-view-complete" hidden>
+          <p class="auth-note">Complete seus dados uma vez só — depois eles já vão preenchidos nos seus pedidos.</p>
+          <p class="auth-email-line">E-mail: <strong id="auth-complete-email"></strong></p>
+          <form id="auth-complete-form" novalidate>
+            <div class="field">
+              <label for="auth-complete-name">Nome</label>
+              <input type="text" id="auth-complete-name" autocomplete="name" placeholder="Seu nome">
+            </div>
+            <div class="field">
+              <label for="auth-complete-whatsapp">WhatsApp</label>
+              <input type="tel" id="auth-complete-whatsapp" autocomplete="tel" placeholder="(85) 98639-2217">
+            </div>
+            <div class="field">
+              <label for="auth-complete-address">Endereço de entrega</label>
+              <input type="text" id="auth-complete-address" autocomplete="street-address" placeholder="Rua, número, bairro, cidade">
+            </div>
+            <button type="submit" class="btn btn-green auth-submit">Salvar meus dados</button>
+          </form>
+        </div>
+        <!-- Minha conta -->
+        <div id="auth-view-account" hidden>
+          <p class="auth-email-line">E-mail: <strong id="auth-account-email"></strong></p>
+          <h3 class="auth-section-title">Meus dados</h3>
+          <form id="auth-account-form" novalidate>
+            <div class="field">
+              <label for="auth-account-name">Nome</label>
+              <input type="text" id="auth-account-name" autocomplete="name" placeholder="Seu nome">
+            </div>
+            <div class="field">
+              <label for="auth-account-whatsapp">WhatsApp</label>
+              <input type="tel" id="auth-account-whatsapp" autocomplete="tel" placeholder="(85) 98639-2217">
+            </div>
+            <h3 class="auth-section-title">Local de entrega</h3>
+            <div class="field">
+              <label for="auth-account-address">Endereço de entrega</label>
+              <input type="text" id="auth-account-address" autocomplete="street-address" placeholder="Rua, número, bairro, cidade">
+            </div>
+            <button type="submit" class="btn btn-green auth-submit">Salvar alterações</button>
+          </form>
+          <p class="auth-note">Seus dados ficam salvos só na sua conta e vão preenchidos nos seus pedidos. Mudou de endereço? Atualize o local de entrega acima e salve — o próximo pedido já vai com o endereço novo.</p>
+          <h3 class="auth-section-title">Meus pedidos</h3>
+          <div id="auth-orders-list" class="orders-list"></div>
+          <h3 class="auth-section-title">Acompanhar pedido</h3>
+          <div id="auth-track-list" class="orders-list"></div>
+          <a class="btn btn-green auth-submit is-hidden" id="auth-admin-link" href="admin.html">Abrir painel do administrador</a>
+          <button type="button" class="btn btn-outline auth-submit" id="auth-signout">Sair da conta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carrinho -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Carrinho de compras">
+    <div class="drawer-head">
+      <h2>Seu carrinho (<span data-cart-count>0</span>)</h2>
+
+  <script src="firebase-config.js?v=20261204-admin"></script>
+  <script type="module" src="auth.js?v=20261204-admin"></script>
+  <script type="module" src="admin.js?v=20261204-admin"></script>
+</body>
+</html>
