@@ -372,6 +372,38 @@ function closeProductForm() {
   editingCode = null;
   editingImage = "";
 }
+/* ---------- foto do perfume ---------- */
+/* A foto vai para o Storage quando ele está ligado (plano Blaze) e,
+   sem ele, é comprimida e guardada no próprio perfume (data URL) —
+   funciona no plano gratuito, sem custo e sem conta de faturamento.
+   O site aceita os dois formatos. */
+function compressToDataURL(file, maxSide, quality) {
+  return new Promise(function (resolve, reject) {
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function () {
+      URL.revokeObjectURL(url);
+      var w = img.naturalWidth, h = img.naturalHeight;
+      var scale = Math.min(1, maxSide / Math.max(w, h));
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(w * scale));
+      canvas.height = Math.max(1, Math.round(h * scale));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL("image/jpeg", quality));
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("foto")); };
+    img.src = url;
+  });
+}
+async function uploadPhoto(code, file) {
+  if (storage) {
+    try {
+      var up = await uploadBytes(storageRef(storage, "product-images/" + code + ".jpg"), file);
+      return await getDownloadURL(up.ref);
+    } catch (e) { /* Storage desligado: guarda a foto no banco de dados */ }
+  }
+  return await compressToDataURL(file, 700, 0.78);
+}
 async function saveProductForm(event) {
   event.preventDefault();
   var msg = $("admin-product-msg");
@@ -399,9 +431,13 @@ async function saveProductForm(event) {
     var image = editingImage;
     var file = $("admin-p-photo").files && $("admin-p-photo").files[0];
     if (file) {
-      if (!storage) throw new Error("storage");
-      var up = await uploadBytes(storageRef(storage, "product-images/" + code + ".jpg"), file);
-      image = await getDownloadURL(up.ref);
+      try {
+        image = await uploadPhoto(code, file);
+      } catch (e) {
+        fail("Não foi possível usar essa foto. Tente outra imagem.");
+        if (saveBtn) saveBtn.disabled = false;
+        return;
+      }
     }
     var data = {
       code: code,
@@ -427,8 +463,7 @@ async function saveProductForm(event) {
     await loadProductsAdmin();
     closeProductForm();
   } catch (e) {
-    if (e && e.message === "storage") fail("Não foi possível enviar a foto. Verifique a conexão e tente novamente.");
-    else fail("Não foi possível salvar o perfume. Tente novamente.");
+    fail("Não foi possível salvar o perfume. Tente novamente.");
     if (saveBtn) saveBtn.disabled = false;
   }
 }

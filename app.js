@@ -277,11 +277,13 @@
 
   /* Foto do perfume quando existe (ex.: SP-112 a SP-121); os demais
      continuam com o frasco desenhado. Aceita o caminho local
-     images/SP-NN.jpg e a foto enviada pelo administrador (Firebase
-     Storage) — qualquer outro valor volta para o frasco. */
+     images/SP-NN.jpg, a foto enviada pelo administrador (Firebase
+     Storage) e a foto guardada no banco de dados (data URL) — qualquer
+     outro valor volta para o frasco. */
   function visualHTML(p, size) {
     if (p.image && (/^images\/SP-\d+\.jpg$/.test(p.image) ||
-        /^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/sp-parfum-b7b71\.firebasestorage\.app\/o\//.test(p.image))) {
+        /^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/sp-parfum-b7b71\.firebasestorage\.app\/o\//.test(p.image) ||
+        /^data:image\/(jpeg|png|webp);base64,/.test(p.image))) {
       return '<img src="' + esc(p.image) + '" alt="Perfume ' + esc(p.code) +
         '" loading="lazy" decoding="async">';
     }
