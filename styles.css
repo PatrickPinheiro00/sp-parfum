@@ -313,6 +313,8 @@ button { font-family: inherit; cursor: pointer; }
   padding: 22px 20px; letter-spacing: 0.22em; font-size: 13px; font-weight: 600; flex-wrap: wrap;
 }
 .footer-inner .gold-text { color: var(--gold); }
+.footer-link { color: #fff; opacity: 0.85; text-decoration: none; letter-spacing: 0.08em; font-size: 12px; font-weight: 400; }
+.footer-link:hover { opacity: 1; text-decoration: underline; }
 
 /* ---------- Toast ---------- */
 .toast {
