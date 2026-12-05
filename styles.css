@@ -602,11 +602,12 @@ button, a { touch-action: manipulation; }
   body.has-bottom-nav .main-nav { display: none; }
   body.has-bottom-nav .auth-button { margin-left: auto; }
 
-  /* Hero mais curto no celular. */
-  .hero-inner { padding: 32px 20px 36px; gap: 20px; }
-  .hero h1 { font-size: clamp(32px, 9vw, 40px); }
-  .hero p.lead { font-size: 16px; margin: 14px 0 20px; }
-  .hero-photo { width: min(100%, 240px); }
+  /* Hero mais curto no celular: a foto menor deixa o catálogo já
+     aparecer na primeira tela. */
+  .hero-inner { padding: 24px 20px 28px; gap: 16px; }
+  .hero h1 { font-size: clamp(30px, 8vw, 36px); }
+  .hero p.lead { font-size: 16px; margin: 12px 0 18px; }
+  .hero-photo { width: min(100%, 180px); }
 
   /* Busca fixa logo abaixo do cabeçalho; os demais filtros ficam
      recolhidos atrás do botão "Filtros" até o cliente abrir. */
@@ -663,10 +664,13 @@ button, a { touch-action: manipulation; }
   }
   .bottom-nav-badge.is-zero { display: none; }
 
-  /* Botão de dúvidas e aviso ficam acima da barra inferior. */
-  .wa-float { bottom: 88px; right: 14px; }
-  .wa-float-btn { width: 52px; height: 52px; }
-  .wa-float-btn svg { width: 28px; height: 28px; }
+  /* Botão de dúvidas e aviso ficam acima da barra inferior. No
+     celular o botão fica só o círculo, sem a etiqueta "Dúvidas", para
+     cobrir menos os cards da coluna direita. */
+  .wa-float { bottom: 88px; right: 12px; }
+  .wa-float-label { display: none; }
+  .wa-float-btn { width: 48px; height: 48px; }
+  .wa-float-btn svg { width: 26px; height: 26px; }
   .toast { bottom: 88px; }
 
   /* Modal em folha que sobe de baixo no celular. */
