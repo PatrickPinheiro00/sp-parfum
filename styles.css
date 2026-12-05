@@ -553,7 +553,9 @@ button, a { touch-action: manipulation; }
   .main-nav a { padding: 8px 6px; font-size: 12px; white-space: nowrap; }
 }
 @media (max-width: 560px) {
-  .grid { grid-template-columns: 1fr; }
+  /* Grade em 2 colunas no celular, como Shopee/TikTok Shop: os cards
+     ficam compactos e cabe muito mais perfume na tela. */
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .filters-grid { grid-template-columns: 1fr; }
   .values { grid-template-columns: 1fr; }
   .card-actions { grid-template-columns: 1fr; }
@@ -584,3 +586,91 @@ button, a { touch-action: manipulation; }
 }
 .wa-float:hover .wa-float-btn { transform: scale(1.06); }
 .wa-float-btn svg { width: 32px; height: 32px; display: block; }
+
+/* ---------- Celular estilo marketplace (TikTok Shop / Shopee /
+   Mercado Livre): grade em 2 colunas, busca fixa, filtros
+   recolhíveis, barra inferior fixa, cards mais suaves e modal em
+   folha que sobe de baixo. Só vale no celular; o desktop não muda. */
+.bottom-nav { display: none; }
+.filters-toggle { display: none; }
+
+@media (max-width: 860px) {
+  /* Cabeçalho em uma linha só no celular (logo + Entrar + Carrinho);
+     o menu vai para a barra inferior. Só nas páginas com a barra. */
+  body.has-bottom-nav { padding-bottom: 76px; }
+  body.has-bottom-nav .header-inner { flex-wrap: nowrap; gap: 10px; }
+  body.has-bottom-nav .main-nav { display: none; }
+  body.has-bottom-nav .auth-button { margin-left: auto; }
+
+  /* Hero mais curto no celular. */
+  .hero-inner { padding: 32px 20px 36px; gap: 20px; }
+  .hero h1 { font-size: clamp(32px, 9vw, 40px); }
+  .hero p.lead { font-size: 16px; margin: 14px 0 20px; }
+  .hero-photo { width: min(100%, 240px); }
+
+  /* Busca fixa logo abaixo do cabeçalho; os demais filtros ficam
+     recolhidos atrás do botão "Filtros" até o cliente abrir. */
+  .filters { position: sticky; top: 64px; z-index: 50; padding: 14px; margin: 16px 0 8px; }
+  .filters-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .filters h2 { font-size: 18px; margin: 0; }
+  .filters-toggle {
+    display: inline-flex; align-items: center; gap: 6px; flex: none;
+    background: var(--green); color: #fff; border: none; border-radius: 999px;
+    padding: 9px 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
+  }
+  .filters-grid { display: block; }
+  .filters-grid .field-search { margin-bottom: 0; }
+  .filters-grid .field:not(.field-search) { display: none; margin-bottom: 10px; }
+  .filters.filters-open .filters-grid .field:not(.field-search) { display: block; }
+  .filters-actions { display: none; }
+  .filters.filters-open .filters-actions { display: flex; }
+
+  /* Catálogo: 2 colunas já a partir de 860px, cards mais suaves. */
+  .grid { gap: 12px; }
+  .card { border-radius: 18px; box-shadow: 0 2px 10px rgba(6, 64, 43, 0.08); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+  .card:active { transform: scale(0.98); }
+  .card-visual { padding: 10px 10px 6px; }
+  .card-body { padding: 10px 12px 12px; gap: 6px; }
+  .card-title { font-size: 20px; }
+  .card-meta { font-size: 12px; }
+  .size-btn { padding: 6px 0; font-size: 12px; }
+  .card-price { font-size: 19px; }
+  .card-actions { grid-template-columns: 1fr; gap: 6px; }
+  .btn-add { padding: 10px; font-size: 12px; }
+  /* No celular o "Ver detalhes" some: tocar na foto do card abre os
+     detalhes (ver app.js), como na Shopee e no TikTok Shop. */
+  .card-details { display: none; }
+
+  /* Barra inferior fixa do celular. */
+  body.has-bottom-nav .bottom-nav {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+    background: #fff; border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 16px rgba(6, 64, 43, 0.08);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600;
+    font-family: inherit; text-decoration: none; padding: 4px 0; position: relative; cursor: pointer;
+  }
+  .bottom-nav-item:active { color: var(--green); }
+  .bottom-nav-icon { font-size: 22px; line-height: 1; }
+  .bottom-nav-badge {
+    position: absolute; top: 0; right: calc(50% - 22px);
+    min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+    background: var(--gold); color: var(--green-dark); font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .bottom-nav-badge.is-zero { display: none; }
+
+  /* Botão de dúvidas e aviso ficam acima da barra inferior. */
+  .wa-float { bottom: 88px; right: 14px; }
+  .wa-float-btn { width: 52px; height: 52px; }
+  .wa-float-btn svg { width: 28px; height: 28px; }
+  .toast { bottom: 88px; }
+
+  /* Modal em folha que sobe de baixo no celular. */
+  .modal-overlay { align-items: flex-end; padding: 0; }
+  .modal { border-radius: 20px 20px 0 0; max-height: 88vh; max-height: 88dvh; }
+  .modal-body { padding: 16px; }
+}

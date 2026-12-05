@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204-carrossel2">
+  <link rel="stylesheet" href="styles.css?v=20261205-mobile">
 </head>
-<body>
+<body class="has-bottom-nav">
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="index.html" aria-label="SP Parfum — início">
@@ -226,10 +226,27 @@
     </div>
   </div>
 
+  <!-- Barra inferior do celular (estilo marketplace) -->
+  <nav class="bottom-nav" aria-label="Navegação do celular">
+    <a class="bottom-nav-item" href="index.html">
+      <span class="bottom-nav-icon" aria-hidden="true">🏠</span><span>Início</span>
+    </a>
+    <a class="bottom-nav-item" href="index.html#catalogo">
+      <span class="bottom-nav-icon" aria-hidden="true">🔍</span><span>Catálogo</span>
+    </a>
+    <button type="button" class="bottom-nav-item" data-open-cart aria-label="Abrir carrinho">
+      <span class="bottom-nav-icon" aria-hidden="true">🛍</span><span>Carrinho</span>
+      <span class="bottom-nav-badge" data-cart-count>0</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="bottom-nav-account">
+      <span class="bottom-nav-icon" aria-hidden="true">👤</span><span>Conta</span>
+    </button>
+  </nav>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="firebase-config.js?v=20261204-carrossel2"></script>
-  <script type="module" src="auth.js?v=20261204-carrossel2"></script>
-  <script src="app.js?v=20261204-carrossel2"></script>
+  <script src="firebase-config.js?v=20261205-mobile"></script>
+  <script type="module" src="auth.js?v=20261205-mobile"></script>
+  <script src="app.js?v=20261205-mobile"></script>
 </body>
 </html>

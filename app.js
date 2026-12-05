@@ -524,6 +524,29 @@
       });
     }
 
+    /* Barra inferior do celular: "Conta" abre o login/minha conta
+       (o botão Entrar do cabeçalho já faz isso; aqui só repete o
+       clique nele). O "Carrinho" da barra usa data-open-cart e já é
+       ligado acima, junto com o botão do cabeçalho. */
+    var bottomAccount = $("bottom-nav-account");
+    if (bottomAccount) {
+      bottomAccount.addEventListener("click", function () {
+        var authBtn = $("auth-btn");
+        if (authBtn) authBtn.click();
+      });
+    }
+    /* Mostrar/ocultar os filtros no celular (a busca fica sempre
+       visível; os demais campos só aparecem com o painel aberto). */
+    var filtersToggle = $("filters-toggle");
+    var filtersSection = $("filters");
+    if (filtersToggle && filtersSection) {
+      filtersToggle.addEventListener("click", function () {
+        var open = filtersSection.classList.toggle("filters-open");
+        filtersToggle.setAttribute("aria-expanded", String(open));
+        filtersToggle.textContent = open ? "Ocultar filtros" : "Filtros";
+      });
+    }
+
     // Modal: fechar por X, clique fora e Escape (corrigido)
     if (modalOverlay) {
       modalOverlay.querySelector(".modal-close").addEventListener("click", closeModal);
@@ -627,7 +650,20 @@
 
     grid.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-action]");
-      if (!btn) return;
+      if (!btn) {
+        /* Tocar na foto do card abre os detalhes, como na Shopee e no
+           TikTok Shop. Não abre se o toque foi um arrastar de foto:
+           o carrossel marca data-last-manual a cada passada manual. */
+        var visual = e.target.closest(".visual-carousel");
+        if (visual) {
+          var lastManual = Number(visual.getAttribute("data-last-manual") || 0);
+          if (!lastManual || Date.now() - lastManual > 500) {
+            var card = visual.closest(".card");
+            if (card) openModal(card.getAttribute("data-code"));
+          }
+        }
+        return;
+      }
       var code = btn.getAttribute("data-code");
       var action = btn.getAttribute("data-action");
       if (action === "size") {
