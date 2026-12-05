@@ -50,8 +50,11 @@ button { font-family: inherit; cursor: pointer; }
   display: flex; align-items: center; gap: 24px;
   min-height: 64px; padding-top: 8px; padding-bottom: 8px;
 }
-.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
-.logo img { display: block; height: 54px; width: auto; }
+.logo { display: flex; align-items: center; justify-content: center; gap: 12px; text-decoration: none; color: #fff; flex: none;
+  /* Círculo branco atrás da logomarca (a logo fica por cima dele) */
+  background: #fff; border-radius: 50%; width: 66px; height: 66px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.logo img { display: block; height: 48px; width: auto; }
 .main-nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
 .main-nav a {
   color: #fff; text-decoration: none; font-size: 13px; font-weight: 600;
@@ -546,7 +549,8 @@ button, a { touch-action: manipulation; }
   /* Cabeçalho em duas linhas no celular: logo + botões em cima,
      menu embaixo distribuído por igual, com uma linha separando. */
   .header-inner { gap: 0 12px; flex-wrap: wrap; }
-  .logo img { height: 46px; }
+  .logo { width: 58px; height: 58px; }
+  .logo img { height: 40px; }
   .auth-button { margin-left: auto; }
   .main-nav { flex: 1 1 100%; order: 3; margin-left: 0; justify-content: space-evenly; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 10px; }
   .main-nav a { padding: 8px 6px; font-size: 12px; white-space: nowrap; }
@@ -562,7 +566,8 @@ button, a { touch-action: manipulation; }
   .modal-actions .btn { min-width: 0; width: 100%; }
   .footer-inner { justify-content: center; text-align: center; }
   .cart-button .cart-label { display: none; }
-  .logo img { height: 44px; }
+  .logo { width: 54px; height: 54px; }
+  .logo img { height: 38px; }
   .main-nav a { font-size: 11px; padding: 8px 4px; letter-spacing: 0.1em; }
   #auth-btn-label { display: none; }
 }
