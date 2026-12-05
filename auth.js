@@ -79,6 +79,10 @@ window.SPAuth = {
      Devolve a lista de perfumes visíveis ou null quando ainda não há
      catálogo no Firestore (aí o app.js usa o products.json). */
   loadProducts: function () { return loadProductsFromStore(); },
+  /* Headline da página inicial (Firestore, documento meta/hero).
+     Devolve os textos/foto editados pelo administrador, ou null
+     quando ele nunca salvou nada (aí o site usa o que está no HTML). */
+  loadHero: function () { return loadHeroFromStore(); },
   /* Registra uma visita do dia (contador do painel do administrador).
      Conta uma vez por sessão do navegador. Nunca trava o site. */
   recordVisit: function () { recordVisit(); }
@@ -135,6 +139,30 @@ async function loadProductsFromStore() {
       if (p.code && !p.hidden) list.push(p);
     });
     return list;
+  } catch (e) {
+    return null;
+  }
+}
+
+/* ---------- headline editável (painel do administrador) ---------- */
+/* A headline vive no Firestore (documento meta/hero) para o
+   administrador poder editar título, texto, botão e foto pelo painel.
+   Enquanto não houver documento, ou se o Firestore falhar, o site usa
+   o que está escrito no HTML — a headline nunca some. */
+async function loadHeroFromStore() {
+  if (!db) return null;
+  try {
+    var snap = await getDoc(doc(db, "meta", "hero"));
+    if (!snap.exists()) return null;
+    var d = snap.data() || {};
+    return {
+      title: cleanStr(d.title, 200),
+      gold: cleanStr(d.gold, 120),
+      lead: cleanStr(d.lead, 500),
+      btnText: cleanStr(d.btnText, 80),
+      btnLink: cleanStr(d.btnLink, 300),
+      image: String(d.image || "")
+    };
   } catch (e) {
     return null;
   }

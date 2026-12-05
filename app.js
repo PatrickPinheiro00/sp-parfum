@@ -488,6 +488,33 @@
   }
 
   /* ---------- inicialização ---------- */
+  /* ---------- headline editável ---------- */
+  /* Aplica os textos e a foto da headline salvos pelo administrador
+     (documento meta/hero no Firestore). Sem documento, não muda nada:
+     o site mostra o que está no HTML. O título pode ter uma parte em
+     dourado — o trecho escrito no campo "dourado" vira o <span>. */
+  function applyHero(hero) {
+    if (!hero) return;
+    var h1 = document.querySelector(".hero h1");
+    if (h1 && hero.title) {
+      if (hero.gold && hero.title.indexOf(hero.gold) !== -1) {
+        h1.innerHTML = hero.title.split(hero.gold).map(esc)
+          .join('<span class="gold">' + esc(hero.gold) + "</span>");
+      } else {
+        h1.textContent = hero.title;
+      }
+    }
+    var lead = document.querySelector(".hero p.lead");
+    if (lead && hero.lead) lead.textContent = hero.lead;
+    var btn = document.querySelector(".hero .btn-light");
+    if (btn) {
+      if (hero.btnText) btn.textContent = hero.btnText;
+      if (hero.btnLink) btn.setAttribute("href", hero.btnLink);
+    }
+    var img = document.querySelector(".hero-photo");
+    if (img && hero.image) img.src = hero.image;
+  }
+
   function init() {
     grid = $("grid"); countEl = $("catalog-count"); emptyEl = $("empty-state");
     activeFiltersEl = $("active-filters"); clearFiltersBtn = $("clear-filters");
@@ -603,6 +630,15 @@
     try {
       if (window.SPAuth && typeof window.SPAuth.recordVisit === "function") {
         window.SPAuth.recordVisit();
+      }
+    } catch (e) { /* ignora */ }
+
+    /* Headline editável: se o administrador salvou textos/foto no
+       painel, eles substituem o que está no HTML; se não salvou
+       nada, a headline fica como está. Nunca trava o site. */
+    try {
+      if (window.SPAuth && typeof window.SPAuth.loadHero === "function") {
+        window.SPAuth.loadHero().then(function (hero) { applyHero(hero); }).catch(function () { /* mantém o HTML */ });
       }
     } catch (e) { /* ignora */ }
 

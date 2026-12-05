@@ -83,16 +83,28 @@ var productsCache = null; /* [{id, data}] por num */
 var productsByCode = {};
 var editingCode = null;
 var editingImage = "";
+var heroImage = "";
+/* Valores da headline quando o administrador nunca salvou nada:
+   são os mesmos que estão escritos no HTML da página inicial. */
+var HERO_DEFAULTS = {
+  title: "Sua nova coleção SP Parfum",
+  gold: "SP Parfum",
+  lead: "Menos ruído, Mais presença. Perfumes simples e sofisticados, feito para não passar despercebido.",
+  btnText: "Explorar ↗",
+  btnLink: "#catalogo",
+  image: ""
+};
 
 /* ---------- abas ---------- */
 function showTab(name) {
-  ["dashboard", "orders", "products"].forEach(function (n) {
+  ["dashboard", "orders", "products", "hero"].forEach(function (n) {
     var tab = $("admin-tab-" + n), view = $("admin-view-" + n);
     if (tab) { tab.classList.toggle("active", n === name); tab.setAttribute("aria-selected", String(n === name)); }
     if (view) view.hidden = n !== name;
   });
   if (name === "orders") loadOrders();
   if (name === "products") loadProductsAdmin();
+  if (name === "hero") loadHeroAdmin();
 }
 
 /* ---------- dashboard ---------- */
@@ -539,9 +551,122 @@ async function deleteProduct(code, btn) {
   }
 }
 
+/* ---------- headline ---------- */
+/* A headline da página inicial vive no documento meta/hero: título,
+   parte em dourado, texto, botão (texto e link) e foto do frasco.
+   Sem documento, o site mostra o que está no HTML — por isso o
+   formulário abre já preenchido com esses valores padrão. */
+async function loadHeroAdmin() {
+  if (!db) return;
+  var hero = Object.assign({}, HERO_DEFAULTS);
+  try {
+    var snap = await getDoc(doc(db, "meta", "hero"));
+    if (snap.exists()) {
+      var d = snap.data() || {};
+      if (typeof d.title === "string" && d.title.trim()) hero.title = d.title;
+      if (typeof d.gold === "string") hero.gold = d.gold;
+      if (typeof d.lead === "string" && d.lead.trim()) hero.lead = d.lead;
+      if (typeof d.btnText === "string" && d.btnText.trim()) hero.btnText = d.btnText;
+      if (typeof d.btnLink === "string" && d.btnLink.trim()) hero.btnLink = d.btnLink;
+      if (typeof d.image === "string") hero.image = d.image;
+    }
+  } catch (e) { /* sem o documento, mostra o padrão */ }
+  heroImage = hero.image || "";
+  $("admin-hero-title").value = hero.title;
+  $("admin-hero-gold").value = hero.gold;
+  $("admin-hero-lead").value = hero.lead;
+  $("admin-hero-btn-text").value = hero.btnText;
+  $("admin-hero-btn-link").value = hero.btnLink;
+  var photo = $("admin-hero-photo");
+  if (photo) photo.value = "";
+  var prev = $("admin-hero-photo-preview");
+  if (prev) {
+    var src = heroImage || "images/frasco-sp.png";
+    prev.innerHTML = '<img src="' + esc(src) + '" alt="Foto atual da headline" class="admin-photo-preview">';
+  }
+  var msg = $("admin-hero-msg");
+  if (msg) { msg.textContent = ""; msg.className = "auth-msg"; }
+}
+async function saveHeroForm(event) {
+  event.preventDefault();
+  if (!db) return;
+  var msg = $("admin-hero-msg");
+  function fail(t) { if (msg) { msg.textContent = t; msg.className = "auth-msg auth-msg--error"; } }
+  function ok(t) { if (msg) { msg.textContent = t; msg.className = "auth-msg"; } }
+  var title = String($("admin-hero-title").value || "").trim().slice(0, 200);
+  var gold = String($("admin-hero-gold").value || "").trim().slice(0, 120);
+  var lead = String($("admin-hero-lead").value || "").trim().slice(0, 500);
+  var btnText = String($("admin-hero-btn-text").value || "").trim().slice(0, 80);
+  var btnLink = String($("admin-hero-btn-link").value || "").trim().slice(0, 300);
+  if (!title) { fail("Escreva um título para a headline."); return; }
+  if (!lead) { fail("Escreva o texto abaixo do título."); return; }
+  if (gold && title.indexOf(gold) === -1) { fail("A parte em dourado precisa ser um trecho do título."); return; }
+  var saveBtn = $("admin-hero-save");
+  if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "Salvando…"; }
+  try {
+    var image = heroImage;
+    var file = $("admin-hero-photo").files && $("admin-hero-photo").files[0];
+    if (file) {
+      try {
+        image = await uploadPhoto("hero", file);
+      } catch (e) {
+        fail("Não foi possível usar essa foto. Tente outra imagem.");
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "Salvar headline"; }
+        return;
+      }
+    }
+    await setDoc(doc(db, "meta", "hero"), {
+      title: title,
+      gold: gold,
+      lead: lead,
+      btnText: btnText || HERO_DEFAULTS.btnText,
+      btnLink: btnLink || HERO_DEFAULTS.btnLink,
+      image: image,
+      updatedAt: serverTimestamp()
+    });
+    heroImage = image;
+    var photo = $("admin-hero-photo");
+    if (photo) photo.value = "";
+    ok("Headline salva — já está no ar na página inicial.");
+  } catch (e) {
+    fail("Não foi possível salvar a headline. Tente novamente.");
+  }
+  if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "Salvar headline"; }
+}
+/* Restaurar padrão em dois toques: o primeiro pede confirmação, o
+   segundo apaga o documento — e o site volta a mostrar o que está
+   no HTML da página inicial. */
+async function resetHero(btn) {
+  if (!db) return;
+  if (!btn || btn.getAttribute("data-confirm") !== "1") {
+    if (btn) {
+      btn.setAttribute("data-confirm", "1");
+      btn.textContent = "Confirmar restauração?";
+      setTimeout(function () {
+        if (btn.isConnected) { btn.removeAttribute("data-confirm"); btn.textContent = "Restaurar padrão"; }
+      }, 5000);
+    }
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "Restaurando…";
+  try {
+    await deleteDoc(doc(db, "meta", "hero"));
+    await loadHeroAdmin();
+    var msg = $("admin-hero-msg");
+    if (msg) { msg.textContent = "Headline voltou ao padrão."; msg.className = "auth-msg"; }
+  } catch (e) {
+    var m = $("admin-hero-msg");
+    if (m) { m.textContent = "Não foi possível restaurar. Tente novamente."; m.className = "auth-msg auth-msg--error"; }
+  }
+  btn.disabled = false;
+  btn.textContent = "Restaurar padrão";
+  btn.removeAttribute("data-confirm");
+}
+
 /* ---------- acesso ---------- */
 function wireUI() {
-  ["dashboard", "orders", "products"].forEach(function (n) {
+  ["dashboard", "orders", "products", "hero"].forEach(function (n) {
     var tab = $("admin-tab-" + n);
     if (tab) tab.addEventListener("click", function () { showTab(n); });
   });
@@ -558,6 +683,21 @@ function wireUI() {
     photo.addEventListener("change", function () {
       var f = photo.files && photo.files[0];
       var prev = $("admin-p-photo-preview");
+      if (f && prev) {
+        var url = URL.createObjectURL(f);
+        prev.innerHTML = '<img src="' + esc(url) + '" alt="Prévia da foto" class="admin-photo-preview">';
+      }
+    });
+  }
+  var heroForm = $("admin-hero-form");
+  if (heroForm) heroForm.addEventListener("submit", saveHeroForm);
+  var heroReset = $("admin-hero-reset");
+  if (heroReset) heroReset.addEventListener("click", function () { resetHero(heroReset); });
+  var heroPhoto = $("admin-hero-photo");
+  if (heroPhoto) {
+    heroPhoto.addEventListener("change", function () {
+      var f = heroPhoto.files && heroPhoto.files[0];
+      var prev = $("admin-hero-photo-preview");
       if (f && prev) {
         var url = URL.createObjectURL(f);
         prev.innerHTML = '<img src="' + esc(url) + '" alt="Prévia da foto" class="admin-photo-preview">';

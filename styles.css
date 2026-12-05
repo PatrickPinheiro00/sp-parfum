@@ -420,7 +420,7 @@ button, a { touch-action: manipulation; }
 .admin-title { font-family: var(--font-display); font-size: 34px; color: var(--green); margin: 8px 0 6px; }
 .admin-sub { color: var(--muted); margin: 0 0 24px; }
 .admin-gate-text { font-size: 16px; margin: 48px 0; }
-.admin-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 24px; }
+.admin-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 24px; }
 .admin-tab {
   padding: 12px 8px;
   border: 1px solid var(--line);

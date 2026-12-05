@@ -10,13 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261205-logo-circulo">
+  <link rel="stylesheet" href="styles.css?v=20261205-headline-admin">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="index.html" aria-label="SP Parfum — início">
-        <img src="images/logo-sp.png?v=20261205-logo-circulo" alt="SP Parfum">
+        <img src="images/logo-sp.png?v=20261205-headline-admin" alt="SP Parfum">
       </a>
       <nav class="main-nav" aria-label="Navegação principal">
         <a href="index.html">Início</a>
@@ -45,6 +45,7 @@
           <button type="button" class="admin-tab active" id="admin-tab-dashboard" role="tab" aria-selected="true">Dashboard</button>
           <button type="button" class="admin-tab" id="admin-tab-orders" role="tab" aria-selected="false">Pedidos</button>
           <button type="button" class="admin-tab" id="admin-tab-products" role="tab" aria-selected="false">Vitrine</button>
+          <button type="button" class="admin-tab" id="admin-tab-hero" role="tab" aria-selected="false">Headline</button>
         </div>
 
         <!-- Dashboard -->
@@ -110,6 +111,29 @@
               </div>
             </form>
           </div>
+        </section>
+
+        <!-- Headline -->
+        <section id="admin-view-hero" aria-label="Headline" hidden>
+          <h2 class="admin-section-title">Headline — topo da página inicial</h2>
+          <p class="auth-note">Tudo que aparece no topo da loja (título, texto, botão e foto do frasco) pode ser mudado aqui. A mudança vale na hora para quem abrir o site.</p>
+          <form id="admin-hero-form" novalidate>
+            <div class="field"><label for="admin-hero-title">Título</label><input type="text" id="admin-hero-title" placeholder="Ex.: Sua nova coleção SP Parfum"></div>
+            <div class="field"><label for="admin-hero-gold">Parte do título em dourado</label><input type="text" id="admin-hero-gold" placeholder="Ex.: SP Parfum"><p class="auth-note">O trecho escrito aqui aparece em dourado dentro do título. Deixe em branco para o título todo ficar na mesma cor.</p></div>
+            <div class="field"><label for="admin-hero-lead">Texto abaixo do título</label><textarea id="admin-hero-lead" rows="3" placeholder="Ex.: Menos ruído, Mais presença. Perfumes simples e sofisticados, feito para não passar despercebido."></textarea></div>
+            <div class="field"><label for="admin-hero-btn-text">Texto do botão</label><input type="text" id="admin-hero-btn-text" placeholder="Ex.: Explorar ↗"></div>
+            <div class="field"><label for="admin-hero-btn-link">Link do botão</label><input type="text" id="admin-hero-btn-link" placeholder="Ex.: #catalogo"></div>
+            <div class="field"><label for="admin-hero-photo">Foto da headline (frasco)</label>
+              <input type="file" id="admin-hero-photo" accept="image/*">
+              <p class="auth-note">Deixe em branco para manter a foto atual. A foto nova substitui o frasco que aparece no topo da loja.</p>
+              <div id="admin-hero-photo-preview"></div>
+            </div>
+            <p class="auth-msg" id="admin-hero-msg" role="alert" aria-live="polite"></p>
+            <div class="admin-form-actions">
+              <button type="submit" class="btn btn-green" id="admin-hero-save">Salvar headline</button>
+              <button type="button" class="btn btn-outline" id="admin-hero-reset">Restaurar padrão</button>
+            </div>
+          </form>
         </section>
       </div>
     </div>
@@ -231,8 +255,8 @@
     <div class="drawer-head">
       <h2>Seu carrinho (<span data-cart-count>0</span>)</h2>
 
-  <script src="firebase-config.js?v=20261205-logo-circulo"></script>
-  <script type="module" src="auth.js?v=20261205-logo-circulo"></script>
-  <script type="module" src="admin.js?v=20261205-logo-circulo"></script>
+  <script src="firebase-config.js?v=20261205-headline-admin"></script>
+  <script type="module" src="auth.js?v=20261205-headline-admin"></script>
+  <script type="module" src="admin.js?v=20261205-headline-admin"></script>
 </body>
 </html>
