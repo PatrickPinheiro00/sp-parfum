@@ -1,5 +1,11 @@
-/* SP Parfum — estilos do site estático (GitHub Pages, sem build step) */
+/* SP Parfum — estilos do site estático (GitHub Pages, sem build step).
+   TIPOGRAFIA DA MARCA (padrão fixo, não trocar sem o Patrick):
+   principal (títulos) = Cinzel · secundária (textos) = Montserrat.
+   As variáveis --font-display e --font-body abaixo são a única fonte
+   de verdade: todo título usa uma, todo texto usa a outra. */
 :root {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-body: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   --green: #06402b;
   --green-dark: #042e1f;
   --gold: #c5a059;
@@ -22,11 +28,11 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--ink);
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.55;
 }
-h1, h2, h3, .serif { font-family: "Playfair Display", Georgia, serif; }
+h1, h2, h3, .serif { font-family: var(--font-display); }
 a { color: inherit; }
 img { max-width: 100%; }
 button { font-family: inherit; cursor: pointer; }
@@ -232,7 +238,7 @@ button, a { touch-action: manipulation; }
 .cart-empty { text-align: center; color: var(--muted); padding: 48px 12px; }
 .cart-item { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
 .cart-item-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-.cart-item-top strong { color: var(--green); font-family: "Playfair Display", Georgia, serif; font-size: 19px; }
+.cart-item-top strong { color: var(--green); font-family: var(--font-display); font-size: 19px; }
 .cart-item-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
 .cart-item-controls { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
 .qty-btn {
@@ -254,7 +260,7 @@ button, a { touch-action: manipulation; }
 .page-hero h1 { font-size: clamp(36px, 5vw, 54px); margin: 10px 0 0; }
 .gold-rule { width: 64px; height: 3px; background: var(--gold); margin: 18px auto 0; border: none; }
 .story { max-width: 760px; margin: 0 auto; padding: 40px 20px 8px; }
-.story .lead { font-family: "Playfair Display", Georgia, serif; font-size: 24px; color: var(--green); line-height: 1.4; }
+.story .lead { font-family: var(--font-display); font-size: 24px; color: var(--green); line-height: 1.4; }
 .story p { font-size: 17px; }
 .story h2 { color: var(--green); font-size: 24px; margin: 36px 0 8px; }
 .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1100px; margin: 32px auto 0; padding: 0 20px; }
@@ -263,7 +269,7 @@ button, a { touch-action: manipulation; }
 .value-card h3 { color: var(--green); margin: 10px 0 6px; font-size: 19px; }
 .value-card p { margin: 0; font-size: 14px; color: var(--muted); }
 .story-closing { background: var(--green); color: #fff; text-align: center; padding: 48px 20px; margin-top: 48px; border-radius: 24px; }
-.story-closing p { font-family: "Playfair Display", Georgia, serif; font-size: 22px; max-width: 640px; margin: 0 auto 8px; line-height: 1.45; }
+.story-closing p { font-family: var(--font-display); font-size: 22px; max-width: 640px; margin: 0 auto 8px; line-height: 1.45; }
 .story-closing .gold-text { color: var(--gold); font-size: 20px; margin-bottom: 24px; }
 .story-closing .btn { margin-top: 8px; }
 
@@ -334,7 +340,7 @@ button, a { touch-action: manipulation; }
 .auth-email-line { font-size: 14px; color: var(--muted); margin: 0 0 16px; }
 .auth-email-line strong { color: var(--ink); }
 .auth-section-title {
-  font-family: var(--serif);
+  font-family: var(--font-display);
   font-size: 18px;
   color: var(--green);
   margin: 20px 0 10px;
@@ -408,7 +414,7 @@ button, a { touch-action: manipulation; }
 
 /* Painel do administrador */
 .admin-main { padding: 32px 0 64px; }
-.admin-title { font-family: var(--serif); font-size: 34px; color: var(--green); margin: 8px 0 6px; }
+.admin-title { font-family: var(--font-display); font-size: 34px; color: var(--green); margin: 8px 0 6px; }
 .admin-sub { color: var(--muted); margin: 0 0 24px; }
 .admin-gate-text { font-size: 16px; margin: 48px 0; }
 .admin-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 24px; }
@@ -421,7 +427,7 @@ button, a { touch-action: manipulation; }
   cursor: pointer;
 }
 .admin-tab.active { background: var(--green); border-color: var(--green); color: #fff; }
-.admin-section-title { font-family: var(--serif); font-size: 22px; color: var(--green); margin: 24px 0 12px; }
+.admin-section-title { font-family: var(--font-display); font-size: 22px; color: var(--green); margin: 24px 0 12px; }
 .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .metric-card {
   background: var(--cream);
@@ -432,7 +438,7 @@ button, a { touch-action: manipulation; }
   flex-direction: column;
   gap: 4px;
 }
-.metric-value { font-family: var(--serif); font-size: 34px; font-weight: 700; color: var(--green); }
+.metric-value { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: var(--green); }
 .metric-label { font-size: 13px; color: var(--muted); }
 .top10-list { margin-bottom: 8px; }
 .top10-row {
