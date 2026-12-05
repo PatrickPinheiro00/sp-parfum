@@ -102,13 +102,6 @@ button, a { touch-action: manipulation; }
   filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35));
 }
 
-.notice-strip {
-  background: var(--beige); color: var(--green);
-  font-size: 14px; padding: 12px 0; border-bottom: 1px solid var(--line);
-}
-.notice-strip .wrap { display: flex; align-items: center; gap: 10px; }
-.notice-strip .info { color: var(--gold-dark); font-weight: 700; }
-
 /* ---------- Frasco em CSS (sem imagens externas) ---------- */
 /* ---------- Filtros ---------- */
 .filters {
