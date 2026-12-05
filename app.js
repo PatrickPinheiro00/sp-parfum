@@ -275,8 +275,13 @@
   /* Fotos do card em carrossel: a foto da marca e, quando o perfume
      tem foto própria (inspiração ou enviada pelo administrador), ela
      também entra na rotação. Sem foto própria, o card mostra só a
-     foto da marca. O carrossel troca de foto a cada 1 segundo
-     (ver startCarousels). */
+     foto da marca. O carrossel troca de foto a cada 2 segundos
+     (ver startCarousels) e o cliente também pode passar a foto com
+     o dedo ou arrastando com o mouse (ver os ouvintes de ponteiro
+     abaixo). Cada card começa de forma alternada: produtos ímpares
+     (SP-01, SP-03...) começam na foto da marca e produtos pares
+     (SP-02, SP-04...) começam na foto de inspiração, quando ela
+     existe (ver visualHTML). */
   function carouselImages(p) {
     var list = ["images/frasco-card.jpg"];
     if (p.image && (/^images\/SP-\d+\.jpg$/.test(p.image) ||
@@ -289,18 +294,26 @@
 
   function visualHTML(p, size) {
     var imgs = carouselImages(p);
-    var html = '<div class="visual-carousel" data-idx="0">';
+    /* Início alternado pelo número do produto: ímpares (SP-01, SP-03...)
+       começam na foto da marca (índice 0); pares (SP-02, SP-04...)
+       começam na foto de inspiração (índice 1) quando ela existe.
+       Sem foto própria, o módulo deixa o índice em 0. */
+    var n = (typeof p.num === "number" ? p.num : parseInt(String(p.code).replace(/\D/g, ""), 10) || 0);
+    var start = (n % 2 === 0 ? 1 : 0) % imgs.length;
+    var html = '<div class="visual-carousel" data-idx="' + start + '">';
     for (var i = 0; i < imgs.length; i++) {
       html += '<img src="' + esc(imgs[i]) + '" alt="Perfume ' + esc(p.code) +
-        '" loading="lazy" decoding="async"' + (i === 0 ? ' class="active"' : "") + '>';
+        '" loading="lazy" decoding="async" draggable="false"' + (i === start ? ' class="active"' : "") + '>';
     }
     return html + "</div>";
   }
 
   /* Um único temporizador para todos os carrosséis da página (cards e
-     modal): a cada 1 segundo avança uma foto em cada carrossel. Novos
+     modal): a cada 2 segundos avança uma foto em cada carrossel. Novos
      cards (busca/filtros) e o modal são pegos automaticamente, porque
-     a lista é lida a cada volta. */
+     a lista é lida a cada volta. Um card que o cliente acabou de passar
+     com o dedo/o mouse não avança na volta seguinte: dá 2 segundos
+     para ele ver a foto escolhida (ver data-last-manual). */
   var carouselTimer = null;
   function startCarousels() {
     if (carouselTimer) return;
@@ -310,14 +323,49 @@
         var box = boxes[b];
         var imgs = box.querySelectorAll("img");
         if (imgs.length < 2) continue;
+        var lastManual = Number(box.getAttribute("data-last-manual") || 0);
+        if (lastManual && Date.now() - lastManual < 2000) continue;
         var idx = Number(box.getAttribute("data-idx") || 0);
         imgs[idx].classList.remove("active");
         idx = (idx + 1) % imgs.length;
         imgs[idx].classList.add("active");
         box.setAttribute("data-idx", String(idx));
       }
-    }, 1000);
+    }, 2000);
   }
+
+  /* Passar a foto com o dedo (celular) ou arrastando com o mouse:
+     arrastar para a esquerda mostra a próxima foto, para a direita
+     volta à anterior. Delegação no documento: vale para os cards e
+     para o modal, inclusive os que aparecem depois de uma busca ou
+     filtro. O CSS dá touch-action: pan-y ao carrossel, então a
+     rolagem vertical da página continua funcionando e só o arrastar
+     horizontal chega aqui. */
+  function carouselSwipeTo(box, dir) {
+    var imgs = box.querySelectorAll("img");
+    if (imgs.length < 2) return;
+    var idx = Number(box.getAttribute("data-idx") || 0);
+    imgs[idx].classList.remove("active");
+    idx = (idx + dir + imgs.length) % imgs.length;
+    imgs[idx].classList.add("active");
+    box.setAttribute("data-idx", String(idx));
+    box.setAttribute("data-last-manual", String(Date.now()));
+  }
+  var swipeStart = null;
+  document.addEventListener("pointerdown", function (e) {
+    var box = e.target && e.target.closest ? e.target.closest(".visual-carousel") : null;
+    if (!box) return;
+    swipeStart = { box: box, x: e.clientX, y: e.clientY };
+  });
+  document.addEventListener("pointerup", function (e) {
+    if (!swipeStart) return;
+    var s = swipeStart; swipeStart = null;
+    var dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      carouselSwipeTo(s.box, dx < 0 ? 1 : -1);
+    }
+  });
+  document.addEventListener("pointercancel", function () { swipeStart = null; });
 
   function cardHTML(p) {
     var size = sizeOf(p.code);

@@ -195,8 +195,9 @@ button, a { touch-action: manipulation; }
 /* Todas as fotos têm proporção 4:5, então o quadro fica com altura
    fixa e não pula quando a foto troca. As fotos ficam empilhadas e
    só a ativa aparece (o JS troca a classe .active a cada 1s). */
-.visual-carousel { position: relative; width: 100%; aspect-ratio: 4 / 5; }
-.visual-carousel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; opacity: 0; transition: opacity 0.35s ease; }
+.visual-carousel { position: relative; width: 100%; aspect-ratio: 4 / 5; touch-action: pan-y; cursor: grab; }
+.visual-carousel:active { cursor: grabbing; }
+.visual-carousel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; opacity: 0; transition: opacity 0.35s ease; -webkit-user-drag: none; user-select: none; }
 .visual-carousel img.active { opacity: 1; }
 .modal-content h3 { color: var(--green); font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; margin: 20px 0 10px; }
 .modal-content h3:first-child { margin-top: 0; }
