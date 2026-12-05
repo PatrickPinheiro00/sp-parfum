@@ -546,6 +546,22 @@
         filtersToggle.textContent = open ? "Ocultar filtros" : "Filtros";
       });
     }
+    /* Botão flutuante some enquanto o cliente rola para baixo no
+       celular e volta quando ele para ou rola para cima: fixo, o
+       círculo ficava cobrindo os botões dos cards da coluna direita. */
+    var waFloat = document.querySelector(".wa-float");
+    if (waFloat) {
+      var lastScrollY = window.scrollY || 0;
+      var waFloatTimer = null;
+      window.addEventListener("scroll", function () {
+        var y = window.scrollY || 0;
+        if (y > lastScrollY && y > 120) waFloat.classList.add("wa-float-hidden");
+        else waFloat.classList.remove("wa-float-hidden");
+        lastScrollY = y;
+        clearTimeout(waFloatTimer);
+        waFloatTimer = setTimeout(function () { waFloat.classList.remove("wa-float-hidden"); }, 900);
+      }, { passive: true });
+    }
 
     // Modal: fechar por X, clique fora e Escape (corrigido)
     if (modalOverlay) {

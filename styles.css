@@ -572,7 +572,7 @@ button, a { touch-action: manipulation; }
 .wa-float {
   position: fixed; right: 18px; bottom: 18px; z-index: 70;
   display: flex; flex-direction: column; align-items: center; gap: 6px;
-  text-decoration: none;
+  text-decoration: none; transition: opacity 0.25s ease, transform 0.25s ease;
 }
 .wa-float-label {
   background: var(--green); color: #fff; font-size: 11px; font-weight: 700;
@@ -602,12 +602,15 @@ button, a { touch-action: manipulation; }
   body.has-bottom-nav .main-nav { display: none; }
   body.has-bottom-nav .auth-button { margin-left: auto; }
 
-  /* Hero mais curto no celular: a foto menor deixa o catálogo já
-     aparecer na primeira tela. */
-  .hero-inner { padding: 24px 20px 28px; gap: 16px; }
-  .hero h1 { font-size: clamp(30px, 8vw, 36px); }
-  .hero p.lead { font-size: 16px; margin: 12px 0 18px; }
-  .hero-photo { width: min(100%, 180px); }
+  /* Hero compacto em faixa no celular, estilo Shopee: texto à
+     esquerda, frasco pequeno à direita, sem o parágrafo — o catálogo
+     já aparece na primeira tela. */
+  .hero-inner { grid-template-columns: 1fr auto; align-items: center; padding: 20px; gap: 16px; }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 0.2em; }
+  .hero h1 { font-size: clamp(26px, 7vw, 32px); }
+  .hero p.lead { display: none; }
+  .hero-visual { padding: 0; }
+  .hero-photo { width: 120px; }
 
   /* Busca fixa logo abaixo do cabeçalho; os demais filtros ficam
      recolhidos atrás do botão "Filtros" até o cliente abrir. */
@@ -671,6 +674,9 @@ button, a { touch-action: manipulation; }
   .wa-float-label { display: none; }
   .wa-float-btn { width: 48px; height: 48px; }
   .wa-float-btn svg { width: 26px; height: 26px; }
+  /* Some enquanto rola para baixo e volta ao parar ou subir: fixo, o
+     círculo ficava cobrindo os botões dos cards da coluna direita. */
+  .wa-float-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
   .toast { bottom: 88px; }
 
   /* Modal em folha que sobe de baixo no celular. */
