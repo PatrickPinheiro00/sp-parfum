@@ -596,12 +596,13 @@ button, a { touch-action: manipulation; }
   body.has-bottom-nav .auth-button { margin-left: auto; }
 
   /* Hero compacto em faixa no celular, estilo Shopee: texto à
-     esquerda, frasco pequeno à direita, sem o parágrafo — o catálogo
-     já aparece na primeira tela. */
+     esquerda, frasco pequeno à direita. O botão "Explorar" some no
+     celular e fica só o texto. */
   .hero-inner { grid-template-columns: 1fr auto; align-items: center; padding: 20px; gap: 16px; }
   .hero-eyebrow { font-size: 11px; letter-spacing: 0.2em; }
   .hero h1 { font-size: clamp(26px, 7vw, 32px); }
-  .hero p.lead { display: none; }
+  .hero p.lead { display: block; font-size: 15px; margin: 10px 0 0; }
+  .hero .btn-light { display: none; }
   .hero-visual { padding: 0; }
   .hero-photo { width: 120px; }
 
