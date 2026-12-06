@@ -35,6 +35,26 @@
   }
   function sizeOf(code) { return selectedSizes[code] || 25; }
   function priceOf(code, size) { return byCode[code].prices[String(size)]; }
+  function trackEvent(name, params) {
+    try {
+      if (window.SPTracking && typeof window.SPTracking.track === "function") {
+        window.SPTracking.track(name, params || {});
+      }
+    } catch (e) { /* medição nunca trava a loja */ }
+  }
+  function productTracking(code, size, qty) {
+    var p = byCode[code] || {};
+    var unit = p.prices ? Number(p.prices[String(size)] || 0) : 0;
+    return {
+      currency: "BRL",
+      value: unit * (qty || 1),
+      content_ids: [code + "-" + size + "ml"],
+      content_type: "product",
+      content_name: code + " " + size + "ml",
+      content_category: p.family || "",
+      items: [{ item_id: code + "-" + size + "ml", item_name: code + " " + size + "ml", item_category: p.family || "", price: unit, quantity: qty || 1 }]
+    };
+  }
 
   /* ---------- carrinho ---------- */
   /* Validação do carrinho (segurança):
@@ -93,6 +113,7 @@
     else cart.push({ code: code, size: size, qty: 1 });
     saveCart();
     renderCart();
+    trackEvent("add_to_cart", productTracking(code, size, 1));
     toast(code + " (" + size + "ml) adicionado ao carrinho");
   }
   function setQty(code, size, qty) {
@@ -456,6 +477,7 @@
       waLink("Olá! Tenho interesse no perfume " + code + " no tamanho " + size + "ml.") + '">Pedir no WhatsApp</a>' +
       '<button type="button" class="btn btn-gold" data-action="modal-add" data-code="' + esc(code) + '">Adicionar ao carrinho</button>' +
       '</div></div>';
+    trackEvent("view_item", productTracking(code, size, 1));
     modalOverlay.querySelector('[data-modal-title]').textContent = code;
     modalOverlay.classList.add("open");
     document.body.style.overflow = "hidden";
@@ -546,6 +568,17 @@
     if (checkoutBtn) {
       checkoutBtn.addEventListener("click", function () {
         if (cart.length === 0) return;
+        trackEvent("begin_checkout", {
+          currency: "BRL",
+          value: cartTotal(),
+          content_ids: cart.map(function (it) { return it.code + "-" + it.size + "ml"; }),
+          content_type: "product",
+          items: cart.map(function (it) {
+            var prod = byCode[it.code];
+            return { item_id: it.code + "-" + it.size + "ml", item_name: it.code + " " + it.size + "ml", price: prod ? prod.prices[String(it.size)] : 0, quantity: it.qty };
+          })
+        });
+        trackEvent("whatsapp_click", { link_url: "https://wa.me/5585986392217" });
         recordOrder();
         window.open(waLink(checkoutMessage()), "_blank", "noopener,noreferrer");
       });
@@ -684,7 +717,16 @@
         emptyEl.querySelector("p").textContent = "Verifique sua conexão e recarregue a página.";
       });
 
-    searchInput.addEventListener("input", function () { filters.q = searchInput.value; renderCatalog(); });
+    var searchTrackTimer = null;
+    searchInput.addEventListener("input", function () {
+      filters.q = searchInput.value;
+      renderCatalog();
+      clearTimeout(searchTrackTimer);
+      searchTrackTimer = setTimeout(function () {
+        var term = filters.q.trim();
+        if (term.length >= 2) trackEvent("search", { search_term: term.slice(0, 80) });
+      }, 900);
+    });
     familySelect.addEventListener("change", function () { filters.family = familySelect.value; renderCatalog(); });
     genderSelect.addEventListener("change", function () { filters.gender = genderSelect.value; renderCatalog(); });
     noteSelect.addEventListener("change", function () { filters.note = noteSelect.value; renderCatalog(); });
