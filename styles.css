@@ -282,6 +282,14 @@ button, a { touch-action: manipulation; }
 .notfound p { color: var(--muted); font-size: 17px; margin: 0 0 28px; }
 
 /* ---------- Rodapé ---------- */
+.seo-section { margin-top: 56px; }
+.seo-section h2 { font-family: Cinzel, serif; color: var(--green); font-size: clamp(24px, 4vw, 36px); margin-bottom: 12px; }
+.seo-section > p { max-width: 860px; line-height: 1.7; }
+.seo-faq { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.seo-faq article { background: #fff; border: 1px solid #eadfc8; border-radius: 16px; padding: 20px; }
+.seo-faq h3 { color: var(--green); margin-bottom: 8px; }
+.seo-faq p { line-height: 1.6; }
+@media (max-width: 760px) { .seo-faq { grid-template-columns: 1fr; } }
 .site-footer { background: var(--green); color: #fff; margin-top: 64px; }
 .footer-inner {
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
