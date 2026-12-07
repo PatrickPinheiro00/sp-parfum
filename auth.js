@@ -531,8 +531,7 @@ async function afterSignedIn(user, greeting) {
   updateAuthButton();
   notifyChange();
   if (profileComplete) {
-    openAuthModal("account");
-    if (greeting) showMsg(greeting, "success");
+    closeAuthModal();
   } else {
     openAuthModal("complete");
     showMsg("Falta só completar seu cadastro para não precisar digitar seus dados de novo.", "success");
