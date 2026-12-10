@@ -709,6 +709,11 @@
         populateFilters();
         renderCatalog();
         startCarousels();
+        // Link direto por perfume (QR Code): ?produto=SP-15 abre os detalhes
+        try {
+          var qp = new URLSearchParams(window.location.search).get("produto");
+          if (qp && byCode[qp.toUpperCase()]) openModal(qp.toUpperCase());
+        } catch (e) { /* ignora */ }
       })
       .catch(function () {
         grid.innerHTML = "";
