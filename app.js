@@ -479,11 +479,13 @@
       '</div></div>';
     trackEvent("view_item", productTracking(code, size, 1));
     modalOverlay.querySelector('[data-modal-title]').textContent = code;
+    try { history.replaceState(null, "", "?produto=" + code); } catch (e) { /* ignora */ }
     modalOverlay.classList.add("open");
     document.body.style.overflow = "hidden";
     modalOverlay.querySelector(".modal-close").focus();
   }
   function closeModal() {
+    try { history.replaceState(null, "", window.location.pathname); } catch (e) { /* ignora */ }
     modalOverlay.classList.remove("open");
     document.body.style.overflow = "";
     currentModalCode = null;
